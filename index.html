@@ -3,367 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#222529">
-  <meta name="description" content="Soluciones digitales a medida para negocios y emprendimientos en Costa Rica: páginas web, WhatsApp, reservas, inventario, programación y lo que necesités. Precio acordado antes de empezar y pago por SINPE Móvil.">
-  <title>Servicios Digitales | Ayuda digital para tu negocio</title>
+  <meta name="theme-color" content="#ffd60a">
+  <meta name="description" content="Hago páginas, catálogos, reservas y control de inventario para negocios pequeños en Costa Rica. Precio acordado antes de empezar, pago por SINPE Móvil.">
+  <title>Servicios Digitales | Páginas y sistemas para negocios pequeños</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg:#222529; --bg-deep:#1b1e22; --panel:#2b2f35; --panel-up:#30343b;
-      --text:#f5f7f8; --sub:#c0c4c9; --dim:#8d929b;
-      --accent:#ef8248; --accent-light:#ffa16c; --orange:#f4773b;
-      --line:rgba(255,255,255,.105); --shadow:0 22px 54px rgba(0,0,0,.29);
+    body {margin:0;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5;color:#111;background:#fff}
+    .col {max-width:700px;margin:0 auto;padding:0 20px}
+    a {color:#0645ad}
+    .top {background:#ffd60a;padding:14px 0 34px}
+    .bar {display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:15px;margin-bottom:38px}
+    .bar strong {font-size:16px}
+    .bar a,.bar button {color:#111}
+    .bar button {background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer;margin-left:14px}
+    h1 {font-size:34px;line-height:1.15;margin:0 0 16px}
+    .top p {margin:0 0 10px;max-width:560px}
+    h2 {font-size:23px;margin:44px 0 10px}
+    ul {margin:0 0 12px;padding-left:22px}
+    li {margin-bottom:6px}
+    .wa {display:inline-block;background:#25d366;color:#04310f;font-weight:bold;text-decoration:none;padding:12px 18px;border:2px solid #111;margin-top:10px}
+    .wa:hover {background:#1fbe5a}
+    .ex {display:flex;gap:18px;align-items:flex-start;margin:22px 0;color:inherit;text-decoration:none}
+    .ex img {display:block;width:250px;height:auto;border:1px solid #111;flex:none}
+    .ex b {display:block;color:#0645ad;text-decoration:underline;margin-bottom:4px}
+    footer {margin-top:56px;border-top:1px solid #111;padding:14px 0 30px;font-size:14px}
+    @media (max-width:560px) {
+      h1 {font-size:28px}
+      .bar {margin-bottom:26px}
+      .ex {display:block}
+      .ex img {width:100%;margin-bottom:10px}
     }
-    *,*::before,*::after {box-sizing:border-box}
-    html {scroll-behavior:smooth;scroll-padding-top:92px}
-    body {margin:0;min-width:320px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-    body::selection {background:rgba(239,130,72,.32)}
-    a {color:inherit;text-decoration:none}
-    button,input,select,textarea {font:inherit}
-    button {cursor:pointer}
-    button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible {outline:3px solid var(--accent-light);outline-offset:4px}
-    .container {width:min(1160px,calc(100% - 72px));margin:auto}
-    .skip {position:absolute;left:15px;top:-100px;background:var(--accent);color:#241710;padding:10px 16px;z-index:100}
-    .skip:focus {top:10px}
-    .site-header {position:relative;z-index:20;background:var(--bg)}
-    .header-row {height:96px;display:flex;align-items:center;gap:36px;justify-content:space-between}
-    .brand {display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:16px;font-weight:900;line-height:.97;letter-spacing:.055em;white-space:nowrap}
-    .brand span:last-child {font-size:9px;color:var(--accent);letter-spacing:.28em;margin-top:6px}
-    .nav {display:flex;gap:32px;align-items:center;margin-inline:auto}
-    .nav a {font-size:13px;font-weight:650;color:#d5d8db;transition:color .2s}
-    .nav a:hover {color:var(--accent-light)}
-    .header-actions {display:flex;align-items:center;gap:15px}
-    .lang {display:flex;gap:1px;padding:3px;border:1px solid #41464d;border-radius:5px}
-    .lang button {border:0;border-radius:3px;background:transparent;color:#a8adb3;font-weight:800;font-size:11px;padding:5px 8px;min-width:32px}
-    .lang button[aria-pressed="true"] {background:#41464d;color:#fff}
-    .header-cta {display:inline-flex;align-items:center;gap:13px;justify-content:center;background:var(--accent);color:#261508;border:1px solid rgba(255,166,108,.3);border-radius:5px;padding:11px 15px;font-size:12px;font-weight:850;white-space:nowrap;transition:filter .2s}
-    .header-cta:hover,.btn-primary:hover {filter:brightness(1.08)}
-    .mobile-nav {display:none}
-
-    .hero-shell {position:relative;isolation:isolate;overflow:hidden;min-height:596px}
-    .hero-layout {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:40px;min-height:590px;padding:38px 0 80px}
-    .hero-copy {position:relative;z-index:3;max-width:650px}
-    h1,h2,h3,p {margin-top:0}
-    h1 {font-size:clamp(2.9rem,4.55vw,4.45rem);font-weight:780;line-height:1.11;letter-spacing:-.055em;max-width:660px;margin:0 0 24px}
-    h1 .accent {color:var(--accent)}
-    .hero-description {max-width:510px;font-size:15px;line-height:1.72;color:#c6c9ce;margin:0 0 27px}
-    .hero-actions {display:flex;align-items:center;gap:25px;flex-wrap:wrap}
-    .btn-primary {display:inline-flex;align-items:center;justify-content:center;gap:16px;background:var(--accent);color:#261508;border:1px solid rgba(255,166,108,.14);border-radius:5px;padding:13px 18px;font-size:13px;min-height:49px;font-weight:850;transition:filter .2s}
-    .btn-secondary {text-decoration:underline;text-underline-offset:4px;font-size:12px;font-weight:800;color:#f4ebe5;display:inline-flex;gap:9px;align-items:center;transition:color .2s}
-    .btn-secondary:hover {color:var(--accent-light)}
-    .hero-fine {font-size:11px;line-height:1.6;color:#989ea5;margin:20px 0 0}
-    .hero-fine b {color:#c2c9ce;font-weight:600}
-    .hero-art {position:relative;height:460px;min-width:0;margin-right:-34px;z-index:2}
-    .art-panel {position:absolute;right:21px;top:57px;width:min(95%,470px);height:345px;border:1px solid rgba(255,255,255,.025);background:
-      linear-gradient(180deg,rgba(58,63,70,.52) 0%,rgba(44,48,55,.34) 42%,rgba(34,37,41,.10) 78%,rgba(34,37,41,0) 100%),
-      radial-gradient(circle at 53% 50%,rgba(63,68,76,.82) 0 34%,rgba(53,58,65,.66) 48%,rgba(43,47,54,.42) 64%,rgba(34,37,41,.16) 80%,rgba(34,37,41,0) 100%);
-      overflow:hidden;box-shadow:0 26px 48px rgba(0,0,0,.11);isolation:isolate;
-      mask-image:radial-gradient(circle at 54% 50%, rgba(0,0,0,1) 0 52%, rgba(0,0,0,.96) 66%, rgba(0,0,0,.58) 82%, rgba(0,0,0,.12) 94%, transparent 100%)}
-    .art-panel::before {content:"";position:absolute;inset:-42px;z-index:0;pointer-events:none;background:radial-gradient(circle at 53% 50%,rgba(58,63,71,.72) 0 34%,rgba(42,46,53,.28) 62%,rgba(34,37,41,.06) 78%,transparent 100%);filter:blur(20px);opacity:.9}
-    .orbit-one,.orbit-two {position:absolute;border:1px solid rgba(255,255,255,.075);border-radius:50%;pointer-events:none;z-index:1}
-    .orbit-one {inset:20px 34px 35px 85px}.orbit-two {inset:75px 106px -28px 160px}
-    .orange-art {position:absolute;right:80px;top:38px;height:274px;width:274px;filter:drop-shadow(15px 17px 15px rgba(0,0,0,.13));animation:orangeDrift 14s ease-in-out infinite}
-    .feature-stack {position:absolute;right:-3px;top:155px;z-index:4;display:grid;gap:13px;pointer-events:none}
-    .feature-pill {display:flex;align-items:center;gap:10px;width:172px;border-radius:7px;padding:10px 13px;background:#34383f;box-shadow:0 12px 22px rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.06);color:#f0f1f1;font-weight:750;font-size:11px;line-height:1.25;pointer-events:none;user-select:none}
-    .feature-pill svg {width:21px;height:21px;flex:none;stroke:#d8dce1}
-    .hero-art.orbit-ready .feature-stack {inset:0;display:block;z-index:auto}
-    .hero-art.orbit-ready .feature-pill {position:absolute;top:0;left:0;will-change:transform,opacity;backface-visibility:hidden;border-color:rgba(255,255,255,.13);z-index:5}
-    .hero-art.orbit-ready .orange-art {z-index:4}
-    .hero-art.orbit-ready .feature-pill svg {stroke:#e1e8e9}
-    @keyframes orangeDrift {
-      0%,100% {transform:translateY(0) rotate(0deg)}
-      50% {transform:translateY(-5px) rotate(.8deg)}
-    }
-
-    .section {padding:88px 0}
-    .section-top {display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:31px}
-    .section-tag {color:#ecae8b;font-size:10px;letter-spacing:.21em;text-transform:uppercase;font-weight:850;margin:0 0 13px}
-    .section-heading {font-size:clamp(2rem,3.6vw,3rem);line-height:1.17;letter-spacing:-.045em;font-weight:750;max-width:590px;margin:0}
-    .section-description {font-size:13px;color:#aeb3b9;line-height:1.8;max-width:350px;margin:0}
-    .services {border-top:1px solid var(--line);background:#202327}
-    .services-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
-    .service-card {display:flex;flex-direction:column;padding:22px 0 20px;border-top:1px solid #4a5058}
-    .service-card h3 {font-size:18px;font-weight:760;letter-spacing:-.02em;margin:0 0 8px;line-height:1.3}
-    .service-card p {font-size:13px;color:#b3b8be;line-height:1.7;flex:1;margin:0 0 12px}
-    .service-card a {align-self:start;text-decoration:underline;text-underline-offset:3px;font-weight:760;font-size:11px;color:var(--accent);padding:6px 0}
-    .service-card a:hover {color:#ffd0ad}
-    .examples-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .example-card {display:flex;flex-direction:column;background:#2a2e34;border:1px solid #3b4047;border-radius:8px;overflow:hidden;transition:border-color .2s}
-    .example-card:hover {border-color:rgba(239,130,72,.54)}
-    .example-card img {display:block;width:100%;height:auto;aspect-ratio:900/560;object-fit:cover;object-position:top;border-bottom:1px solid #3b4047;background:#30343b}
-    .example-body {display:flex;flex-direction:column;flex:1;padding:20px 24px 20px}
-    .example-body h3 {font-size:18px;font-weight:760;letter-spacing:-.02em;margin:0 0 8px;line-height:1.3}
-    .example-body p {font-size:12px;color:#b3b8be;line-height:1.74;flex:1;margin:0 0 14px}
-    .example-link {text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:8px;font-weight:760;font-size:11px;color:var(--accent)}
-    .section-dark {background:var(--bg-deep);border-block:1px solid var(--line)}
-    .process-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:35px}
-    .process-step {position:relative;border-top:1px solid #5a616b;padding-top:22px}
-    .process-step::before {content:"";position:absolute;width:31px;height:2px;background:var(--accent);top:-1px;left:0}
-    .process-step .num {font-size:11px;letter-spacing:.18em;font-weight:850;color:var(--accent)}
-    .process-step h3 {font-size:18px;line-height:1.3;margin:14px 0 8px}
-    .process-step p {margin:0;font-size:12px;color:#aab0b7;max-width:300px;line-height:1.8}
-    .faq-wrap {display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
-    .faq-intro p:last-child {font-size:13px;color:var(--sub);margin-top:16px;max-width:300px}
-    .faq-list {border-top:1px solid var(--line)}
-    .faq-list details {border-bottom:1px solid var(--line)}
-    .faq-list summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;padding:22px 2px;font-weight:760;font-size:14px}
-    .faq-list summary::-webkit-details-marker {display:none}
-    .faq-list summary::after {content:"+";font-size:23px;line-height:1;color:var(--accent);font-weight:400}
-    .faq-list details[open] summary::after {content:"−"}
-    .faq-list .answer {color:#b1b6be;font-size:12px;line-height:1.85;padding:0 38px 23px 2px}
-    .faq-list .answer p {margin:0}
-    .contact {padding:0 0 94px}
-    .contact-box {display:grid;grid-template-columns:.86fr 1.14fr;gap:62px;position:relative;padding:52px;background:#2b2f35;border:1px solid #454a51;border-radius:10px;overflow:hidden}
-    .contact-box>div,.contact-box>form {position:relative;z-index:1}
-    .contact-box h2 {font-size:clamp(2rem,3.5vw,3rem);line-height:1.1;letter-spacing:-.04em;font-weight:750;margin:0 0 18px}
-    .contact-copy p:not(.section-tag) {max-width:345px;color:#b8bdc3;font-size:13px;line-height:1.8;margin-bottom:26px}
-    .contact-direct {font-size:12px;color:var(--accent);font-weight:800;border-bottom:1px solid rgba(239,130,72,.45);padding-bottom:5px}
-    .quote-form {background:#24282e;border:1px solid #41474e;border-radius:8px;padding:25px}
-    .field {margin-bottom:18px}.field label {display:block;margin:0 0 7px;font-size:12px;font-weight:760;color:#eceded}
-    .field select,.field textarea {display:block;width:100%;border-radius:5px;border:1px solid #50565e;background:#30353b;color:#f2f5f5;padding:12px 13px;outline:0;font-size:13px}
-    .field select {appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23d8e4e5' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:42px}
-    .field textarea {min-height:105px;resize:vertical}
-    .field textarea::placeholder {color:#a8afb6}
-    .field select:focus,.field textarea:focus {border-color:var(--accent);box-shadow:0 0 0 3px rgba(239,130,72,.12)}
-    .quote-form .btn-primary {width:100%;border:0}
-    .form-note {font-size:11px;color:#989fa6;line-height:1.7;text-align:center;margin:12px 0 0}
-    footer {border-top:1px solid var(--line);background:#1c1f23;padding:23px 0 27px}
-    .footer-row {display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .footer-row p {font-size:11px;color:#979ca3;margin:0}
-    .footer-row a {color:#c7cbce;font-size:12px}
-    .footer-row a:hover {color:var(--accent)}
-    .mobile-whatsapp {display:none}
-    @media (max-width:1110px) {
-      .container{width:min(1100px,calc(100% - 54px))}
-      .nav{gap:20px}.header-row{gap:18px}
-      .hero-layout{gap:10px}.hero-art{margin-right:-10px;transform:scale(.9);transform-origin:50% 50%}
-      .hero-description{max-width:470px}
-    }
-    @media (max-width:870px) {
-      .header-row{height:82px}.nav{display:none}.mobile-nav{display:flex;gap:23px;justify-content:flex-start;align-items:center;overflow:auto;white-space:nowrap;scrollbar-width:none;border-top:1px solid var(--line);height:42px}
-      .mobile-nav a{font-size:12px;font-weight:650;color:#c3c8cf}.mobile-nav a:hover{color:var(--accent)}
-      .hero-layout{grid-template-columns:1fr;gap:12px;padding:65px 0 70px}.hero-copy{max-width:680px}.hero-art{margin:0 auto;transform:none;width:min(100%,550px);height:425px}
-      .hero-shell{min-height:0}
-      h1{max-width:650px;font-size:clamp(3rem,7.3vw,4.3rem)}
-      .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.examples-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .faq-wrap{gap:28px;grid-template-columns:1fr}
-      .contact-box{gap:30px;padding:36px;grid-template-columns:1fr}
-      .contact-copy p:not(.section-tag){max-width:600px}
-    }
-    @media (max-width:570px) {
-      html{scroll-padding-top:95px}.container{width:calc(100% - 36px)}
-      .header-row{height:70px}.brand{font-size:14px}.brand span:last-child{font-size:8px}
-      .header-cta{display:none}.header-actions{margin-left:auto}
-      .hero-layout{padding:56px 0 49px;gap:21px}
-      
-      h1{font-size:clamp(2.7rem,10.65vw,4.1rem);letter-spacing:-.057em;margin-bottom:18px}
-      .hero-description{font-size:14px;line-height:1.75}
-      .hero-actions{gap:18px}.btn-primary{min-height:48px;padding:12px 14px;font-size:12px}
-      .hero-fine{margin-top:15px}
-      .hero-art{height:328px;max-width:410px;transform:scale(.88);transform-origin:top center;margin-bottom:-34px}
-      .art-panel{right:0;top:35px;height:278px;width:94%}
-      .orange-art{right:65px;top:27px;width:220px;height:220px}
-      .feature-stack{right:-16px;top:112px;gap:9px}.feature-pill{width:154px;font-size:9px;padding:9px 10px;gap:7px}.feature-pill svg{width:18px;height:18px}
-      
-      .section{padding:65px 0}.section-top{align-items:start;flex-direction:column;gap:12px}.section-heading{font-size:2.25rem}
-      .services-grid{grid-template-columns:1fr;gap:0}.examples-grid{grid-template-columns:1fr;gap:12px}.service-card{padding:18px 0 16px}
-      .process-grid{grid-template-columns:1fr;gap:25px}.process-step{padding-top:17px}
-      .faq-list summary{font-size:13px;padding:20px 0}
-      .contact{padding-bottom:60px}.contact-box{padding:24px 17px;gap:22px}.contact-box h2{font-size:2.3rem}.quote-form{padding:20px 17px}
-      footer{padding-bottom:93px}.footer-row{flex-direction:column;align-items:flex-start;gap:11px}
-      .mobile-whatsapp{position:fixed;z-index:30;display:flex;justify-content:center;gap:9px;align-items:center;bottom:12px;left:12px;right:12px;min-height:50px;border:1px solid rgba(255,166,108,.35);border-radius:5px;background:var(--accent);color:#261508;box-shadow:0 10px 32px rgba(0,0,0,.4);font-weight:850;font-size:13px}
-      .mobile-whatsapp svg{height:18px;width:18px}
-    }
-    @media (prefers-reduced-motion:reduce) {html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.hero-art.orbit-ready .feature-stack{inset:auto;right:-3px;top:155px;display:grid;z-index:4}.hero-art.orbit-ready .feature-pill{position:static;transform:none!important;opacity:1!important;filter:none!important;animation:none!important;will-change:auto!important;background:#30343b!important;border-color:rgba(255,255,255,.04)!important}.orange-art{transform:none!important}}
   </style>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Ir al contenido</a>
-  <header class="site-header" id="inicio">
-    <div class="container header-row">
-      <a class="brand" href="#inicio" aria-label="Servicios Digitales, inicio"><span>SERVICIOS</span><span>DIGITALES</span></a>
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="#servicios" data-i18n="nav_services">Servicios</a><a href="#ejemplos" data-i18n="nav_examples">Ejemplos</a><a href="#proceso" data-i18n="nav_process">Cómo funciona</a><a href="#preguntas" data-i18n="nav_faq">Preguntas</a><a href="#contacto" data-i18n="nav_contact">Contacto</a>
-      </nav>
-      <div class="header-actions">
-        <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-        <a href="#contacto" class="header-cta"><span data-i18n="nav_cta">Consultar</span></a>
+  <div class="top">
+    <div class="col">
+      <div class="bar">
+        <strong data-i18n="brand">Servicios Digitales</strong>
+        <span><a class="direct-wa" href="https://wa.me/50688728562">WhatsApp 8872-8562</a><button type="button" id="lang">English</button></span>
       </div>
+      <h1 data-i18n="h1">Páginas y sistemas sencillos para negocios pequeños</h1>
+      <p data-i18n="intro1">Si vendés por WhatsApp, por Instagram o de boca en boca y querés algo más ordenado, yo te lo hago.</p>
+      <p data-i18n="intro2">Me escribís, me contás qué ocupás y te digo cuánto sale antes de empezar. Se paga por SINPE Móvil.</p>
+      <a class="wa direct-wa" href="https://wa.me/50688728562" data-i18n="cta">Escribime por WhatsApp</a>
     </div>
-    <nav class="container mobile-nav" aria-label="Navegación móvil"><a href="#servicios" data-i18n="nav_services">Servicios</a><a href="#ejemplos" data-i18n="nav_examples">Ejemplos</a><a href="#proceso" data-i18n="nav_process">Cómo funciona</a><a href="#preguntas" data-i18n="nav_faq">Preguntas</a><a href="#contacto" data-i18n="nav_contact">Contacto</a></nav>
-  </header>
-  <main id="main">
-    <section class="hero-shell" aria-labelledby="hero-title">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <h1 id="hero-title"><span data-i18n="hero_a">¿Tu negocio necesita </span><span class="accent" data-i18n="hero_b">ayuda </span><span data-i18n="hero_c">con algo digital?</span></h1>
-          <p class="hero-description" data-i18n="hero_desc">Una página web, WhatsApp automático, reservas, inventario, un Excel enredado o un programa que falla. Si es digital y le sirve a tu negocio, contanos qué necesitás y vemos cómo resolverlo.</p>
-          <div class="hero-actions">
-            <a class="btn-primary direct-wa" href="https://wa.me/50688728562" target="_blank" rel="noopener noreferrer"><span data-i18n="hero_cta">Contanos qué necesitás</span></a>
-            <a class="btn-secondary" href="#ejemplos"><span data-i18n="hero_other">Ver ejemplos</span></a>
-          </div>
-          <p class="hero-fine" data-i18n="hero_fine">Precio acordado antes de empezar. Pago por SINPE Móvil.</p>
-        </div>
-        <div class="hero-art" role="img" aria-label="Ilustración animada: servicios orbitando alrededor de una esfera naranja">
-          <div class="art-panel">
-            <div class="orbit-one"></div><div class="orbit-two"></div>
-            <svg class="orange-art" viewBox="0 0 320 320" aria-hidden="true"><defs><clipPath id="orangeClip"><circle cx="160" cy="160" r="150"/></clipPath></defs><circle cx="160" cy="160" r="150" fill="#f1723d"/><g clip-path="url(#orangeClip)" fill="none" stroke="#56332e" opacity=".86"><path stroke-width="2" d="M157 -24C209 56 169 102 187 156c18 54 77 84 62 177M218-40c37 80 5 120 20 170s62 109 48 198M266 -30c11 65-1 114 20 160s49 80 34 159M99-22c52 60 36 120 65 177s70 100 55 186M47 -20c64 77 52 135 86 190s52 91 40 170"/><path stroke-width="1.3" d="M129-28c42 65 37 111 63 164s53 100 41 188M191-25c37 67 8 112 24 169s58 105 52 186M237-25c19 79-3 107 18 165s55 107 55 176"/></g><path d="M160 10V310" stroke="#4f312c" stroke-width="1.5" opacity=".6"/></svg>
-          </div>
-          <div class="feature-stack" aria-hidden="true">
-            <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><span data-i18n="float_feature1">Web y WhatsApp</span></div>
-            <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18m-12 5h4m4 0h1"/></svg><span data-i18n="float_feature2">Sistemas y datos</span></div>
-            <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M13 17h8m-4-4v8"/></svg><span data-i18n="float_feature3">Ideas a medida</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="services section" id="servicios">
-      <div class="container">
-        <div class="section-top"><div><h2 class="section-heading" data-i18n="services_title">Qué hacemos</h2></div><p class="section-description" data-i18n="services_intro">Estos son algunos ejemplos. Si lo tuyo no encaja en una categoría, igual podés preguntar.</p></div>
-        <div class="services-grid">
-          <article class="service-card"><h3 data-i18n="s_web">Páginas web</h3><p data-i18n="d_web">Una página clara para tu negocio: qué ofrecés, dónde estás, horarios y un botón directo a tu WhatsApp. También arreglamos webs viejas o rotas.</p><a class="direct-wa" data-service="web" href="https://wa.me/50688728562"><span data-i18n="ask_service">Consultar</span></a></article>
-          <article class="service-card"><h3 data-i18n="s_wa">WhatsApp y automatización</h3><p data-i18n="d_wa">Respuestas automáticas, catálogo, formularios de pedidos y recordatorios, para no contestar lo mismo cien veces.</p><a class="direct-wa" data-service="wa" href="https://wa.me/50688728562"><span data-i18n="ask_service">Consultar</span></a></article>
-          <article class="service-card"><h3 data-i18n="s_book">Reservas y citas</h3><p data-i18n="d_book">Un sistema para que tus clientes reserven en línea: barberías, salones, clínicas, gimnasios y tours.</p><a class="direct-wa" data-service="book" href="https://wa.me/50688728562"><span data-i18n="ask_service">Consultar</span></a></article>
-          <article class="service-card"><h3 data-i18n="s_data">Inventario y ventas</h3><p data-i18n="d_data">Pasamos ese Excel enredado o el cuaderno a un sistema sencillo para llevar inventario, ventas y reportes.</p><a class="direct-wa" data-service="data" href="https://wa.me/50688728562"><span data-i18n="ask_service">Consultar</span></a></article>
-          <article class="service-card"><h3 data-i18n="s_code">Programación y arreglos</h3><p data-i18n="d_code">Scripts, programas que fallan, funciones nuevas y herramientas que necesitan ajustes.</p><a class="direct-wa" data-service="code" href="https://wa.me/50688728562"><span data-i18n="ask_service">Consultar</span></a></article>
-          <article class="service-card"><h3 data-i18n="s_custom">Ideas a medida</h3><p data-i18n="d_custom">¿Tenés una idea específica para tu negocio? Contanos qué querés hacer y revisamos si es viable.</p><a class="direct-wa" data-service="custom" href="https://wa.me/50688728562"><span data-i18n="ask_service">Consultar</span></a></article>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="ejemplos">
-      <div class="container">
-        <div class="section-top"><div><h2 class="section-heading" data-i18n="ex_title">Ejemplos que podés probar</h2></div><p class="section-description" data-i18n="ex_intro">Son negocios inventados, pero todo funciona. Abrilos desde el celular y probalos.</p></div>
-        <div class="examples-grid">
-          <a class="example-card" href="demos/catalogo.html"><img src="demos/img/catalogo.jpg" width="900" height="560" loading="lazy" alt=""><div class="example-body"><h3 data-i18n="ex1">Catálogo con pedidos</h3><p data-i18n="ex1d">Tus productos con precio. El cliente arma el pedido y te llega ordenado por WhatsApp.</p><span class="example-link"><span data-i18n="ex_link">Probar ejemplo</span></span></div></a>
-          <a class="example-card" href="demos/reservas.html"><img src="demos/img/reservas.jpg" width="900" height="560" loading="lazy" alt=""><div class="example-body"><h3 data-i18n="ex2">Reservas en línea</h3><p data-i18n="ex2d">El cliente elige servicio, día y hora libre, y la cita te llega por WhatsApp.</p><span class="example-link"><span data-i18n="ex_link">Probar ejemplo</span></span></div></a>
-          <a class="example-card" href="demos/inventario.html"><img src="demos/img/inventario.jpg" width="900" height="560" loading="lazy" alt=""><div class="example-body"><h3 data-i18n="ex3">Inventario y ventas</h3><p data-i18n="ex3d">Anotás cada venta con un toque y ves qué se está acabando y cuánto vendiste hoy.</p><span class="example-link"><span data-i18n="ex_link">Probar ejemplo</span></span></div></a>
-        </div>
-      </div>
-    </section>
-    <section class="section section-dark" id="proceso"><div class="container"><h2 class="section-heading" data-i18n="process_title">Cómo funciona</h2><div class="process-grid"><div class="process-step"><span class="num">1</span><h3 data-i18n="p1">Contanos qué necesitás</h3><p data-i18n="p1d">No hace falta tenerlo definido en términos técnicos. Un ejemplo, una foto o una explicación bastan para empezar.</p></div><div class="process-step"><span class="num">2</span><h3 data-i18n="p2">Vemos qué se puede hacer</h3><p data-i18n="p2d">Revisamos los detalles, el plazo y el precio. Todo se acuerda antes de comenzar.</p></div><div class="process-step"><span class="num">3</span><h3 data-i18n="p3">Nos ponemos con ello</h3><p data-i18n="p3d">Trabajamos en lo acordado y coordinamos la entrega con vos. Pagás por SINPE Móvil.</p></div></div></div></section>
-    <section class="section" id="preguntas"><div class="container faq-wrap"><div class="faq-intro"><h2 class="section-heading" data-i18n="faq_title">Preguntas frecuentes</h2><p data-i18n="faq_intro">Podés escribir incluso si solo querés saber si una idea es posible.</p></div><div class="faq-list"><details><summary data-i18n="q1">¿Aceptan trabajos pequeños?</summary><div class="answer"><p data-i18n="a1">Sí. Desde una corrección puntual hasta un proyecto completo.</p></div></details><details><summary data-i18n="q2">¿Cuánto cuesta?</summary><div class="answer"><p data-i18n="a2">Depende del trabajo. El precio se acuerda antes de empezar.</p></div></details><details><summary data-i18n="q3">¿Cómo se paga?</summary><div class="answer"><p data-i18n="a3">Por SINPE Móvil, con todo acordado antes de empezar.</p></div></details><details><summary data-i18n="q4">¿Y si no sé qué necesita mi negocio?</summary><div class="answer"><p data-i18n="a4">Contanos cómo trabajás hoy y te decimos si podemos ayudarte.</p></div></details></div></div></section>
-    <section class="contact" id="contacto"><div class="container"><div class="contact-box"><div class="contact-copy"><h2 data-i18n="contact_title">Contanos qué necesitás</h2><p data-i18n="contact_intro">Puede ser una página para tu negocio, una tarea tediosa o algo que te gustaría crear. No tenés que conocer los términos técnicos.</p><a class="contact-direct direct-wa" href="https://wa.me/50688728562" target="_blank" rel="noopener noreferrer" data-i18n="contact_direct">Prefiero escribir directamente</a></div><form class="quote-form" id="quote-form"><div class="field"><label for="service" data-i18n="field_service">¿Con qué necesitás ayuda?</label><select id="service" name="service"><option value="web" data-i18n="s_web">Páginas web</option><option value="wa" data-i18n="s_wa">WhatsApp y automatización</option><option value="book" data-i18n="s_book">Reservas y citas</option><option value="data" data-i18n="s_data">Inventario y ventas</option><option value="code" data-i18n="s_code">Programación y arreglos</option><option value="custom" data-i18n="s_custom">Ideas a medida</option></select></div><div class="field"><label for="description" data-i18n="field_desc">Contanos de tu negocio o tu idea</label><textarea id="description" name="description" required maxlength="1500" data-i18n-placeholder="field_example" placeholder="Ej.: tengo una barbería y quiero que los clientes reserven en línea..."></textarea></div><button class="btn-primary" type="submit"><span data-i18n="form_cta">Consultar por WhatsApp</span></button><p class="form-note" data-i18n="form_note">Se abrirá WhatsApp con un mensaje preparado. Vos decidís si enviarlo.</p></form></div></div></section>
-  </main>
-  <footer><div class="container footer-row"><p data-i18n="footer">Servicios Digitales · Costa Rica</p><a class="direct-wa" href="https://wa.me/50688728562" target="_blank" rel="noopener noreferrer" data-i18n="footer_link">Contactar por WhatsApp</a></div></footer>
-  <a class="mobile-whatsapp direct-wa" href="https://wa.me/50688728562" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.92 9.92 0 0 0 3.52 17.1L2 22l5.02-1.48A10 10 0 1 0 12.04 2Zm0 18.08a8.1 8.1 0 0 1-4.1-1.12l-.29-.17-2.98.88.91-2.9-.19-.31a8.08 8.08 0 1 1 6.65 3.62Zm4.47-6.05c-.25-.13-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.58 6.58 0 0 1-3.25-2.84c-.24-.41.24-.39.69-1.29.08-.17.04-.31-.02-.44-.07-.12-.56-1.35-.76-1.85-.2-.48-.41-.41-.56-.42H8.5c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.39 1.01 2.55a9.26 9.26 0 0 0 3.55 3.16c1.32.57 1.84.62 2.5.53.4-.06 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.3Z"/></svg><span data-i18n="mobile_cta">Consultar por WhatsApp</span></a>
+  </div>
+
+  <div class="col">
+    <h2 data-i18n="do_title">Qué hago</h2>
+    <ul>
+      <li data-i18n="do1">Una página para tu negocio, con lo que vendés, el horario y cómo llegar</li>
+      <li data-i18n="do2">Un catálogo donde el cliente arma el pedido y te llega al WhatsApp</li>
+      <li data-i18n="do3">Reservas de citas en línea</li>
+      <li data-i18n="do4">Control de inventario y ventas, para dejar el cuaderno o el Excel</li>
+      <li data-i18n="do5">Arreglos a páginas, programas o Excels que ya tenés</li>
+    </ul>
+    <p data-i18n="do_more">Si lo tuyo es otra cosa, preguntame igual.</p>
+
+    <h2 id="ejemplos" data-i18n="ex_title">Ejemplos</h2>
+    <p data-i18n="ex_intro">Estos tres negocios son inventados, pero los ejemplos funcionan. Abrilos en el celular y probalos.</p>
+    <a class="ex" href="demos/catalogo.html"><img src="demos/img/catalogo.jpg" width="900" height="560" alt=""><span><b data-i18n="ex1">Catálogo con pedidos (una repostería)</b><span data-i18n="ex1d">El cliente escoge y el pedido te llega ya escrito al WhatsApp.</span></span></a>
+    <a class="ex" href="demos/reservas.html"><img src="demos/img/reservas.jpg" width="900" height="560" alt=""><span><b data-i18n="ex2">Reservas (una barbería)</b><span data-i18n="ex2d">El cliente escoge servicio, día y hora. Te llega la cita al WhatsApp.</span></span></a>
+    <a class="ex" href="demos/inventario.html"><img src="demos/img/inventario.jpg" width="900" height="560" alt=""><span><b data-i18n="ex3">Inventario y ventas (una pulpería)</b><span data-i18n="ex3d">Apuntás cada venta con un toque y ves qué se está acabando.</span></span></a>
+
+    <h2 data-i18n="contact_title">Contacto</h2>
+    <p><span data-i18n="contact">Por WhatsApp al</span> <a class="direct-wa" href="https://wa.me/50688728562">8872-8562</a>.</p>
+    <a class="wa direct-wa" href="https://wa.me/50688728562" data-i18n="cta">Escribime por WhatsApp</a>
+
+    <footer data-i18n="footer">Servicios Digitales. Costa Rica.</footer>
+  </div>
+
   <script>
-    (()=>{
-      const NUMBER='50688728562';
-      const translations={
+    (function(){
+      var NUMBER='50688728562';
+      var T={
         es:{
-          skip:'Ir al contenido',nav_services:'Servicios',nav_process:'Cómo funciona',nav_faq:'Preguntas',nav_contact:'Contacto',nav_cta:'Consultar',
-          nav_examples:'Ejemplos',ex_title:'Ejemplos que podés probar',ex_intro:'Son negocios inventados, pero todo funciona. Abrilos desde el celular y probalos.',ex1:'Catálogo con pedidos',ex1d:'Tus productos con precio. El cliente arma el pedido y te llega ordenado por WhatsApp.',ex2:'Reservas en línea',ex2d:'El cliente elige servicio, día y hora libre, y la cita te llega por WhatsApp.',ex3:'Inventario y ventas',ex3d:'Anotás cada venta con un toque y ves qué se está acabando y cuánto vendiste hoy.',ex_link:'Probar ejemplo',
-          hero_a:'¿Tu negocio necesita ',hero_b:'ayuda ',hero_c:'con algo digital?',hero_desc:'Una página web, WhatsApp automático, reservas, inventario, un Excel enredado o un programa que falla. Si es digital y le sirve a tu negocio, contanos qué necesitás y vemos cómo resolverlo.',hero_cta:'Contanos qué necesitás',hero_other:'Ver ejemplos',hero_fine:'Precio acordado antes de empezar. Pago por SINPE Móvil.',float_feature1:'Web y WhatsApp',float_feature2:'Sistemas y datos',float_feature3:'Ideas a medida',services_title:'Qué hacemos',services_intro:'Estos son algunos ejemplos. Si lo tuyo no encaja en una categoría, igual podés preguntar.',ask_service:'Consultar',s_web:'Páginas web',d_web:'Una página clara para tu negocio: qué ofrecés, dónde estás, horarios y un botón directo a tu WhatsApp. También arreglamos webs viejas o rotas.',s_wa:'WhatsApp y automatización',d_wa:'Respuestas automáticas, catálogo, formularios de pedidos y recordatorios, para no contestar lo mismo cien veces.',s_book:'Reservas y citas',d_book:'Un sistema para que tus clientes reserven en línea: barberías, salones, clínicas, gimnasios y tours.',s_data:'Inventario y ventas',d_data:'Pasamos ese Excel enredado o el cuaderno a un sistema sencillo para llevar inventario, ventas y reportes.',s_code:'Programación y arreglos',d_code:'Scripts, programas que fallan, funciones nuevas y herramientas que necesitan ajustes.',s_custom:'Ideas a medida',d_custom:'¿Tenés una idea específica para tu negocio? Contanos qué querés hacer y revisamos si es viable.',process_title:'Cómo funciona',p1:'Contanos qué necesitás',p1d:'No hace falta tenerlo definido en términos técnicos. Un ejemplo, una foto o una explicación bastan para empezar.',p2:'Vemos qué se puede hacer',p2d:'Revisamos los detalles, el plazo y el precio. Todo se acuerda antes de comenzar.',p3:'Nos ponemos con ello',p3d:'Trabajamos en lo acordado y coordinamos la entrega con vos. Pagás por SINPE Móvil.',faq_title:'Preguntas frecuentes',faq_intro:'Podés escribir incluso si solo querés saber si una idea es posible.',q1:'¿Aceptan trabajos pequeños?',a1:'Sí. Desde una corrección puntual hasta un proyecto completo.',q2:'¿Cuánto cuesta?',a2:'Depende del trabajo. El precio se acuerda antes de empezar.',q3:'¿Cómo se paga?',a3:'Por SINPE Móvil, con todo acordado antes de empezar.',q4:'¿Y si no sé qué necesita mi negocio?',a4:'Contanos cómo trabajás hoy y te decimos si podemos ayudarte.',contact_title:'Contanos qué necesitás',contact_intro:'Puede ser una página para tu negocio, una tarea tediosa o algo que te gustaría crear. No tenés que conocer los términos técnicos.',contact_direct:'Prefiero escribir directamente',field_service:'¿Con qué necesitás ayuda?',field_desc:'Contanos de tu negocio o tu idea',field_example:'Ej.: tengo una barbería y quiero que los clientes reserven en línea...',form_cta:'Consultar por WhatsApp',form_note:'Se abrirá WhatsApp con un mensaje preparado. Vos decidís si enviarlo.',footer:'Servicios Digitales · Costa Rica',footer_link:'Contactar por WhatsApp',mobile_cta:'Consultar por WhatsApp',msg_general:'Hola, vi tu página y quisiera consultar por algo para mi negocio.',msg_service:'Hola, vi tu página y quisiera consultar sobre',msg_quote:'Hola, quisiera consultar si pueden ayudarme con esto.',msg_type:'Tipo de ayuda',msg_desc:'Lo que necesito'
+          brand:'Servicios Digitales',h1:'Páginas y sistemas sencillos para negocios pequeños',
+          intro1:'Si vendés por WhatsApp, por Instagram o de boca en boca y querés algo más ordenado, yo te lo hago.',
+          intro2:'Me escribís, me contás qué ocupás y te digo cuánto sale antes de empezar. Se paga por SINPE Móvil.',
+          cta:'Escribime por WhatsApp',do_title:'Qué hago',
+          do1:'Una página para tu negocio, con lo que vendés, el horario y cómo llegar',
+          do2:'Un catálogo donde el cliente arma el pedido y te llega al WhatsApp',
+          do3:'Reservas de citas en línea',
+          do4:'Control de inventario y ventas, para dejar el cuaderno o el Excel',
+          do5:'Arreglos a páginas, programas o Excels que ya tenés',
+          do_more:'Si lo tuyo es otra cosa, preguntame igual.',
+          ex_title:'Ejemplos',ex_intro:'Estos tres negocios son inventados, pero los ejemplos funcionan. Abrilos en el celular y probalos.',
+          ex1:'Catálogo con pedidos (una repostería)',ex1d:'El cliente escoge y el pedido te llega ya escrito al WhatsApp.',
+          ex2:'Reservas (una barbería)',ex2d:'El cliente escoge servicio, día y hora. Te llega la cita al WhatsApp.',
+          ex3:'Inventario y ventas (una pulpería)',ex3d:'Apuntás cada venta con un toque y ves qué se está acabando.',
+          contact_title:'Contacto',contact:'Por WhatsApp al',footer:'Servicios Digitales. Costa Rica.',
+          other:'English',msg:'Hola, vi tu página y quisiera consultar por algo para mi negocio.',
+          title:'Servicios Digitales | Páginas y sistemas para negocios pequeños',
+          desc:'Hago páginas, catálogos, reservas y control de inventario para negocios pequeños en Costa Rica. Precio acordado antes de empezar, pago por SINPE Móvil.'
         },
         en:{
-          skip:'Skip to content',nav_services:'Services',nav_process:'How it works',nav_faq:'FAQs',nav_contact:'Contact',nav_cta:'Ask about a job',
-          nav_examples:'Examples',ex_title:'Examples you can try',ex_intro:'The businesses are made up, but everything works. Open them on your phone and try them.',ex1:'Catalog with orders',ex1d:'Your products with prices. The customer builds an order and it reaches you neatly on WhatsApp.',ex2:'Online bookings',ex2d:'The customer picks a service, day, and free time slot, and the appointment reaches you on WhatsApp.',ex3:'Inventory and sales',ex3d:'Log each sale with one tap and see what’s running low and how much you sold today.',ex_link:'Try the example',
-          hero_a:'Does your business need ',hero_b:'a hand ',hero_c:'with something digital?',hero_desc:'A website, automated WhatsApp, bookings, inventory, a messy spreadsheet, or a program that keeps failing. If it’s digital and it helps your business, tell us what you need and we’ll see how to make it work.',hero_cta:'Tell us what you need',hero_other:'See examples',hero_fine:'Price agreed before work begins. Pay by SINPE Móvil.',float_feature1:'Web and WhatsApp',float_feature2:'Systems and data',float_feature3:'Custom ideas',services_title:'What we do',services_intro:'Here are some examples. If your request doesn’t fit a category, feel free to ask anyway.',ask_service:'Ask about this',s_web:'Websites',d_web:'A clear page for your business: what you offer, where you are, opening hours, and a button straight to your WhatsApp. We also fix old or broken sites.',s_wa:'WhatsApp and automation',d_wa:'Auto-replies, a catalog, order forms, and reminders, so you stop answering the same question a hundred times.',s_book:'Bookings and appointments',d_book:'A system that lets your customers book online: barbers, salons, clinics, gyms, and tours.',s_data:'Inventory and sales',d_data:'We turn that messy spreadsheet or notebook into a simple system for inventory, sales, and reports.',s_code:'Programming and fixes',d_code:'Scripts, broken programs, new features, and tools that need tweaking.',s_custom:'Custom ideas',d_custom:'Have a specific idea for your business? Tell us about it and we’ll check whether it’s feasible.',process_title:'How it works',p1:'Tell us what you need',p1d:'No technical jargon needed. A short explanation, an example, or a photo is enough to start.',p2:'We check what’s possible',p2d:'We go over the details, timeframe, and price. Everything is agreed in advance.',p3:'We get to work',p3d:'We build what we agreed on and coordinate delivery with you. You pay by SINPE Móvil.',faq_title:'Frequently asked questions',faq_intro:'You can reach out even if you just want to know whether an idea is possible.',q1:'Do you take small jobs?',a1:'Yes. Anything from a quick fix to a complete project.',q2:'How much does it cost?',a2:'It depends on the job. The price is agreed before work begins.',q3:'How do I pay?',a3:'By SINPE Móvil, with everything agreed before work begins.',q4:'What if I don’t know what my business needs?',a4:'Tell us how you work today and we’ll say whether we can help.',contact_title:'Tell us what you need',contact_intro:'It could be a page for your business, a tedious task, or something you’d like to create. No technical jargon required.',contact_direct:'I’d rather message directly',field_service:'What do you need help with?',field_desc:'Tell us about your business or idea',field_example:'E.g., I run a barbershop and want customers to book online...',form_cta:'Ask on WhatsApp',form_note:'WhatsApp will open with a drafted message. You decide whether to send it.',footer:'Digital Services · Costa Rica',footer_link:'Contact on WhatsApp',mobile_cta:'Ask on WhatsApp',msg_general:'Hi, I saw your website and would like to ask about something for my business.',msg_service:'Hi, I saw your website and would like to ask about',msg_quote:'Hi, I would like to ask if you can help me with this.',msg_type:'Type of help',msg_desc:'What I need'
+          brand:'Servicios Digitales',h1:'Simple websites and systems for small businesses',
+          intro1:'If you sell through WhatsApp, Instagram or word of mouth and want things a bit more organized, I can build it for you.',
+          intro2:'Message me, tell me what you need, and I’ll tell you the price before I start. Payment is by SINPE Móvil.',
+          cta:'Message me on WhatsApp',do_title:'What I do',
+          do1:'A page for your business, with what you sell, your hours and how to find you',
+          do2:'A catalog where the customer builds an order and it lands in your WhatsApp',
+          do3:'Online appointment booking',
+          do4:'Inventory and sales tracking, to replace the notebook or the spreadsheet',
+          do5:'Fixes to websites, programs or spreadsheets you already have',
+          do_more:'If you need something else, ask me anyway.',
+          ex_title:'Examples',ex_intro:'These three businesses are made up, but the examples work. Open them on your phone and try them. They are in Spanish.',
+          ex1:'Catalog with orders (a bakery)',ex1d:'The customer picks, and the order reaches your WhatsApp already written out.',
+          ex2:'Bookings (a barbershop)',ex2d:'The customer picks a service, a day and a time. The appointment reaches your WhatsApp.',
+          ex3:'Inventory and sales (a corner shop)',ex3d:'You log each sale with one tap and see what is running out.',
+          contact_title:'Contact',contact:'On WhatsApp at',footer:'Servicios Digitales. Costa Rica.',
+          other:'Español',msg:'Hi, I saw your website and would like to ask about something for my business.',
+          title:'Servicios Digitales | Websites and systems for small businesses',
+          desc:'I build websites, catalogs, booking pages and inventory tracking for small businesses in Costa Rica. Price agreed before I start, payment by SINPE Móvil.'
         }
       };
-      let language='es';
-      const wa=(message)=>`https://wa.me/${NUMBER}?text=${encodeURIComponent(message)}`;
-      const linkUpdate=()=>{
-        const t=translations[language];
-        document.querySelectorAll('.direct-wa').forEach(a=>{
-          const key=a.dataset.service;
-          a.href=wa(key?`${t.msg_service} ${t['s_'+key]}.`:t.msg_general);
-          a.target='_blank';a.rel='noopener noreferrer';
-        });
-      };
-      const setLanguage=(next)=>{
-        language=Object.prototype.hasOwnProperty.call(translations,next)?next:'es';
-        const t=translations[language];document.documentElement.lang=language;
-        document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k]!==undefined)el.textContent=t[k]});
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k]!==undefined)el.placeholder=t[k]});
-        document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));
-        document.querySelector('meta[name="description"]').content=language==='es'?'Soluciones digitales a medida para negocios y emprendimientos en Costa Rica: páginas web, WhatsApp, reservas, inventario, programación y lo que necesités. Precio acordado antes de empezar y pago por SINPE Móvil.':'Custom digital solutions for small businesses in Costa Rica: websites, WhatsApp, bookings, inventory, programming and whatever you need. Price agreed before work begins; pay by SINPE Móvil.';
-        document.title=language==='es'?'Servicios Digitales | Ayuda digital para tu negocio':'Digital Services | Digital help for your business';
-        document.querySelector('.hero-art').setAttribute('aria-label',language==='es'?'Ilustración animada: servicios orbitando alrededor de una esfera naranja':'Animated illustration: services orbiting an orange sphere');
-        document.querySelector('.nav').setAttribute('aria-label',language==='es'?'Navegación principal':'Main navigation');
-        document.querySelector('.mobile-nav').setAttribute('aria-label',language==='es'?'Navegación móvil':'Mobile navigation');
-        document.querySelector('.brand').setAttribute('aria-label',language==='es'?'Servicios Digitales, inicio':'Digital Services, home');
-        linkUpdate();
-        try{localStorage.setItem('services-language',language)}catch(e){}
-      };
-      document.querySelectorAll('.lang button').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
-      try{language=localStorage.getItem('services-language')||'es'}catch(e){}
-      setLanguage(language);
-      document.getElementById('quote-form').addEventListener('submit',e=>{
-        e.preventDefault();
-        const description=document.getElementById('description').value.trim();
-        if(!description){document.getElementById('description').focus();return;}
-        const key=document.getElementById('service').value;
-        const t=translations[language];
-        const message=`${t.msg_quote}\n${t.msg_type}: ${t['s_'+key]}\n${t.msg_desc}: ${description}`;
-        // Open a generated WhatsApp link only on explicit submit. Nothing is sent automatically.
-        const a=document.createElement('a');a.href=wa(message);a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove();
-      });
-    })();
-  </script>
-  <script>
-    /* Decorative orbit: no click, hover, scroll or navigation behavior.
-       requestAnimationFrame keeps the three labels moving continuously at 1 lap / 5.4 s.
-       The sphere is in front of the far-side labels and behind the near-side ones. */
-    (()=>{
-      const hero=document.querySelector('.hero-art');
-      const sphere=hero?.querySelector('.orange-art');
-      const pills=[...(hero?.querySelectorAll('.feature-pill')||[])];
-      if(!hero||!sphere||pills.length!==3) return;
-      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-      if(reduced.matches) return;
-      let frame=0, start=0, elapsed=0;
-      const lap=5400; // milliseconds for a full orbit (faster than the old 9s spotlight cycle)
-      let centerX=0,centerY=0,rx=0,ry=0;
-      let pillSizes=[];
-      const measure=()=>{
-        const heroBox=hero.getBoundingClientRect();
-        const ball=sphere.getBoundingClientRect();
-        const sx=hero.offsetWidth/heroBox.width;
-        const sy=hero.offsetHeight/heroBox.height;
-        centerX=(ball.left-heroBox.left+ball.width/2)*sx;
-        centerY=(ball.top-heroBox.top+ball.height/2)*sy;
-        const width=hero.offsetWidth;
-        pillSizes=pills.map(p=>({width:p.offsetWidth,height:p.offsetHeight}));
-        const pillWidth=pillSizes[0].width;
-        const availableX=Math.max(55,Math.min(centerX-pillWidth*.48,width-centerX-pillWidth*.48)-6);
-        rx=Math.min(ball.width*sx*.60+20,availableX);
-        ry=ball.height*sy*.60+6;
-      };
-      const render=(t)=>{
-        if(!start) start=t;
-        const angle=(elapsed+(t-start))/lap*2*Math.PI;
-        for(let i=0;i<3;i++){
-          const a=angle+(i*2*Math.PI/3)-Math.PI/3;
-          const depth=Math.sin(a); // far side at the top, near side at the bottom
-          const scale=.86+(depth+1)*.10;
-          const x=centerX+Math.cos(a)*rx;
-          const y=centerY+Math.sin(a)*ry*.91;
-          const pill=pills[i];
-          pill.style.zIndex=depth<-.12?'2':'6';
-          pill.style.transform=`translate3d(${(x-pillSizes[i].width/2).toFixed(2)}px,${(y-pillSizes[i].height/2).toFixed(2)}px,0) scale(${scale.toFixed(3)})`;
-          pill.style.opacity=(.57+(depth+1)*.215).toFixed(3);
-          pill.style.filter=depth>.2?'brightness(1.13)':'brightness(.89)';
-        }
-        frame=requestAnimationFrame(render);
-      };
-      function stop(){if(frame){cancelAnimationFrame(frame);frame=0;}}
-      function startOrbit(){
-        if(document.hidden||reduced.matches)return;
-        if(!hero.classList.contains('orbit-ready'))hero.classList.add('orbit-ready');
-        measure();start=0;frame=requestAnimationFrame(render);
+      var lang='es';
+      function apply(next){
+        lang=T[next]?next:'es';
+        var t=T[lang];
+        document.documentElement.lang=lang;
+        document.title=t.title;
+        document.querySelector('meta[name="description"]').content=t.desc;
+        [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){var k=el.getAttribute('data-i18n');if(t[k])el.textContent=t[k]});
+        [].forEach.call(document.querySelectorAll('.direct-wa'),function(a){a.href='https://wa.me/'+NUMBER+'?text='+encodeURIComponent(t.msg);a.target='_blank';a.rel='noopener noreferrer'});
+        document.getElementById('lang').textContent=t.other;
+        try{localStorage.setItem('services-language',lang)}catch(e){}
       }
-      const resizeObserver=new ResizeObserver(()=>{
-        if(hero.classList.contains('orbit-ready')) measure();
-      });
-      resizeObserver.observe(hero);
-      window.addEventListener('resize',measure,{passive:true});
-      document.addEventListener('visibilitychange',()=>{if(document.hidden){if(start)elapsed+=performance.now()-start;stop();start=0;}else startOrbit();});
-      reduced.addEventListener('change',()=>{
-        if(reduced.matches){stop();hero.classList.remove('orbit-ready');pills.forEach(p=>p.removeAttribute('style'));}
-        else{elapsed=0;startOrbit();}
-      });
-      startOrbit();
+      document.getElementById('lang').addEventListener('click',function(){apply(lang==='es'?'en':'es')});
+      try{lang=localStorage.getItem('services-language')||'es'}catch(e){}
+      apply(lang);
     })();
   </script>
 </body>

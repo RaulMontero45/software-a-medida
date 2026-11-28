@@ -7,59 +7,59 @@
   <meta name="theme-color" content="#16181b">
   <title>Barbería Don Corte | Ejemplo de reservas en línea</title>
   <style>
-    :root{--bg:#f4f2ee;--card:#fff;--ink:#16181b;--sub:#6b6f76;--gold:#b8893b;--line:#e2ded6}
+    :root{--bg:#fff;--card:#fff;--ink:#111;--sub:#555;--gold:#b8893b;--line:#aaa}
     *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5}
     button,input{font:inherit;color:inherit}button{cursor:pointer}
     :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     .demo-bar{background:#2b2f35;color:#e8eaec;font-size:12.5px;padding:9px 16px;display:flex;gap:8px 16px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
     .demo-bar a{color:#ffa16c;font-weight:700;text-decoration:none;white-space:nowrap}
-    .top{background:var(--ink);color:#fff;padding:34px 16px 30px;text-align:center}
-    h1{margin:6px 0 4px;font-size:clamp(1.9rem,6vw,2.6rem);letter-spacing:.04em;text-transform:uppercase;font-weight:800}
+    .top{background:var(--ink);color:#fff;padding:24px 16px 20px}
+    .top>*{max-width:640px;margin-left:auto;margin-right:auto}
+    h1{margin:0 auto 4px;font-size:30px;line-height:1.15}
     h1 span{color:var(--gold)}
-    .top p{margin:0;color:#b9bcc2;font-size:13.5px}
-    .wrap{width:min(720px,100% - 32px);margin:22px auto 60px;display:grid;gap:14px}
-    section{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-    h2{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:9px}
-    h2 i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+    .top p{margin:0 auto;font-size:15px}
+    .wrap{width:min(640px,100% - 32px);margin:8px auto 60px;display:grid;gap:10px}
+    section{min-width:0;border-top:1px solid #999;padding:16px 0 4px}
+    h2{margin:0 0 12px;font-size:18px}
     .opts{display:grid;gap:8px}
-    .svc{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:12px 14px;text-align:left;width:100%}
+    .svc{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;text-align:left;width:100%}
     .svc small{display:block;color:var(--sub);font-size:12px}
     .svc b{font-size:15px;white-space:nowrap}
     [aria-pressed="true"]{border-color:var(--ink)!important;background:var(--ink)!important;color:#fff!important}
     [aria-pressed="true"] small{color:#c9ccd1}
     .days{display:flex;gap:8px;overflow:auto;padding-bottom:4px;scrollbar-width:thin}
-    .day{flex:0 0 auto;min-width:64px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:9px 6px;text-align:center}
+    .day{flex:0 0 auto;min-width:64px;border:1.5px solid var(--line);border-radius:4px;background:#fff;padding:9px 6px;text-align:center}
     .day small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
     .day b{font-size:19px}
     .day[aria-pressed="true"] small{color:#c9ccd1}
     .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
-    .slot{border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:9px 0;font-weight:600;font-size:14px}
-    .slot:disabled{background:#efede8;color:#a9a59c;text-decoration:line-through;cursor:not-allowed}
+    .slot{border:1.5px solid var(--line);border-radius:4px;background:#fff;padding:9px 0;font-weight:600;font-size:14px}
+    .slot:disabled{background:#eee;color:#888;text-decoration:line-through;cursor:not-allowed}
     .empty{color:var(--sub);font-size:13.5px;margin:0}
     label{display:block;font-size:12.5px;font-weight:700;margin:0 0 5px}
-    input{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;margin-bottom:14px}
-    .sum{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:14px}
-    .btn{width:100%;border:0;border-radius:11px;background:var(--gold);color:#fff;font-weight:800;padding:14px}
+    input{width:100%;border:1.5px solid var(--line);border-radius:4px;padding:11px 12px;background:#fff;margin-bottom:14px}
+    .sum{background:#f1f1f1;padding:12px 14px;font-size:15px;margin-bottom:14px}
+    .btn{width:100%;border:2px solid #111;border-radius:4px;background:#25d366;color:#04310f;font-weight:bold;padding:14px}
     .btn:disabled{opacity:.5;cursor:not-allowed}
-    .btn.ghost{background:transparent;color:var(--sub);font-weight:600;margin-top:6px}
-    dialog{border:0;border-radius:16px;padding:22px;width:min(460px,100% - 24px);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+    .btn.ghost{background:transparent;border:0;color:var(--ink);font-weight:normal;text-decoration:underline;margin-top:6px}
+    dialog{border:2px solid #111;border-radius:4px;padding:22px;width:min(460px,100% - 24px);color:var(--ink);}
     dialog::backdrop{background:rgba(22,24,27,.6)}
     dialog h2{font-size:19px}
     .hint{font-size:12.5px;color:var(--sub);margin:0 0 12px}
-    .phone{background:#e9e1d8;border-radius:12px;padding:14px;margin:0 0 14px}
-    .bubble{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:10px 12px;white-space:pre-wrap;font-size:13.5px;margin-left:auto;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
-    .cta{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;font-weight:800;border-radius:11px;padding:13px}
+    .phone{background:#e9e1d8;border-radius:4px;padding:14px;margin:0 0 14px}
+    .bubble{background:#dcf8c6;border-radius:4px;padding:10px 12px;white-space:pre-wrap;font-size:13.5px;margin-left:auto;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+    .cta{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;font-weight:800;border-radius:4px;padding:13px}
   </style>
 </head>
 <body>
   <div class="demo-bar"><span>Ejemplo de demostración · negocio ficticio</span><a class="wa" href="https://wa.me/50688728562">¿Querés uno así para tu negocio? Escribinos</a><a href="../#ejemplos">Volver</a></div>
-  <header class="top"><h1>Don <span>Corte</span></h1><p>Barbería · Reservá tu espacio en un minuto</p></header>
+  <header class="top"><h1>Barbería <span>Don Corte</span></h1><p>Reservá tu cita aquí</p></header>
   <main class="wrap">
-    <section><h2><i>1</i>¿Qué te hacemos?</h2><div class="opts" id="svcs"></div></section>
-    <section><h2><i>2</i>¿Qué día?</h2><div class="days" id="days"></div></section>
-    <section><h2><i>3</i>¿A qué hora?</h2><div class="slots" id="slots"></div></section>
-    <section><h2><i>4</i>Confirmá</h2>
+    <section><h2>Servicio</h2><div class="opts" id="svcs"></div></section>
+    <section><h2>Día</h2><div class="days" id="days"></div></section>
+    <section><h2>Hora</h2><div class="slots" id="slots"></div></section>
+    <section><h2>Tus datos</h2>
       <label for="name">Tu nombre</label><input id="name" autocomplete="name" placeholder="Ej.: Carlos">
       <div class="sum" id="sum">Elegí servicio, día y hora.</div>
       <button class="btn" id="go" disabled>Reservar por WhatsApp</button>
