@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3f6f9">
+  <title>Pulpería La Esquina — Ejemplo de inventario y ventas</title>
+  <style>
+    :root{--bg:#f3f6f9;--card:#fff;--ink:#1c2733;--sub:#64717f;--blue:#1f6feb;--line:#dde4ec;--warn:#b45309;--warn-bg:#fef3c7;--bad:#b91c1c;--bad-bg:#fee2e2;--ok:#15803d}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:14.5px;line-height:1.5}
+    button,input{font:inherit;color:inherit}button{cursor:pointer}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+    .demo-bar{background:#2b2f35;color:#e8eaec;font-size:12.5px;padding:9px 16px;display:flex;gap:8px 16px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+    .demo-bar a{color:#ffa16c;font-weight:700;text-decoration:none;white-space:nowrap}
+    .wrap{width:min(1000px,100% - 32px);margin:auto;padding:24px 0 60px}
+    .head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    h1{margin:0;font-size:clamp(1.4rem,4.5vw,1.8rem);letter-spacing:-.02em}
+    .head p{margin:2px 0 0;color:var(--sub);font-size:13px}
+    .reset{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--sub)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+    .stat small{display:block;color:var(--sub);font-size:12px}
+    .stat b{font-size:clamp(1.2rem,4vw,1.6rem);letter-spacing:-.02em}
+    .cols{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start}
+    .panel{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .panel h2{margin:0;padding:13px 16px;font-size:14px;border-bottom:1px solid var(--line)}
+    .scroll{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);text-align:left;font-weight:700}
+    th,td{padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+    td:first-child{white-space:normal}
+    tr:last-child td{border-bottom:0}
+    td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+    .tag{display:inline-block;border-radius:99px;font-size:11px;font-weight:700;padding:2px 8px;margin-left:6px}
+    .tag.low{background:var(--warn-bg);color:var(--warn)}.tag.out{background:var(--bad-bg);color:var(--bad)}
+    .act{display:flex;gap:6px;justify-content:flex-end}
+    .act button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700}
+    .act .sell{background:var(--blue);border-color:var(--blue);color:#fff}
+    .act button:disabled{opacity:.4;cursor:not-allowed}
+    .log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+    .log li{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:13px}
+    .log li span:last-child{color:var(--ok);font-weight:700;white-space:nowrap}
+    .log .none{color:var(--sub);justify-content:flex-start}
+    form{padding:14px 16px;display:grid;gap:9px;border-top:1px solid var(--line)}
+    form h3{margin:0;font-size:13px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff}
+    form button{border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;padding:10px}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    @media (max-width:760px){.cols{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:11px 12px}th,td{padding:9px 7px}th:first-child,td:first-child{padding-left:12px}th:last-child,td:last-child{padding-right:12px}.tag{margin-left:0;display:table;margin-top:2px}.act button{padding:6px 8px}}
+  </style>
+</head>
+<body>
+  <div class="demo-bar"><span>Ejemplo de demostración · negocio ficticio</span><a class="wa" href="https://wa.me/50688728562">¿Querés uno así para tu negocio? Escribinos →</a><a href="../#ejemplos">← Volver</a></div>
+  <div class="wrap">
+    <div class="head"><div><h1>Pulpería La Esquina</h1><p>Inventario y ventas del día · probalo, los cambios se guardan solo en tu navegador</p></div><button class="reset" id="reset" type="button">Reiniciar ejemplo</button></div>
+    <div class="stats">
+      <div class="stat"><small>Ventas de hoy</small><b id="s-sales">₡0</b></div>
+      <div class="stat"><small>Unidades vendidas</small><b id="s-units">0</b></div>
+      <div class="stat"><small>Por reponer</small><b id="s-low">0</b></div>
+    </div>
+    <div class="cols">
+      <div class="panel"><h2>Productos</h2><div class="scroll"><table><thead><tr><th>Producto</th><th class="num">Precio</th><th class="num">Stock</th><th><span class="sr">Acciones</span></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+      <div class="panel"><h2>Ventas de hoy</h2><ul class="log" id="log"></ul>
+        <form id="new"><h3>Agregar producto</h3>
+          <label class="sr" for="n-name">Nombre</label><input id="n-name" placeholder="Nombre" required maxlength="40">
+          <div class="two"><div><label class="sr" for="n-price">Precio</label><input id="n-price" type="number" min="1" step="1" placeholder="Precio ₡" required></div><div><label class="sr" for="n-stock">Existencia</label><input id="n-stock" type="number" min="0" step="1" placeholder="Existencia" required></div></div>
+          <button type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    (()=>{
+      const WA='https://wa.me/50688728562?text='+encodeURIComponent('Hola, vi el ejemplo de inventario y ventas y quiero algo así para mi negocio.');
+      document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener noreferrer'});
+      const KEY='demo-inventario-v1';
+      const seed=()=>({items:[
+        {n:'Arroz 1 kg',p:1150,s:24,m:6},{n:'Frijoles negros 800 g',p:1400,s:5,m:6},{n:'Café molido 250 g',p:2300,s:12,m:4},
+        {n:'Leche 1 L',p:950,s:3,m:8},{n:'Huevos (cartón 15)',p:2100,s:9,m:3},{n:'Pan cuadrado',p:1600,s:0,m:4},
+        {n:'Refresco 2 L',p:1500,s:18,m:6},{n:'Jabón en barra',p:700,s:14,m:5}],log:[]});
+      let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+      if(!db||!Array.isArray(db.items))db=seed();
+      const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+      const money=n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+      const $=id=>document.getElementById(id);
+      const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      function draw(){
+        $('rows').innerHTML=db.items.map((i,k)=>{
+          const tag=i.s===0?'<span class="tag out">Agotado</span>':i.s<=i.m?'<span class="tag low">Poco</span>':'';
+          return `<tr><td>${esc(i.n)}${tag}</td><td class="num">${money(i.p)}</td><td class="num">${i.s}</td><td><div class="act"><button type="button" class="sell" data-k="${k}" data-a="sell" ${i.s?'':'disabled'} aria-label="Vender uno de ${esc(i.n)}">Vender</button><button type="button" data-k="${k}" data-a="add" aria-label="Reponer ${esc(i.n)}">+6</button></div></td></tr>`}).join('');
+        $('log').innerHTML=db.log.length?db.log.map(l=>`<li><span>${l.t} · ${esc(l.n)}</span><span>+${money(l.p)}</span></li>`).join(''):'<li class="none">Todavía no hay ventas. Tocá “Vender”.</li>';
+        $('s-sales').textContent=money(db.log.reduce((a,l)=>a+l.p,0));
+        $('s-units').textContent=db.log.length;
+        $('s-low').textContent=db.items.filter(i=>i.s<=i.m).length;
+      }
+      $('rows').addEventListener('click',e=>{
+        const b=e.target.closest('button[data-k]');if(!b)return;const i=db.items[+b.dataset.k];
+        if(b.dataset.a==='sell'&&i.s>0){i.s--;const d=new Date();db.log.unshift({n:i.n,p:i.p,t:`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`})}
+        if(b.dataset.a==='add')i.s+=6;
+        save();draw();
+      });
+      $('new').addEventListener('submit',e=>{
+        e.preventDefault();
+        const n=$('n-name').value.trim(),p=Math.round(+$('n-price').value),s=Math.round(+$('n-stock').value);
+        if(!n||!(p>0)||!(s>=0))return;
+        db.items.push({n,p,s,m:3});e.target.reset();save();draw();
+      });
+      $('reset').onclick=()=>{db=seed();save();draw()};
+      draw();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#16181b">
+  <title>Barbería Don Corte — Ejemplo de reservas en línea</title>
+  <style>
+    :root{--bg:#f4f2ee;--card:#fff;--ink:#16181b;--sub:#6b6f76;--gold:#b8893b;--line:#e2ded6}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:15px;line-height:1.5}
+    button,input{font:inherit;color:inherit}button{cursor:pointer}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .demo-bar{background:#2b2f35;color:#e8eaec;font-size:12.5px;padding:9px 16px;display:flex;gap:8px 16px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+    .demo-bar a{color:#ffa16c;font-weight:700;text-decoration:none;white-space:nowrap}
+    .top{background:var(--ink);color:#fff;padding:38px 16px 34px;text-align:center}
+    .top .mark{font-size:34px}
+    h1{margin:6px 0 4px;font-size:clamp(1.9rem,6vw,2.6rem);letter-spacing:.04em;text-transform:uppercase;font-weight:800}
+    h1 span{color:var(--gold)}
+    .top p{margin:0;color:#b9bcc2;font-size:13.5px}
+    .wrap{width:min(720px,100% - 32px);margin:22px auto 60px;display:grid;gap:14px}
+    section{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+    h2{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:9px}
+    h2 i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+    .opts{display:grid;gap:8px}
+    .svc{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:12px 14px;text-align:left;width:100%}
+    .svc small{display:block;color:var(--sub);font-size:12px}
+    .svc b{font-size:15px;white-space:nowrap}
+    [aria-pressed="true"]{border-color:var(--ink)!important;background:var(--ink)!important;color:#fff!important}
+    [aria-pressed="true"] small{color:#c9ccd1}
+    .days{display:flex;gap:8px;overflow:auto;padding-bottom:4px;scrollbar-width:thin}
+    .day{flex:0 0 auto;min-width:64px;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:9px 6px;text-align:center}
+    .day small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+    .day b{font-size:19px}
+    .day[aria-pressed="true"] small{color:#c9ccd1}
+    .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+    .slot{border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:9px 0;font-weight:600;font-size:14px}
+    .slot:disabled{background:#efede8;color:#a9a59c;text-decoration:line-through;cursor:not-allowed}
+    .empty{color:var(--sub);font-size:13.5px;margin:0}
+    label{display:block;font-size:12.5px;font-weight:700;margin:0 0 5px}
+    input{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;margin-bottom:14px}
+    .sum{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+    .btn{width:100%;border:0;border-radius:11px;background:var(--gold);color:#fff;font-weight:800;padding:14px}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .btn.ghost{background:transparent;color:var(--sub);font-weight:600;margin-top:6px}
+    dialog{border:0;border-radius:16px;padding:22px;width:min(460px,100% - 24px);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+    dialog::backdrop{background:rgba(22,24,27,.6)}
+    dialog h2{font-size:19px}
+    .hint{font-size:12.5px;color:var(--sub);margin:0 0 12px}
+    .phone{background:#e9e1d8;border-radius:12px;padding:14px;margin:0 0 14px}
+    .bubble{background:#dcf8c6;border-radius:10px 10px 2px 10px;padding:10px 12px;white-space:pre-wrap;font-size:13.5px;margin-left:auto;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+    .cta{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;font-weight:800;border-radius:11px;padding:13px}
+  </style>
+</head>
+<body>
+  <div class="demo-bar"><span>Ejemplo de demostración · negocio ficticio</span><a class="wa" href="https://wa.me/50688728562">¿Querés uno así para tu negocio? Escribinos →</a><a href="../#ejemplos">← Volver</a></div>
+  <header class="top"><div class="mark" aria-hidden="true">💈</div><h1>Don <span>Corte</span></h1><p>Barbería · Reservá tu espacio en un minuto</p></header>
+  <main class="wrap">
+    <section><h2><i>1</i>¿Qué te hacemos?</h2><div class="opts" id="svcs"></div></section>
+    <section><h2><i>2</i>¿Qué día?</h2><div class="days" id="days"></div></section>
+    <section><h2><i>3</i>¿A qué hora?</h2><div class="slots" id="slots"></div></section>
+    <section><h2><i>4</i>Confirmá</h2>
+      <label for="name">Tu nombre</label><input id="name" autocomplete="name" placeholder="Ej.: Carlos">
+      <div class="sum" id="sum">Elegí servicio, día y hora.</div>
+      <button class="btn" id="go" disabled>Reservar por WhatsApp</button>
+    </section>
+  </main>
+  <dialog id="dlg" aria-labelledby="dt">
+    <h2 id="dt">Así le llega la reserva al negocio</h2>
+    <p class="hint">En una página real, este mensaje se abre en WhatsApp listo para enviar. Se acabó el “¿tiene campo mañana?” veinte veces al día.</p>
+    <div class="phone"><div class="bubble" id="bubble"></div></div>
+    <a class="cta wa" href="https://wa.me/50688728562">Quiero reservas así para mi negocio</a>
+    <button class="btn ghost" id="close">Cerrar</button>
+  </dialog>
+  <script>
+    (()=>{
+      const WA='https://wa.me/50688728562?text='+encodeURIComponent('Hola, vi el ejemplo de reservas en línea y quiero algo así para mi negocio.');
+      document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener noreferrer'});
+      const S=[{n:'Corte clásico',t:'30 min',p:4000},{n:'Corte + barba',t:'45 min',p:6000},{n:'Barba y perfilado',t:'20 min',p:3000},{n:'Corte de niño',t:'25 min',p:3500}];
+      const money=n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+      const $=id=>document.getElementById(id);
+      const st={svc:null,day:null,slot:null};
+      const DN=['dom','lun','mar','mié','jue','vie','sáb'],DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
+      const days=[];for(let i=0,d=new Date();days.length<7;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==0)days.push(x)}
+      const press=(box,btn)=>[...box.children].forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='svc';b.setAttribute('aria-pressed','false');b.innerHTML=`<span>${s.n}<small>${s.t}</small></span><b>${money(s.p)}</b>`;b.onclick=()=>{st.svc=i;press($('svcs'),b);sum()};$('svcs').append(b)});
+      days.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='day';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',`${DL[d.getDay()]} ${d.getDate()} de ${MN[d.getMonth()]}`);b.innerHTML=`<small>${i===0&&d.toDateString()===new Date().toDateString()?'hoy':DN[d.getDay()]}</small><b>${d.getDate()}</b>`;b.onclick=()=>{st.day=i;st.slot=null;press($('days'),b);slots();sum()};$('days').append(b)});
+      function slots(){
+        const box=$('slots');box.innerHTML='';
+        if(st.day===null){box.innerHTML='<p class="empty">Primero elegí un día.</p>';return}
+        const d=days[st.day],last=d.getDay()===6?14:18;
+        for(let m=9*60;m<last*60;m+=30){
+          const label=`${Math.floor(m/60)}:${m%60?'30':'00'}`;
+          const taken=((d.getDate()*7+m/30*13)%10)<4; // deterministic "ocupado" pattern for the demo
+          const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=label;b.disabled=taken;b.setAttribute('aria-pressed','false');
+          if(taken)b.setAttribute('aria-label',label+', ocupado');
+          b.onclick=()=>{st.slot=label;press(box,b);sum()};box.append(b);
+        }
+      }
+      function sum(){
+        const ok=st.svc!==null&&st.day!==null&&st.slot;
+        $('go').disabled=!ok;
+        if(!ok){$('sum').textContent='Elegí servicio, día y hora.';return null}
+        const d=days[st.day],s=S[st.svc];
+        const when=`${DL[d.getDay()]} ${d.getDate()} de ${MN[d.getMonth()]}, ${st.slot}`;
+        $('sum').innerHTML=`<b>${s.n}</b> · ${money(s.p)}<br>${when}`;
+        return {s,when};
+      }
+      $('go').onclick=()=>{
+        const r=sum();if(!r)return;
+        const name=$('name').value.trim()||'(sin nombre)';
+        $('bubble').textContent=`Hola, quiero reservar:\n\n• Servicio: ${r.s.n} (${money(r.s.p)})\n• Día y hora: ${r.when}\n• Nombre: ${name}`;
+        $('dlg').showModal();
+      };
+      $('close').onclick=()=>$('dlg').close();
+      $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+      slots();
+    })();
+  </script>
+</body>
+</html>
