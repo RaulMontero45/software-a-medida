@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#16181b">
-  <title>Barbería Don Corte — Ejemplo de reservas en línea</title>
+  <title>Barbería Don Corte | Ejemplo de reservas en línea</title>
   <style>
     :root{--bg:#f4f2ee;--card:#fff;--ink:#16181b;--sub:#6b6f76;--gold:#b8893b;--line:#e2ded6}
     *,*::before,*::after{box-sizing:border-box}
@@ -14,8 +14,7 @@
     :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     .demo-bar{background:#2b2f35;color:#e8eaec;font-size:12.5px;padding:9px 16px;display:flex;gap:8px 16px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
     .demo-bar a{color:#ffa16c;font-weight:700;text-decoration:none;white-space:nowrap}
-    .top{background:var(--ink);color:#fff;padding:38px 16px 34px;text-align:center}
-    .top .mark{font-size:34px}
+    .top{background:var(--ink);color:#fff;padding:34px 16px 30px;text-align:center}
     h1{margin:6px 0 4px;font-size:clamp(1.9rem,6vw,2.6rem);letter-spacing:.04em;text-transform:uppercase;font-weight:800}
     h1 span{color:var(--gold)}
     .top p{margin:0;color:#b9bcc2;font-size:13.5px}
@@ -54,8 +53,8 @@
   </style>
 </head>
 <body>
-  <div class="demo-bar"><span>Ejemplo de demostración · negocio ficticio</span><a class="wa" href="https://wa.me/50688728562">¿Querés uno así para tu negocio? Escribinos →</a><a href="../#ejemplos">← Volver</a></div>
-  <header class="top"><div class="mark" aria-hidden="true">💈</div><h1>Don <span>Corte</span></h1><p>Barbería · Reservá tu espacio en un minuto</p></header>
+  <div class="demo-bar"><span>Ejemplo de demostración · negocio ficticio</span><a class="wa" href="https://wa.me/50688728562">¿Querés uno así para tu negocio? Escribinos</a><a href="../#ejemplos">Volver</a></div>
+  <header class="top"><h1>Don <span>Corte</span></h1><p>Barbería · Reservá tu espacio en un minuto</p></header>
   <main class="wrap">
     <section><h2><i>1</i>¿Qué te hacemos?</h2><div class="opts" id="svcs"></div></section>
     <section><h2><i>2</i>¿Qué día?</h2><div class="days" id="days"></div></section>
@@ -110,7 +109,7 @@
       $('go').onclick=()=>{
         const r=sum();if(!r)return;
         const name=$('name').value.trim()||'(sin nombre)';
-        $('bubble').textContent=`Hola, quiero reservar:\n\n• Servicio: ${r.s.n} (${money(r.s.p)})\n• Día y hora: ${r.when}\n• Nombre: ${name}`;
+        $('bubble').textContent=`Hola, quiero reservar:\n\n- Servicio: ${r.s.n} (${money(r.s.p)})\n- Día y hora: ${r.when}\n- Nombre: ${name}`;
         $('dlg').showModal();
       };
       $('close').onclick=()=>$('dlg').close();
