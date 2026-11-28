@@ -37,7 +37,7 @@
     .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
     .slot{border:1.5px solid var(--line);border-radius:2px;background:#fff;padding:9px 0;font-weight:600;font-size:14px}
     .slot:disabled{background:#eee;color:#888;text-decoration:line-through;cursor:not-allowed}
-    .empty{color:var(--sub);font-size:13.5px;margin:0}
+    .empty{grid-column:1/-1;color:var(--sub);font-size:15px;margin:0}
     label{display:block;font-size:12.5px;font-weight:700;margin:0 0 5px}
     input{width:100%;border:1.5px solid var(--line);border-radius:2px;padding:11px 12px;background:#fff;margin-bottom:14px}
     .sum{background:#f1f1f1;padding:12px 14px;font-size:15px;margin-bottom:14px}
@@ -54,8 +54,8 @@
   </style>
 </head>
 <body>
-  <div class="demo-bar"><span>Ejemplo de demostración · negocio ficticio</span><a class="wa" href="https://wa.me/50688728562">¿Quiere uno así para su negocio? Escríbanos</a><a href="../#ejemplos">Volver</a></div>
-  <header class="top"><h1>Barbería <span>Don Corte</span></h1><p>Reserve su cita aquí</p></header>
+  <div class="demo-bar"><span id="demo-note">Ejemplo de demostración · negocio ficticio</span><a class="wa" href="https://wa.me/50688728562">¿Quiere uno así para su negocio? Escríbanos</a><a href="../#ejemplos">Volver</a></div>
+  <header class="top"><h1 id="biz">Barbería <span>Don Corte</span></h1><p>Reserve su cita aquí</p></header>
   <main class="wrap">
     <section><h2>Servicio</h2><div class="opts" id="svcs"></div></section>
     <section><h2>Día</h2><div class="days" id="days"></div></section>
@@ -75,7 +75,14 @@
   </dialog>
   <script>
     (()=>{
-      const WA='https://wa.me/50688728562?text='+encodeURIComponent('Hola, vi el ejemplo de reservas en línea y quiero algo así para mi negocio.');
+      // A link like ?n=Barbería+El+Tigre shows that business name instead of the fictional one.
+      const NAME=(new URLSearchParams(location.search).get('n')||'').replace(/\s+/g,' ').trim().slice(0,40);
+      if(NAME){
+        document.getElementById('biz').textContent=NAME;
+        document.getElementById('demo-note').textContent='Ejemplo de demostración para '+NAME;
+        document.title=NAME+' | Ejemplo';
+      }
+      const WA='https://wa.me/50688728562?text='+encodeURIComponent(NAME?'Hola, soy de '+NAME+'. Vi el ejemplo de reservas en línea y quiero algo así para mi negocio.':'Hola, vi el ejemplo de reservas en línea y quiero algo así para mi negocio.');
       document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener noreferrer'});
       const S=[{n:'Corte clásico',t:'30 min',p:4000},{n:'Corte + barba',t:'45 min',p:6000},{n:'Barba y perfilado',t:'20 min',p:3000},{n:'Corte de niño',t:'25 min',p:3500}];
       const money=n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
