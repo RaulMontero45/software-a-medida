@@ -4,89 +4,81 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#16181b">
+  <meta name="theme-color" content="#0c0c0c">
   <title>Barbería Don Corte | Ejemplo de reservas en línea</title>
   <link rel="stylesheet" href="../fonts/archivo.css">
+  <link rel="stylesheet" href="demo.css">
   <style>
-    :root{--bg:#fff;--card:#fff;--ink:#111;--sub:#555;--gold:#b8893b;--line:#aaa}
-    *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
-    button,input{font:inherit;color:inherit}button{cursor:pointer}
-    :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-    .demo-bar{background:#2b2f35;color:#e8eaec;font-size:12.5px;padding:9px 16px;display:flex;gap:8px 16px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
-    .demo-bar a{color:#ffa16c;font-weight:700;text-decoration:none;white-space:nowrap}
-    .top{background:var(--ink);color:#fff;padding:24px 16px 20px}
-    .top>*{max-width:640px;margin-left:auto;margin-right:auto}
-    h1{margin:0 auto 4px;font-size:34px;line-height:1.05;letter-spacing:-.02em;font-weight:800}
-    h1 span{color:var(--gold)}
-    .top p{margin:0 auto;font-size:15px}
-    .wrap{width:min(640px,100% - 32px);margin:8px auto 60px;display:grid;gap:10px}
-    section{min-width:0;border-top:1px solid #999;padding:16px 0 4px}
-    h2{margin:0 0 12px;font-size:18px}
-    .opts{display:grid;gap:8px}
-    .svc{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:2px;background:#fff;padding:12px 14px;text-align:left;width:100%}
-    .svc small{display:block;color:var(--sub);font-size:12px}
-    .svc b{font-size:15px;white-space:nowrap}
-    [aria-pressed="true"]{border-color:var(--ink)!important;background:var(--ink)!important;color:#fff!important}
-    [aria-pressed="true"] small{color:#c9ccd1}
-    .days{display:flex;gap:8px;overflow:auto;padding-bottom:4px;scrollbar-width:thin}
-    .day{flex:0 0 auto;min-width:64px;border:1.5px solid var(--line);border-radius:2px;background:#fff;padding:9px 6px;text-align:center}
-    .day small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
-    .day b{font-size:19px}
-    .day[aria-pressed="true"] small{color:#c9ccd1}
-    .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
-    .slot{border:1.5px solid var(--line);border-radius:2px;background:#fff;padding:9px 0;font-weight:600;font-size:14px}
-    .slot:disabled{background:#eee;color:#888;text-decoration:line-through;cursor:not-allowed}
-    .empty{grid-column:1/-1;color:var(--sub);font-size:15px;margin:0}
-    label{display:block;font-size:12.5px;font-weight:700;margin:0 0 5px}
-    input{width:100%;border:1.5px solid var(--line);border-radius:2px;padding:11px 12px;background:#fff;margin-bottom:14px}
-    .sum{background:#f1f1f1;padding:12px 14px;font-size:15px;margin-bottom:14px}
-    .btn{width:100%;border:0;border-radius:2px;background:#25d366;color:#04310f;font-weight:bold;padding:14px}
-    .btn:disabled{opacity:.5;cursor:not-allowed}
-    .btn.ghost{background:transparent;border:0;color:var(--ink);font-weight:400;text-decoration:underline;margin-top:6px}
-    dialog{border:1px solid #111;border-radius:2px;padding:22px;width:min(460px,100% - 24px);color:var(--ink);}
-    dialog::backdrop{background:rgba(22,24,27,.6)}
-    dialog h2{font-size:19px}
-    .hint{font-size:12.5px;color:var(--sub);margin:0 0 12px}
-    .phone{background:#e9e1d8;border-radius:2px;padding:14px;margin:0 0 14px}
-    .bubble{background:#dcf8c6;border-radius:2px;padding:10px 12px;white-space:pre-wrap;font-size:13.5px;margin-left:auto;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
-    .cta{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;font-weight:800;border-radius:2px;padding:13px}
+    .shop {background:#1d3557}
+    .opts {display:grid;gap:6px}
+    .svc {display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:#f3f3f3;padding:14px 16px;text-align:left;width:100%}
+    .svc span {font-size:18px;font-weight:700}
+    .svc small {display:block;font-size:14px;font-weight:400}
+    .svc b {font-size:19px;font-weight:800;white-space:nowrap}
+    .days {display:flex;gap:6px;overflow:auto;padding-bottom:4px;scrollbar-width:none}
+    .day {flex:0 0 auto;min-width:66px;border:0;background:#f3f3f3;padding:10px 6px;text-align:center}
+    .day small {display:block;font-size:13px}
+    .day b {font-size:22px;font-weight:800}
+    .slots {display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}
+    .slot {border:0;background:#f3f3f3;padding:12px 0;font-weight:700;font-size:16px}
+    .slot:disabled {background:none;color:#999;font-weight:400;text-decoration:line-through;cursor:not-allowed}
+    [aria-pressed="true"] {background:#0c0c0c!important;color:#fff!important}
+    .empty {grid-column:1/-1;margin:0}
+    .sum {background:#f3f3f3;padding:14px 16px;margin-bottom:14px}
   </style>
 </head>
 <body>
-  <div class="demo-bar"><span id="demo-note">Ejemplo de demostración · negocio ficticio</span><a class="wa" href="https://wa.me/50688728562">¿Quiere uno así para su negocio? Escríbanos</a><a href="../#ejemplos">Volver</a></div>
-  <header class="top"><h1 id="biz">Barbería <span>Don Corte</span></h1><p>Reserve su cita aquí</p></header>
-  <main class="wrap">
-    <section><h2>Servicio</h2><div class="opts" id="svcs"></div></section>
-    <section><h2>Día</h2><div class="days" id="days"></div></section>
-    <section><h2>Hora</h2><div class="slots" id="slots"></div></section>
-    <section><h2>Sus datos</h2>
-      <label for="name">Su nombre</label><input id="name" autocomplete="name" placeholder="Ej.: Carlos">
-      <div class="sum" id="sum">Elija servicio, día y hora.</div>
-      <button class="btn" id="go" disabled>Reservar por WhatsApp</button>
-    </section>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de reservas en línea</b><span>Así reservarían sus clientes. Haga una reserva de prueba y vea cómo le llegaría a su WhatsApp.</span></div></div>
+
+  <header class="shop"><div class="w">
+    <h1 id="biz">Barbería Don Corte</h1>
+    <p>Reserve su cita aquí</p>
+    <p class="info">Lunes a viernes de 9 a 6. Sábados de 9 a 2.</p>
+  </div></header>
+
+  <main class="w">
+    <h2>Servicio</h2><div class="opts" id="svcs"></div>
+    <h2>Día</h2><div class="days" id="days"></div>
+    <h2>Hora</h2><div class="slots" id="slots"></div>
+    <h2>Sus datos</h2>
+    <div class="field"><label for="name">Su nombre</label><input id="name" autocomplete="name" placeholder="Ej.: Carlos"></div>
+    <div class="sum" id="sum">Elija servicio, día y hora.</div>
+    <button class="send" id="go" type="button" disabled>Reservar por WhatsApp</button>
   </main>
+
+  <section class="own"><div class="w">
+    <h2 id="own-title">¿Le serviría en su negocio?</h2>
+    <p>Sus clientes ven qué horas quedan libres y eligen solos, a cualquier hora del día.</p>
+    <p>La cita le llega por WhatsApp con el servicio, el día y la hora.</p>
+    <p>Nosotros lo dejamos listo con sus servicios, sus precios y su horario.</p>
+    <p class="fine">Precio acordado antes de empezar. Pago por SINPE Móvil.</p>
+    <a class="go wa" href="https://wa.me/50688728562">Escríbanos por WhatsApp al 8872-8562</a><br>
+    <a class="back" href="../#ejemplos">Ver los otros ejemplos</a>
+  </div></section>
+
   <dialog id="dlg" aria-labelledby="dt">
-    <h2 id="dt">Así le llega la reserva al negocio</h2>
-    <p class="hint">En una página real, este mensaje se abre en WhatsApp listo para enviar. Se acabó el “¿tiene campo mañana?” veinte veces al día.</p>
+    <h2 id="dt">Así le llegaría a su WhatsApp</h2>
+    <p class="hint">En la página real, este mensaje se abre en el WhatsApp del cliente, listo para enviárselo a usted.</p>
     <div class="phone"><div class="bubble" id="bubble"></div></div>
-    <a class="cta wa" href="https://wa.me/50688728562">Quiero reservas así para mi negocio</a>
-    <button class="btn ghost" id="close">Cerrar</button>
+    <a class="cta wa" href="https://wa.me/50688728562">Quiero reservas así</a>
+    <button class="plain" id="close" type="button">Cerrar</button>
   </dialog>
+
   <script>
     (()=>{
       // A link like ?n=Barbería+El+Tigre shows that business name instead of the fictional one.
       const NAME=(new URLSearchParams(location.search).get('n')||'').replace(/\s+/g,' ').trim().slice(0,40);
+      const $=id=>document.getElementById(id);
       if(NAME){
-        document.getElementById('biz').textContent=NAME;
-        document.getElementById('demo-note').textContent='Ejemplo de demostración para '+NAME;
+        $('biz').textContent=NAME;
+        $('demo-note').textContent='Ejemplo para '+NAME;
+        $('own-title').textContent='¿Le serviría a '+NAME+'?';
         document.title=NAME+' | Ejemplo';
       }
       const WA='https://wa.me/50688728562?text='+encodeURIComponent(NAME?'Hola, soy de '+NAME+'. Vi el ejemplo de reservas en línea y quiero algo así para mi negocio.':'Hola, vi el ejemplo de reservas en línea y quiero algo así para mi negocio.');
       document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener noreferrer'});
-      const S=[{n:'Corte clásico',t:'30 min',p:4000},{n:'Corte + barba',t:'45 min',p:6000},{n:'Barba y perfilado',t:'20 min',p:3000},{n:'Corte de niño',t:'25 min',p:3500}];
+      const S=[{n:'Corte clásico',t:'30 min',p:4000},{n:'Corte y barba',t:'45 min',p:6000},{n:'Barba y perfilado',t:'20 min',p:3000},{n:'Corte de niño',t:'25 min',p:3500}];
       const money=n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-      const $=id=>document.getElementById(id);
       const st={svc:null,day:null,slot:null};
       const DN=['dom','lun','mar','mié','jue','vie','sáb'],DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
       const days=[];for(let i=0,d=new Date();days.length<7;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()!==0)days.push(x)}
@@ -99,7 +91,7 @@
         const d=days[st.day],last=d.getDay()===6?14:18;
         for(let m=9*60;m<last*60;m+=30){
           const label=`${Math.floor(m/60)}:${m%60?'30':'00'}`;
-          const taken=((d.getDate()*7+m/30*13)%10)<4; // deterministic "ocupado" pattern for the demo
+          const taken=((d.getDate()*7+m/30*13)%10)<4; // fixed "taken" pattern so the example always looks half booked
           const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=label;b.disabled=taken;b.setAttribute('aria-pressed','false');
           if(taken)b.setAttribute('aria-label',label+', ocupado');
           b.onclick=()=>{st.slot=label;press(box,b);sum()};box.append(b);
@@ -111,7 +103,7 @@
         if(!ok){$('sum').textContent='Elija servicio, día y hora.';return null}
         const d=days[st.day],s=S[st.svc];
         const when=`${DL[d.getDay()]} ${d.getDate()} de ${MN[d.getMonth()]}, ${st.slot}`;
-        $('sum').innerHTML=`<b>${s.n}</b> · ${money(s.p)}<br>${when}`;
+        $('sum').innerHTML=`<b>${s.n}</b>, ${money(s.p)}<br>${when}`;
         return {s,when};
       }
       $('go').onclick=()=>{
