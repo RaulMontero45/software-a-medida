@@ -33,13 +33,12 @@
     .btn:hover {background:var(--ink)}
     .hero-low .btn {justify-self:end}
 
-    .row {display:grid;grid-template-columns:3fr 9fr;gap:32px;border-top:1px solid var(--ink);padding:26px 0 84px}
-    h2 {margin:0;font-size:17px;font-weight:700}
-    h2 span {color:var(--red);margin-right:12px;font-variant-numeric:tabular-nums}
-    .note {margin:10px 0 0;font-size:15px;max-width:15em}
+    .row {border-top:1px solid var(--ink);padding:30px 0 80px}
+    h2 {margin:0;font-size:34px;line-height:1.05;letter-spacing:-.02em;font-weight:800}
+    .note {margin:10px 0 30px;max-width:34em}
 
-    .list {margin:-14px 0 0;padding:0;list-style:none}
-    .list li {display:grid;grid-template-columns:4fr 5fr;gap:32px;padding:14px 0;border-bottom:1px solid var(--ink)}
+    .list {margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+    .list li {display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:14px 0;border-bottom:1px solid var(--ink)}
     .list b {font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
     .list span {align-self:center}
     .after {margin:18px 0 0}
@@ -51,9 +50,9 @@
     .shots a:hover b {text-decoration:underline}
     .shots span {font-size:15px}
 
-    .tel {display:block;font-size:clamp(54px,12.4vw,168px);line-height:.9;letter-spacing:-.04em;font-weight:800;text-decoration:none;margin:-6px 0 28px}
+    .tel {display:inline-block;white-space:nowrap;font-size:44px;line-height:1.1;letter-spacing:-.02em;font-weight:800;text-decoration:none;margin:0 0 24px}
     .tel:hover {color:var(--red)}
-    .contact p {margin:0 0 24px;max-width:30em}
+    .contact p {margin:10px 0 14px;max-width:34em}
 
     footer {border-top:3px solid var(--ink);padding:18px 0 40px;font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
@@ -65,9 +64,9 @@
       .hero-low {grid-template-columns:1fr;gap:22px;margin-top:32px}
       .hero-low .btn {justify-self:start}
       .lead {font-size:19px}
-      .row {grid-template-columns:1fr;gap:20px;padding:20px 0 56px}
-      .note {max-width:none}
-      .list {margin-top:-8px}
+      .row {padding:24px 0 56px}
+      h2 {font-size:28px}
+      .tel {font-size:36px}
       .list li {grid-template-columns:1fr;gap:4px}
       .list b {font-size:22px}
       .shots {grid-template-columns:1fr;gap:30px}
@@ -97,7 +96,7 @@
 
     <section class="row" id="servicios">
       <div>
-        <h2><span>01</span><span style="color:inherit;margin:0" data-i18n="s_title">Servicios</span></h2>
+        <h2 data-i18n="s_title">Servicios</h2>
         <p class="note" data-i18n="s_note">Pago por SINPE Móvil. El precio se acuerda antes de empezar.</p>
       </div>
       <div>
@@ -114,7 +113,7 @@
 
     <section class="row" id="ejemplos">
       <div>
-        <h2><span>02</span><span style="color:inherit;margin:0" data-i18n="e_title">Ejemplos</span></h2>
+        <h2 data-i18n="e_title">Ejemplos</h2>
         <p class="note" data-i18n="e_note">Tres negocios inventados con sistemas que sí funcionan. Ábralos desde el celular y pruébelos.</p>
       </div>
       <div class="shots">
@@ -126,11 +125,11 @@
 
     <section class="row contact" id="contacto">
       <div>
-        <h2><span>03</span><span style="color:inherit;margin:0" data-i18n="c_title">Contacto</span></h2>
+        <h2 data-i18n="c_title">Contacto</h2>
       </div>
       <div>
-        <a class="tel direct-wa" href="https://wa.me/50688728562">8872-8562</a>
         <p data-i18n="c_text">Escríbanos por WhatsApp y cuéntenos de su negocio. Le respondemos con lo que se puede hacer y cuánto cuesta.</p>
+        <a class="tel direct-wa" href="https://wa.me/50688728562">8872-8562</a><br>
         <a class="btn direct-wa" href="https://wa.me/50688728562" data-i18n="cta">Escríbanos por WhatsApp</a>
       </div>
     </section>
