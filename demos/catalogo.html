@@ -18,7 +18,7 @@
     .cat h2 {margin:22px 0 12px}
     .items {display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
     .item {background:#f3f3f3;display:flex;flex-direction:column}
-    .item img {display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}
+    .item img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#ddd}
     .tx {padding:10px 12px 0;flex:1}
     .item h3 {margin:0;font-size:16px;line-height:1.25;font-weight:700}
     .item p {margin:2px 0 0;font-size:13.5px;line-height:1.35}
@@ -49,6 +49,7 @@
   <main class="w">
     <nav class="jump" id="jump" aria-label="Categorías"></nav>
     <div id="grid"></div>
+    <p class="credit">Fotos de ejemplo de Wikimedia Commons. <a href="creditos.html">Ver créditos</a></p>
     <div class="cart" id="cart" hidden><button id="open" type="button"><span id="count"></span><span id="sum"></span></button></div>
   </main>
 
@@ -96,21 +97,18 @@
       const WA='https://wa.me/50688728562?text='+encodeURIComponent(NAME?'Hola, soy de '+NAME+'. Vi el ejemplo de catálogo con pedidos y quiero algo así para mi negocio.':'Hola, vi el ejemplo de catálogo con pedidos y quiero algo así para mi negocio.');
       document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener noreferrer'});
       const P=[
-        {id:1,f:'zanahoria',c:'Queques',n:'Queque de zanahoria',d:'Con lustre de queso crema. 12 porciones.',p:12000},
-        {id:2,f:'chocolate',c:'Queques',n:'Queque de chocolate',d:'Relleno de dulce de leche. 12 porciones.',p:13500},
-        {id:3,f:'limon',c:'Queques',n:'Queque de limón',d:'Húmedo, con glaseado. 10 porciones.',p:9500},
+        {id:1,f:'chocolate',c:'Tortas y postres',n:'Torta de chocolate',d:'Porción con sirope.',p:2500},
+        {id:2,f:'tresleches',c:'Tortas y postres',n:'Tres leches',d:'Porción individual.',p:2000},
+        {id:3,f:'flan',c:'Tortas y postres',n:'Flan de caramelo',d:'Entero, 8 porciones.',p:7500},
         {id:4,f:'vainilla',c:'Cupcakes',n:'Cupcakes de vainilla',d:'Caja de 6, decorados a su gusto.',p:6000},
-        {id:5,f:'fresa',c:'Cupcakes',n:'Cupcakes de fresa',d:'Caja de 6, con fresa natural.',p:6500},
+        {id:5,f:'fresa',c:'Cupcakes',n:'Cupcakes de fresa',d:'Caja de 6, con relleno de fresa.',p:6500},
         {id:6,f:'galletas',c:'Galletas',n:'Galletas con chispas',d:'Bolsa de 12 galletas grandes.',p:3500},
-        {id:7,f:'cocadas',c:'Galletas',n:'Cocadas',d:'Bolsa de 10 unidades.',p:3000},
-        {id:8,f:'flan',c:'Postres',n:'Flan de coco',d:'Porción individual.',p:1800},
-        {id:9,f:'pie',c:'Postres',n:'Pie de limón',d:'Entero, 8 porciones.',p:8500},
-        {id:10,f:'tresleches',c:'Postres',n:'Tres leches',d:'Porción individual.',p:2000}
+        {id:7,f:'cocadas',c:'Galletas',n:'Cocadas',d:'Bolsa de 10 unidades.',p:3000}
       ];
       const money=n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-      // Product photos: put square JPGs in demos/img/productos/ named after each product's "f" value
-      // (zanahoria.jpg, chocolate.jpg, ...) and set PHOTOS to true. The layout switches to photo tiles.
-      const PHOTOS=false;
+      // Product photos live in demos/img/productos/, one square JPG per product, named after its "f" value.
+      const PHOTOS=true;
+      const slug=c=>c.toLowerCase().replace(/[^a-z]+/g,'-');
       // A link can also carry a brand color: ?c=1d7a4f (six hex digits, no #).
       const C=(new URLSearchParams(location.search).get('c')||'').toLowerCase();
       if(/^[0-9a-f]{6}$/.test(C)){
@@ -121,14 +119,14 @@
       const cart=new Map();
       const grid=$('grid'),dlg=$('dlg');
       const cats=[...new Set(P.map(p=>p.c))];
-      $('jump').innerHTML=cats.map(c=>`<a href="#c-${c}">${c}</a>`).join('');
+      $('jump').innerHTML=cats.map(c=>`<a href="#c-${slug(c)}">${c}</a>`).join('');
       const control=p=>{
         const q=cart.get(p.id)||0;
         return q?`<div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Quitar uno de ${p.n}">−</button><b>${q}</b><button type="button" data-id="${p.id}" data-d="1" aria-label="Agregar otro de ${p.n}">+</button></div>`
                 :`<button type="button" class="add" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`;
       };
       function draw(){
-        grid.innerHTML=cats.map(c=>`<section class="cat" id="c-${c}"><h2>${c}</h2><div class="items">${P.filter(p=>p.c===c).map(p=>`<article class="item">${PHOTOS?`<img src="img/productos/${p.f}.jpg" alt="" loading="lazy" width="500" height="500">`:''}<div class="tx"><h3>${p.n}</h3><p>${p.d}</p><span class="price">${money(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`).join('')}</div></section>`).join('');
+        grid.innerHTML=cats.map(c=>`<section class="cat" id="c-${slug(c)}"><h2>${c}</h2><div class="items">${P.filter(p=>p.c===c).map(p=>`<article class="item">${PHOTOS?`<img src="img/productos/${p.f}.jpg" alt="" loading="lazy" width="500" height="500">`:''}<div class="tx"><h3>${p.n}</h3><p>${p.d}</p><span class="price">${money(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`).join('')}</div></section>`).join('');
         const items=[...cart].map(([id,q])=>({...P.find(p=>p.id===id),q}));
         const n=items.reduce((a,i)=>a+i.q,0),sum=items.reduce((a,i)=>a+i.q*i.p,0);
         $('cart').hidden=!n;$('count').textContent=`Ver pedido (${n})`;$('sum').textContent=money(sum);
