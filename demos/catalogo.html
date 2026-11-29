@@ -9,30 +9,37 @@
   <link rel="stylesheet" href="../fonts/archivo.css">
   <link rel="stylesheet" href="demo.css">
   <style>
-    .shop {background:#d81b60}
-    .chips {display:flex;gap:6px;overflow:auto;padding:16px 0 18px;scrollbar-width:none}
-    .chips button {border:0;background:#eee;padding:10px 16px;font-weight:700;font-size:15px;white-space:nowrap}
-    .chips button[aria-pressed="true"] {background:#0c0c0c;color:#fff}
-    .grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
-    .item {background:#f3f3f3;padding:16px 16px 14px;display:flex;flex-direction:column}
-    .item h3 {margin:0 0 2px;font-size:19px;line-height:1.2;font-weight:700}
-    .item p {margin:0;font-size:15px;flex:1}
-    .item img {display:block;width:calc(100% + 32px);margin:-16px -16px 14px;aspect-ratio:1;object-fit:cover}
-    .photos .grid {grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+    :root {--a:#d81b60;--on:#fff;--tint:#f3f3f3}
+    @supports (background:color-mix(in srgb,red 10%,white)) {:root {--tint:color-mix(in srgb,var(--a) 11%,#fff)}}
+    html {scroll-behavior:smooth;scroll-padding-top:58px}
+    .shop {background:var(--a);color:var(--on);padding:44px 0 38px}
+    .shop h1 {font-size:clamp(42px,12.5vw,84px);line-height:.92}
+    .shop p {margin-top:12px}
+    .jump {position:sticky;top:0;z-index:4;background:#fff;display:flex;gap:22px;overflow:auto;padding:16px 0 14px;scrollbar-width:none;white-space:nowrap}
+    .jump a {font-weight:700;text-decoration:none;color:inherit}
+    .jump a:hover {text-decoration:underline}
+    .cat h2 {margin:34px 0 10px;font-size:clamp(44px,13vw,76px);line-height:.92;letter-spacing:-.04em;color:var(--a)}
+    .items {display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px 40px}
+    .item {display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:12px 14px;margin:0 -14px}
+    .item.in {background:var(--tint)}
+    .item h3 {margin:0;font-size:19px;line-height:1.2;font-weight:700}
+    .item p {margin:1px 0 0;font-size:15px}
+    .price {display:block;margin-top:5px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+    .add,.qty button {width:46px;height:46px;border:0;background:#0c0c0c;color:#fff;font-size:24px;font-weight:700;line-height:1}
+    .qty {display:flex;align-items:center}
+    .qty b {min-width:34px;text-align:center;font-size:18px}
+    .item img {display:none}
+    .photos .items {grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 12px}
+    .photos .item {display:block;padding:0;margin:0;background:none}
+    .photos .item img {display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}
     .photos .item h3 {font-size:17px}
     .photos .item p {display:none}
-    .photos .line {flex-direction:column;align-items:stretch;gap:8px;margin-top:8px}
+    .photos .item .ctl {margin-top:8px}
     .photos .add {width:100%}
-    .photos .qty {justify-content:space-between}
-    .line {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
-    .price {font-size:21px;font-weight:800;letter-spacing:-.01em}
-    .add {border:0;background:#d81b60;color:#fff;font-weight:700;padding:11px 18px}
-    .qty {display:flex;align-items:center;gap:2px}
-    .qty button {width:42px;height:42px;border:0;background:#0c0c0c;color:#fff;font-weight:700;font-size:20px;line-height:1}
-    .qty b {min-width:38px;text-align:center;font-size:18px}
-    .cart {position:sticky;bottom:0;z-index:5;margin-top:22px}
-    .cart button {display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:#0c0c0c;color:#fff;padding:17px 20px;font-weight:700;font-size:17px}
-    .cart button:disabled {background:#ddd;color:#777;cursor:default}
+    .photos .qty {justify-content:space-between;background:var(--tint)}
+    .cart {position:sticky;bottom:0;z-index:5;margin-top:34px}
+    .cart button {display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--a);color:var(--on);padding:18px 20px;font-weight:700;font-size:18px}
+    .cart[hidden] {display:none}
     .lines {list-style:none;margin:0 0 4px;padding:0}
     .lines li {display:flex;justify-content:space-between;gap:12px;padding:5px 0}
     .total {display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:6px 0 20px}
@@ -48,9 +55,9 @@
   </div></header>
 
   <main class="w">
-    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
-    <div class="grid" id="grid"></div>
-    <div class="cart"><button id="open" type="button" disabled><span id="count">Su pedido está vacío</span><span id="sum"></span></button></div>
+    <nav class="jump" id="jump" aria-label="Categorías"></nav>
+    <div id="grid"></div>
+    <div class="cart" id="cart" hidden><button id="open" type="button"><span id="count"></span><span id="sum"></span></button></div>
   </main>
 
   <section class="own"><div class="w">
@@ -113,22 +120,27 @@
       // (zanahoria.jpg, chocolate.jpg, ...) and set PHOTOS to true. The layout switches to photo tiles.
       const PHOTOS=false;
       if(PHOTOS)document.body.classList.add('photos');
-      const cart=new Map(); let cat='Todo';
-      const chips=$('chips'),grid=$('grid'),dlg=$('dlg');
-      ['Todo',...new Set(P.map(p=>p.c))].forEach(c=>{
-        const b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',String(c===cat));
-        b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()};chips.append(b);
-      });
+      // A link can also carry a brand color: ?c=1d7a4f (six hex digits, no #).
+      const C=(new URLSearchParams(location.search).get('c')||'').toLowerCase();
+      if(/^[0-9a-f]{6}$/.test(C)){
+        const [r,g,b]=[0,2,4].map(i=>parseInt(C.slice(i,i+2),16));
+        document.documentElement.style.setProperty('--a','#'+C);
+        document.documentElement.style.setProperty('--on',(r*299+g*587+b*114)/1000>150?'#0c0c0c':'#fff');
+      }
+      const cart=new Map();
+      const grid=$('grid'),dlg=$('dlg');
+      const cats=[...new Set(P.map(p=>p.c))];
+      $('jump').innerHTML=cats.map(c=>`<a href="#c-${c}">${c}</a>`).join('');
       const control=p=>{
         const q=cart.get(p.id)||0;
         return q?`<div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Quitar uno de ${p.n}">−</button><b>${q}</b><button type="button" data-id="${p.id}" data-d="1" aria-label="Agregar otro de ${p.n}">+</button></div>`
-                :`<button type="button" class="add" data-id="${p.id}" data-d="1">Agregar</button>`;
+                :`<button type="button" class="add" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">+</button>`;
       };
       function draw(){
-        grid.innerHTML=P.filter(p=>cat==='Todo'||p.c===cat).map(p=>`<article class="item">${PHOTOS?`<img src="img/productos/${p.f}.jpg" alt="" loading="lazy">`:''}<h3>${p.n}</h3><p>${p.d}</p><div class="line"><span class="price">${money(p.p)}</span>${control(p)}</div></article>`).join('');
+        grid.innerHTML=cats.map(c=>`<section class="cat" id="c-${c}"><h2>${c}</h2><div class="items">${P.filter(p=>p.c===c).map(p=>`<article class="item${cart.has(p.id)?' in':''}">${PHOTOS?`<img src="img/productos/${p.f}.jpg" alt="" loading="lazy">`:''}<div><h3>${p.n}</h3><p>${p.d}</p><span class="price">${money(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`).join('')}</div></section>`).join('');
         const items=[...cart].map(([id,q])=>({...P.find(p=>p.id===id),q}));
         const n=items.reduce((a,i)=>a+i.q,0),sum=items.reduce((a,i)=>a+i.q*i.p,0);
-        $('open').disabled=!n;$('count').textContent=n?`Ver pedido (${n})`:'Su pedido está vacío';$('sum').textContent=n?money(sum):'';
+        $('cart').hidden=!n;$('count').textContent=`Ver pedido (${n})`;$('sum').textContent=money(sum);
         $('lines').innerHTML=items.map(i=>`<li><span>${i.q} × ${i.n}</span><span>${money(i.q*i.p)}</span></li>`).join('');
         $('total').textContent=money(sum);
         return {items,sum};
@@ -137,6 +149,7 @@
         const b=e.target.closest('button[data-id]');if(!b)return;
         const id=+b.dataset.id,q=(cart.get(id)||0)+ +b.dataset.d;
         q>0?cart.set(id,q):cart.delete(id);draw();
+        const again=grid.querySelector(`button[data-id="${id}"][data-d="1"]`);if(again)again.focus({preventScroll:true});
       });
       $('open').onclick=()=>{$('step1').hidden=false;$('step2').hidden=true;dlg.showModal()};
       dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
