@@ -40,7 +40,7 @@
   </style>
 </head>
 <body>
-  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo, hecho por Servicios Digitales</b><span>Así se vería el suyo, con sus propias fotos y precios en lugar de estos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span><div class="modes" id="modes">Ver ejemplo de: </div></div></div>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo, hecho por Servicios Digitales</b><span>Así se vería el suyo, con sus propias fotos y precios en lugar de estos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span><div class="modes" id="modes">Ver ejemplo de: </div><div class="views"><a id="v-cat" href="catalogo.html" aria-current="true"><b>Catálogo</b><small>lo que ve su cliente</small></a><a id="v-adm" href="admin.html"><b>Panel</b><small>lo que maneja usted</small></a></div></div></div>
 
   <header class="shop"><div class="w">
     <h1 id="biz"></h1>
@@ -83,6 +83,7 @@
       <p class="hint">En la página real, este mensaje se abre en el WhatsApp del cliente, listo para enviárselo a usted.</p>
       <div class="phone"><div class="bubble" id="bubble"></div></div>
       <a class="cta wa" href="https://wa.me/50688728562">Quiero un catálogo así</a>
+      <a class="also" id="also-admin" href="admin.html">Ver el panel donde usted cambia precios y fotos</a>
       <button class="plain" type="button" data-close>Cerrar</button>
     </div>
   </dialog>
@@ -105,7 +106,7 @@
         const a=document.createElement('a');a.href=Demo.link('catalogo.html',t);a.textContent=Demo.MODES[t].label;
         if(t===Demo.mode)a.setAttribute('aria-current','true');$('modes').append(a);
       });
-      $('to-admin').href=Demo.link('admin.html');
+      $('to-admin').href=$('v-adm').href=$('also-admin').href=Demo.link('admin.html');$('v-cat').href=Demo.link('catalogo.html');
       document.querySelectorAll('.wa').forEach(a=>{a.href=Demo.wa('Vi el ejemplo de catálogo con pedidos y quiero algo así para mi negocio.');a.target='_blank';a.rel='noopener noreferrer'});
       if(M.extra){$('extra-label').textContent=M.extra.label;$('extra').placeholder=M.extra.ph}else $('extra-field').hidden=true;
       $('how').innerHTML=M.ship.map(o=>`<option>${esc(o)}</option>`).join('');

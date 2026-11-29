@@ -51,6 +51,8 @@
     .try p {margin:-8px 0 24px;font-size:18px;line-height:1.45;max-width:26em}
     .try img {display:block;width:100%;max-width:360px;height:auto;justify-self:end}
     .dark .btn:hover {background:#fff;color:var(--ink)}
+    .btn.alt {background:#fff;color:var(--ink);margin:8px 0 0 6px}
+    .dark .btn.alt:hover {background:var(--red);color:#fff}
     .svc a {font-size:16px;white-space:nowrap}
 
     .redb {background:var(--red);color:#fff;padding-bottom:0}
@@ -76,6 +78,7 @@
       .me img {width:96px;height:96px}
       .try {grid-template-columns:1fr;gap:34px}
       .try p {font-size:17px}
+      .btn.alt {margin-left:0}
       .try img {justify-self:start;max-width:100%}
       .tel {font-size:26px}
       .redb {padding-bottom:0}
@@ -122,8 +125,9 @@
     <div class="wrap try">
       <div>
         <h2 data-i18n="t_title">Pruébelo usted</h2>
-        <p data-i18n="t_text">Este negocio es inventado, pero el catálogo funciona. Ábralo en el celular, haga un pedido de prueba y vea el mensaje que le llegaría.</p>
+        <p data-i18n="t_text">Este negocio es inventado, pero todo funciona. Haga un pedido de prueba en el catálogo y vea el mensaje que le llegaría. Luego abra el panel y cambie un precio o una foto.</p>
         <a class="btn" href="demos/catalogo.html" data-i18n="t_cta">Abrir el catálogo de ejemplo</a>
+        <a class="btn alt" href="demos/admin.html" data-i18n="t_cta2">Abrir el panel del negocio</a>
       </div>
       <a href="demos/catalogo.html"><img src="demos/img/catalogo-movil.jpg" width="780" height="1300" alt=""></a>
     </div>
@@ -180,7 +184,7 @@
           g6:'₡10.000, un solo pago',g6d:'Sin mensualidad. Pago por SINPE Móvil.',
           g_note:'Los cambios especiales y el dominio propio se cotizan aparte.',
           w_title:'Quién lo hace',w_text:'Desarrollador de software en Costa Rica. Programa cada catálogo él mismo y responde personalmente por el resultado.',w_text2:'Usted habla directamente con quien hace el trabajo, desde la primera consulta hasta la entrega.',w_cta:'Escríbale por WhatsApp',
-          t_title:'Pruébelo usted',t_text:'Este negocio es inventado, pero el catálogo funciona. Ábralo en el celular, haga un pedido de prueba y vea el mensaje que le llegaría.',t_cta:'Abrir el catálogo de ejemplo',
+          t_title:'Pruébelo usted',t_text:'Este negocio es inventado, pero todo funciona. Haga un pedido de prueba en el catálogo y vea el mensaje que le llegaría. Luego abra el panel y cambie un precio o una foto.',t_cta:'Abrir el catálogo de ejemplo',t_cta2:'Abrir el panel del negocio',
           o_title:'También hacemos',o_see:'Ver ejemplo',
           o1:'Reservas de citas',o1d:'Sus clientes eligen día y hora sin tener que escribirle.',
           o2:'Inventario y ventas',o2d:'Para dejar el cuaderno y saber qué se está acabando.',
@@ -204,7 +208,7 @@
           g6:'₡10,000, one payment',g6d:'No monthly fee. Payment by SINPE Móvil.',
           g_note:'Special changes and a custom domain are quoted separately.',
           w_title:'Who makes it',w_text:'Software developer in Costa Rica. He builds every catalog himself and answers personally for the result.',w_text2:'You talk directly to the person doing the work, from the first question to delivery.',w_cta:'Message him on WhatsApp',
-          t_title:'Try it yourself',t_text:'This business is made up, but the catalog works. Open it on your phone, place a test order and see the message you would receive. It is in Spanish.',t_cta:'Open the example catalog',
+          t_title:'Try it yourself',t_text:'This business is made up, but everything works. Place a test order in the catalog and see the message you would receive. Then open the panel and change a price or a photo. Both are in Spanish.',t_cta:'Open the example catalog',t_cta2:'Open the business panel',
           o_title:'We also do',o_see:'See example',
           o1:'Appointment booking',o1d:'Your customers pick a day and time without having to message you.',
           o2:'Inventory and sales',o2d:'To replace the notebook and know what is running out.',
