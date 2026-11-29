@@ -24,18 +24,16 @@ const Demo=(()=>{
     joyeria:{label:'Joyería',name:'Aura Joyería',tag:'Joyería hecha a mano',info:'Envíos a todo el país. Pago por SINPE Móvil.',color:'0f5c5c',
       extra:null,ship:['Envío por Correos de Costa Rica','Entrega personal'],
       items:[
-        {id:1,f:'joya-aretes',c:'Aretes y anillos',n:'Aretes de plata',d:'Par. Plata 925.',p:6000},
-        {id:2,f:'joya-anillo',c:'Aretes y anillos',n:'Anillo de plata',d:'Ajustable.',p:7000},
-        {id:3,f:'joya-collar',c:'Collares y pulseras',n:'Collar con dije',d:'Cadena de 45 cm.',p:9500},
-        {id:4,f:'joya-pulsera',c:'Collares y pulseras',n:'Pulsera de cuentas',d:'Elástica, talla única.',p:4500},
-        {id:5,f:'joya-dije',c:'Collares y pulseras',n:'Dije dorado',d:'Se vende sin cadena.',p:5500}]}
+        {id:1,f:'joya-aretes',c:'Aretes y anillos',n:'Aretes de plata',d:'Par, con gancho.',p:6000},
+        {id:2,f:'joya-anillo',c:'Aretes y anillos',n:'Anillo en espiral',d:'De plata. Ajustable.',p:7000},
+        {id:3,f:'joya-collar',c:'Collares',n:'Collar de jade',d:'Con dije en forma de gota.',p:9500}]}
   };
   const mode=Object.prototype.hasOwnProperty.call(MODES,q.get('t'))?q.get('t'):'reposteria';
   const M=MODES[mode];
   // Link options: ?n=Business+Name, ?c=6 hex digits for the brand color, ?t=reposteria|ropa|joyeria
   const NAME=(q.get('n')||'').replace(/\s+/g,' ').trim().slice(0,40);
   const C=/^[0-9a-f]{6}$/.test((q.get('c')||'').toLowerCase())?q.get('c').toLowerCase():M.color;
-  const KEY='demo-catalogo-v1-'+mode;
+  const KEY='demo-catalogo-v2-'+mode;
   const fresh=()=>JSON.parse(JSON.stringify(M.items));
   const valid=a=>Array.isArray(a)&&a.every(i=>i&&typeof i.id==='number'&&typeof i.n==='string'&&typeof i.c==='string'&&typeof i.p==='number');
   return {
