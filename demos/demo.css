@@ -10,11 +10,11 @@ button {cursor:pointer}
 .pitch b {display:block;font-size:15px}
 
 /* The business's own header */
-.shop {color:#fff;padding:34px 0 30px}
-.shop h1 {margin:0 0 6px;font-size:clamp(34px,9vw,54px);line-height:.98;letter-spacing:-.03em;font-weight:800}
-.shop p {margin:0;font-size:17px}
+.shop {color:#fff;padding:26px 0 24px}
+.shop h1 {margin:0 0 6px;font-size:clamp(26px,6vw,34px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.shop p {margin:0;font-size:16px}
 .shop .info {font-size:14.5px;margin-top:8px}
-h2 {margin:40px 0 14px;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+h2 {margin:34px 0 12px;font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:800}
 
 .field {margin-bottom:14px}
 .field label {display:block;font-weight:700;font-size:14.5px;margin-bottom:5px}
@@ -32,9 +32,9 @@ dialog h2 {margin:0 0 10px}
 .plain {display:block;width:100%;background:none;border:0;text-decoration:underline;padding:14px 0 0}
 
 /* Our voice again: why it is worth having */
-.own {background:#e2231a;color:#fff;padding:54px 0 44px;margin-top:76px}
-.own h2 {margin:0 0 20px;font-size:clamp(28px,7vw,38px);line-height:1.02}
-.own p {margin:0 0 12px;font-size:19px;line-height:1.35;max-width:30em}
+.own {background:#e2231a;color:#fff;padding:44px 0 38px;margin-top:64px}
+.own h2 {margin:0 0 16px;font-size:24px;line-height:1.15}
+.own p {margin:0 0 10px;font-size:17px;line-height:1.4;max-width:32em}
 .own .fine {font-size:15px;margin-top:22px}
 .own .go {display:inline-block;background:#fff;color:#0c0c0c;font-weight:700;text-decoration:none;padding:16px 22px;margin-top:14px}
 .own .go:hover {background:#0c0c0c;color:#fff}
