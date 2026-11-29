@@ -25,6 +25,8 @@
     .price {display:block;margin-top:6px;font-size:17px;font-weight:800}
     .ctl {padding:10px 12px 12px}
     .add {width:100%;border:0;background:#0c0c0c;color:#fff;font-weight:700;font-size:15px;padding:10px}
+    .add:disabled {background:#ccc;color:#666;cursor:not-allowed}
+    .off img {opacity:.45}
     .qty {display:flex;align-items:center;justify-content:space-between;background:var(--a);color:var(--on)}
     .qty button {width:40px;height:39px;border:0;background:none;color:inherit;font-size:20px;font-weight:700;line-height:1}
     .qty b {font-size:16px}
@@ -38,12 +40,12 @@
   </style>
 </head>
 <body>
-  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo, hecho por Servicios Digitales</b><span>Así se vería el suyo, con sus propias fotos y precios en lugar de estos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span></div></div>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo, hecho por Servicios Digitales</b><span>Así se vería el suyo, con sus propias fotos y precios en lugar de estos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span><div class="modes" id="modes">Ver ejemplo de: </div></div></div>
 
   <header class="shop"><div class="w">
-    <h1 id="biz">Dulce Antojo</h1>
-    <p id="tag">Repostería casera por encargo</p>
-    <p class="info" id="info">Entregas en el centro. Lunes a sábado, de 8 a 6. Pago por SINPE Móvil.</p>
+    <h1 id="biz"></h1>
+    <p id="tag"></p>
+    <p class="info" id="info"></p>
   </div></header>
 
   <main class="w">
@@ -56,10 +58,12 @@
   <section class="own"><div class="w">
     <h2 id="own-title">¿Le serviría en su negocio?</h2>
     <p>Un enlace para su perfil de Instagram con todos sus productos y precios, para no contestar “¿precio?” uno por uno.</p>
-    <p>El pedido le llega completo por WhatsApp: qué quieren, para cuándo y cómo lo retiran.</p>
-    <p>Nosotros lo dejamos listo. Usted solo nos manda las fotos y los precios.</p>
-    <p class="fine">Precio acordado antes de empezar. Pago por SINPE Móvil.</p>
-    <a class="go wa" href="https://wa.me/50688728562">Escríbanos por WhatsApp al 8872-8562</a><br>
+    <p>El pedido le llega completo por WhatsApp.</p>
+    <p>Usted cambia precios, fotos y productos cuando quiera, desde su propio panel. <a class="inl" id="to-admin" href="admin.html">Ver el panel de ejemplo</a></p>
+    <p class="price">₡10.000, un solo pago. Sin mensualidad.</p>
+    <p class="fine">Nosotros lo dejamos listo: usted solo nos manda las fotos y los precios. Los cambios especiales y el dominio propio se cotizan aparte. Pago por SINPE Móvil.</p>
+    <a class="go wa" href="https://wa.me/50688728562">Escríbanos por WhatsApp al 8872-8562</a>
+    <p class="who">Lo atiende Raúl Montero, desarrollador de software en Costa Rica.</p>
     <a class="back" href="../">Ir a la página principal</a>
   </div></section>
 
@@ -69,8 +73,8 @@
       <ul class="lines" id="lines"></ul>
       <div class="total"><span>Total</span><span id="total"></span></div>
       <div class="field"><label for="name">Su nombre</label><input id="name" autocomplete="name" placeholder="Ej.: María"></div>
-      <div class="field"><label for="when">¿Para cuándo lo necesita?</label><input id="when" placeholder="Ej.: sábado en la tarde"></div>
-      <div class="field"><label for="how">Entrega</label><select id="how"><option>Paso a recoger</option><option>Envío a domicilio</option></select></div>
+      <div class="field" id="extra-field"><label for="extra" id="extra-label"></label><input id="extra"></div>
+      <div class="field"><label for="how">Entrega</label><select id="how"></select></div>
       <button class="send" id="send" type="button">Enviar pedido por WhatsApp</button>
       <button class="plain" type="button" data-close>Seguir viendo</button>
     </div>
@@ -83,57 +87,50 @@
     </div>
   </dialog>
 
+  <script src="catalogo-data.js"></script>
   <script>
     (()=>{
-      // A link like ?n=Queques+Doña+Mari shows that business name instead of the fictional one.
-      const NAME=(new URLSearchParams(location.search).get('n')||'').replace(/\s+/g,' ').trim().slice(0,40);
+      const {M,NAME,money,esc,slug}=Demo;
       const $=id=>document.getElementById(id);
+      Demo.paint();
+      $('biz').textContent=NAME||M.name;
+      $('tag').textContent=NAME?'Catálogo y pedidos por WhatsApp':M.tag;
+      $('info').textContent=M.info;$('info').hidden=!!NAME; // the example shop's hours would be wrong under another name
+      document.title=(NAME||M.name)+' | Ejemplo de catálogo con pedidos por WhatsApp';
       if(NAME){
-        $('biz').textContent=NAME;
         $('demo-note').textContent='Ejemplo para '+NAME+', hecho por Servicios Digitales';
-        // The bakery's tagline and hours would be wrong under someone else's name.
-        $('tag').textContent='Catálogo y pedidos por WhatsApp';
-        $('info').hidden=true;
         $('own-title').textContent='¿Le serviría a '+NAME+'?';
-        document.title=NAME+' | Ejemplo';
       }
-      const WA='https://wa.me/50688728562?text='+encodeURIComponent(NAME?'Hola, soy de '+NAME+'. Vi el ejemplo de catálogo con pedidos y quiero algo así para mi negocio.':'Hola, vi el ejemplo de catálogo con pedidos y quiero algo así para mi negocio.');
-      document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener noreferrer'});
-      const P=[
-        {id:1,f:'chocolate',c:'Tortas y postres',n:'Torta de chocolate',d:'Porción con sirope.',p:2500},
-        {id:2,f:'tresleches',c:'Tortas y postres',n:'Tres leches',d:'Porción individual.',p:2000},
-        {id:3,f:'flan',c:'Tortas y postres',n:'Flan de caramelo',d:'Entero, 8 porciones.',p:7500},
-        {id:4,f:'vainilla',c:'Cupcakes',n:'Cupcakes de vainilla',d:'Caja de 6, decorados a su gusto.',p:6000},
-        {id:5,f:'fresa',c:'Cupcakes',n:'Cupcakes de fresa',d:'Caja de 6, con relleno de fresa.',p:6500},
-        {id:6,f:'galletas',c:'Galletas',n:'Galletas con chispas',d:'Bolsa de 12 galletas grandes.',p:3500},
-        {id:7,f:'cocadas',c:'Galletas',n:'Cocadas',d:'Bolsa de 10 unidades.',p:3000}
-      ];
-      const money=n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-      // Product photos live in demos/img/productos/, one square JPG per product, named after its "f" value.
-      const PHOTOS=true;
-      const slug=c=>c.toLowerCase().replace(/[^a-z]+/g,'-');
-      // A link can also carry a brand color: ?c=1d7a4f (six hex digits, no #).
-      const C=(new URLSearchParams(location.search).get('c')||'').toLowerCase();
-      if(/^[0-9a-f]{6}$/.test(C)){
-        const [r,g,b]=[0,2,4].map(i=>parseInt(C.slice(i,i+2),16));
-        document.documentElement.style.setProperty('--a','#'+C);
-        document.documentElement.style.setProperty('--on',(r*299+g*587+b*114)/1000>150?'#0c0c0c':'#fff');
-      }
+      Object.keys(Demo.MODES).forEach(t=>{
+        const a=document.createElement('a');a.href=Demo.link('catalogo.html',t);a.textContent=Demo.MODES[t].label;
+        if(t===Demo.mode)a.setAttribute('aria-current','true');$('modes').append(a);
+      });
+      $('to-admin').href=Demo.link('admin.html');
+      document.querySelectorAll('.wa').forEach(a=>{a.href=Demo.wa('Vi el ejemplo de catálogo con pedidos y quiero algo así para mi negocio.');a.target='_blank';a.rel='noopener noreferrer'});
+      if(M.extra){$('extra-label').textContent=M.extra.label;$('extra').placeholder=M.extra.ph}else $('extra-field').hidden=true;
+      $('how').innerHTML=M.ship.map(o=>`<option>${esc(o)}</option>`).join('');
+
+      const P=Demo.load(); // includes anything changed in the example panel
       const cart=new Map();
       const grid=$('grid'),dlg=$('dlg');
       const cats=[...new Set(P.map(p=>p.c))];
-      $('jump').innerHTML=cats.map(c=>`<a href="#c-${slug(c)}">${c}</a>`).join('');
+      $('jump').innerHTML=cats.map(c=>`<a href="#c-${slug(c)}">${esc(c)}</a>`).join('');
       const control=p=>{
-        const q=cart.get(p.id)||0;
-        return q?`<div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Quitar uno de ${p.n}">−</button><b>${q}</b><button type="button" data-id="${p.id}" data-d="1" aria-label="Agregar otro de ${p.n}">+</button></div>`
-                :`<button type="button" class="add" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`;
+        if(p.off)return `<button type="button" class="add" disabled>Agotado</button>`;
+        const q=cart.get(p.id)||0,n=esc(p.n);
+        return q?`<div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Quitar uno de ${n}">−</button><b>${q}</b><button type="button" data-id="${p.id}" data-d="1" aria-label="Agregar otro de ${n}">+</button></div>`
+                :`<button type="button" class="add" data-id="${p.id}" data-d="1" aria-label="Agregar ${n}">Agregar</button>`;
+      };
+      const card=p=>{
+        const src=Demo.photo(p);
+        return `<article class="item${p.off?' off':''}">${src?`<img src="${esc(src)}" alt="" loading="lazy" width="500" height="500" onerror="this.remove()">`:''}<div class="tx"><h3>${esc(p.n)}</h3><p>${esc(p.d||'')}</p><span class="price">${money(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`;
       };
       function draw(){
-        grid.innerHTML=cats.map(c=>`<section class="cat" id="c-${slug(c)}"><h2>${c}</h2><div class="items">${P.filter(p=>p.c===c).map(p=>`<article class="item">${PHOTOS?`<img src="img/productos/${p.f}.jpg" alt="" loading="lazy" width="500" height="500">`:''}<div class="tx"><h3>${p.n}</h3><p>${p.d}</p><span class="price">${money(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`).join('')}</div></section>`).join('');
+        grid.innerHTML=cats.map(c=>`<section class="cat" id="c-${slug(c)}"><h2>${esc(c)}</h2><div class="items">${P.filter(p=>p.c===c).map(card).join('')}</div></section>`).join('');
         const items=[...cart].map(([id,q])=>({...P.find(p=>p.id===id),q}));
         const n=items.reduce((a,i)=>a+i.q,0),sum=items.reduce((a,i)=>a+i.q*i.p,0);
         $('cart').hidden=!n;$('count').textContent=`Ver pedido (${n})`;$('sum').textContent=money(sum);
-        $('lines').innerHTML=items.map(i=>`<li><span>${i.q} × ${i.n}</span><span>${money(i.q*i.p)}</span></li>`).join('');
+        $('lines').innerHTML=items.map(i=>`<li><span>${i.q} × ${esc(i.n)}</span><span>${money(i.q*i.p)}</span></li>`).join('');
         $('total').textContent=money(sum);
         return {items,sum};
       }
@@ -147,8 +144,9 @@
       dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
       $('send').onclick=()=>{
         const {items,sum}=draw();
-        const name=$('name').value.trim()||'(sin nombre)',when=$('when').value.trim()||'(sin indicar)';
-        $('bubble').textContent=`Hola, quiero hacer un pedido:\n\n${items.map(i=>`- ${i.q} x ${i.n}: ${money(i.q*i.p)}`).join('\n')}\n\nTotal: ${money(sum)}\nNombre: ${name}\nPara cuándo: ${when}\nEntrega: ${$('how').value}`;
+        const name=$('name').value.trim()||'(sin nombre)';
+        const extra=M.extra?`\n${M.extra.msg}: ${$('extra').value.trim()||'(sin indicar)'}`:'';
+        $('bubble').textContent=`Hola, quiero hacer un pedido:\n\n${items.map(i=>`- ${i.q} x ${i.n}: ${money(i.q*i.p)}`).join('\n')}\n\nTotal: ${money(sum)}\nNombre: ${name}${extra}\nEntrega: ${$('how').value}`;
         $('step1').hidden=true;$('step2').hidden=false;
       };
       draw();

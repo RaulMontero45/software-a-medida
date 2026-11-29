@@ -43,6 +43,7 @@
     .small {margin:24px 0 0;max-width:34em;font-size:15px}
 
     .dark {background:var(--ink);color:#fff}
+    .who {padding-top:0}
     .try {display:grid;grid-template-columns:6fr 5fr;gap:48px;align-items:center}
     .try p {margin:-8px 0 24px;font-size:18px;line-height:1.45;max-width:26em}
     .try img {display:block;width:100%;max-width:360px;height:auto;justify-self:end}
@@ -65,7 +66,7 @@
       .hero-low .btn {justify-self:start}
       .lead {font-size:17px}
       .band {padding:56px 0 62px}
-      .services {padding-top:0}
+      .services,.who {padding-top:0}
       h2 {font-size:22px;margin-bottom:16px}
       .svc {font-size:18px}
       .try {grid-template-columns:1fr;gap:34px}
@@ -106,7 +107,9 @@
       <p class="svc"><b data-i18n="g2">Todos sus productos con precio</b> <span data-i18n="g2d">Ya no tiene que contestar “¿precio?” uno por uno.</span></p>
       <p class="svc"><b data-i18n="g3">Pedidos listos por WhatsApp</b> <span data-i18n="g3d">Le llega qué quieren, para cuándo y cómo lo retiran.</span></p>
       <p class="svc"><b data-i18n="g4">Nosotros lo armamos</b> <span data-i18n="g4d">Usted solo nos manda las fotos y los precios.</span></p>
-      <p class="small" data-i18n="g_note">Precio acordado antes de empezar. Pago por SINPE Móvil.</p>
+      <p class="svc"><b data-i18n="g5">Un panel para cambiarlo usted</b> <span data-i18n="g5d">Precios, fotos y productos, cuando quiera y desde el celular.</span> <a href="demos/admin.html" data-i18n="g5_see">Ver el panel</a></p>
+      <p class="svc"><b data-i18n="g6">₡10.000, un solo pago</b> <span data-i18n="g6d">Sin mensualidad. Pago por SINPE Móvil.</span></p>
+      <p class="small" data-i18n="g_note">Los cambios especiales y el dominio propio se cotizan aparte.</p>
     </div>
   </section>
 
@@ -127,6 +130,13 @@
       <p class="svc"><b data-i18n="o1">Reservas de citas</b> <span data-i18n="o1d">Sus clientes eligen día y hora sin tener que escribirle.</span> <a href="demos/reservas.html" data-i18n="o_see">Ver ejemplo</a></p>
       <p class="svc"><b data-i18n="o2">Inventario y ventas</b> <span data-i18n="o2d">Para dejar el cuaderno y saber qué se está acabando.</span> <a href="demos/inventario.html" data-i18n="o_see">Ver ejemplo</a></p>
       <p class="svc"><b data-i18n="o3">Páginas y arreglos</b> <span data-i18n="o3d">Una página para su negocio, o arreglar la que ya tiene.</span></p>
+    </div>
+  </section>
+
+  <section class="band who" id="quien">
+    <div class="wrap">
+      <h2 data-i18n="w_title">Quién lo hace</h2>
+      <p class="svc"><b>Raúl Montero</b> <span data-i18n="w_text">Desarrollador de software en Costa Rica. Usted habla directamente con él por WhatsApp, desde la primera consulta hasta la entrega.</span></p>
     </div>
   </section>
 
@@ -154,7 +164,10 @@
           g2:'Todos sus productos con precio',g2d:'Ya no tiene que contestar “¿precio?” uno por uno.',
           g3:'Pedidos listos por WhatsApp',g3d:'Le llega qué quieren, para cuándo y cómo lo retiran.',
           g4:'Nosotros lo armamos',g4d:'Usted solo nos manda las fotos y los precios.',
-          g_note:'Precio acordado antes de empezar. Pago por SINPE Móvil.',
+          g5:'Un panel para cambiarlo usted',g5d:'Precios, fotos y productos, cuando quiera y desde el celular.',g5_see:'Ver el panel',
+          g6:'₡10.000, un solo pago',g6d:'Sin mensualidad. Pago por SINPE Móvil.',
+          g_note:'Los cambios especiales y el dominio propio se cotizan aparte.',
+          w_title:'Quién lo hace',w_text:'Desarrollador de software en Costa Rica. Usted habla directamente con él por WhatsApp, desde la primera consulta hasta la entrega.',
           t_title:'Pruébelo usted',t_text:'Este negocio es inventado, pero el catálogo funciona. Ábralo en el celular, haga un pedido de prueba y vea el mensaje que le llegaría.',t_cta:'Abrir el catálogo de ejemplo',
           o_title:'También hacemos',o_see:'Ver ejemplo',
           o1:'Reservas de citas',o1d:'Sus clientes eligen día y hora sin tener que escribirle.',
@@ -175,7 +188,10 @@
           g2:'All your products with prices',g2d:'No more answering “price?” one message at a time.',
           g3:'Orders ready on WhatsApp',g3d:'You receive what they want, when they need it and how they will collect it.',
           g4:'We build it',g4d:'You only send us the photos and the prices.',
-          g_note:'Price agreed before we start. Payment by SINPE Móvil.',
+          g5:'A panel to change it yourself',g5d:'Prices, photos and products, whenever you like, from your phone.',g5_see:'See the panel',
+          g6:'₡10,000, one payment',g6d:'No monthly fee. Payment by SINPE Móvil.',
+          g_note:'Special changes and a custom domain are quoted separately.',
+          w_title:'Who makes it',w_text:'Software developer in Costa Rica. You talk to him directly on WhatsApp, from the first question to delivery.',
           t_title:'Try it yourself',t_text:'This business is made up, but the catalog works. Open it on your phone, place a test order and see the message you would receive. It is in Spanish.',t_cta:'Open the example catalog',
           o_title:'We also do',o_see:'See example',
           o1:'Appointment booking',o1d:'Your customers pick a day and time without having to message you.',

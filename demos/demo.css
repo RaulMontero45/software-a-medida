@@ -39,3 +39,11 @@ dialog h2 {margin:0 0 10px}
 .own .go {display:inline-block;background:#fff;color:#0c0c0c;font-weight:700;text-decoration:none;padding:16px 22px;margin-top:14px}
 .own .go:hover {background:#0c0c0c;color:#fff}
 .own .back {display:inline-block;margin-top:36px;font-size:14.5px;color:#fff}
+
+/* Switch between example business types */
+.modes {margin-top:9px}
+.modes a {color:#fff;margin-right:14px}
+.modes a[aria-current="true"] {font-weight:700;text-decoration:none}
+.own .price {font-size:21px;font-weight:800;margin-top:20px}
+.own a.inl {color:#fff}
+.own .who {margin-top:26px;font-size:15px}

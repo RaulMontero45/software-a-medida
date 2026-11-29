@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c0c0c">
+  <title>Panel del negocio | Ejemplo</title>
+  <link rel="stylesheet" href="../fonts/archivo.css">
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    :root {--a:#d81b60;--on:#fff}
+    .shop {background:#2a2a2a}
+    .shop a {color:#fff}
+    .rows {display:grid;gap:8px}
+    .row {display:grid;grid-template-columns:76px 1fr;gap:12px;background:#f3f3f3;padding:12px}
+    .row img,.row .noimg {width:76px;height:76px;object-fit:cover;background:#ddd;display:block}
+    .row .f {display:grid;gap:6px}
+    .row input[type=number] {max-width:150px}
+    .row input[type=text],.row input[type=number] {width:100%;border:0;background:#fff;padding:10px}
+    .row label.sr,.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .acts {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14.5px}
+    .acts label {display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+    .acts .pick {text-decoration:underline}
+    .acts button {background:none;border:0;padding:0;text-decoration:underline}
+    .two {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .addp {border:0;background:#0c0c0c;color:#fff;font-weight:700;padding:14px 20px}
+    .view {display:inline-block;background:var(--a);color:var(--on);font-weight:700;text-decoration:none;padding:14px 20px;margin-top:22px}
+    .reset {display:block;background:none;border:0;padding:0;text-decoration:underline;margin-top:22px;font-size:14.5px}
+    .saved {font-size:14.5px;min-height:1.5em;margin:10px 0 0}
+  </style>
+</head>
+<body>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo del panel, hecho por Servicios Digitales</b><span>Desde aquí usted cambiaría sus precios, fotos y productos, sin depender de nadie. Cambie algo y véalo en el catálogo. En este ejemplo los cambios se guardan solo en su navegador.</span></div></div>
+
+  <header class="shop"><div class="w">
+    <h1 id="biz"></h1>
+    <p><a id="to-cat" href="catalogo.html">Ver el catálogo</a></p>
+  </div></header>
+
+  <main class="w">
+    <h2>Sus productos</h2>
+    <div class="rows" id="rows"></div>
+    <p class="saved" id="saved" role="status"></p>
+
+    <h2>Agregar producto</h2>
+    <form id="new">
+      <div class="field"><label for="n-name">Nombre</label><input id="n-name" required maxlength="50"></div>
+      <div class="two">
+        <div class="field"><label for="n-price">Precio en colones</label><input id="n-price" type="number" min="1" step="1" inputmode="numeric" required></div>
+        <div class="field"><label for="n-cat">Categoría</label><select id="n-cat"></select></div>
+      </div>
+      <div class="field"><label for="n-photo">Foto (opcional)</label><input id="n-photo" type="file" accept="image/*"></div>
+      <button class="addp" type="submit">Agregar</button>
+    </form>
+
+    <a class="view" id="to-cat2" href="catalogo.html">Ver cómo quedó el catálogo</a>
+    <button class="reset" id="reset" type="button">Volver a empezar el ejemplo</button>
+  </main>
+
+  <section class="own"><div class="w">
+    <h2>El panel viene incluido</h2>
+    <p>Usted cambia precios, sube fotos y marca productos agotados desde el celular.</p>
+    <p class="price">₡10.000, un solo pago. Sin mensualidad.</p>
+    <a class="go wa" href="https://wa.me/50688728562">Escríbanos por WhatsApp al 8872-8562</a>
+    <p class="who">Lo atiende Raúl Montero, desarrollador de software en Costa Rica.</p>
+  </div></section>
+
+  <script src="catalogo-data.js"></script>
+  <script>
+    (()=>{
+      const {M,NAME,esc}=Demo;
+      const $=id=>document.getElementById(id);
+      Demo.paint();
+      $('biz').textContent='Panel de '+(NAME||M.name);
+      if(NAME)$('demo-note').textContent='Ejemplo del panel para '+NAME+', hecho por Servicios Digitales';
+      ['to-cat','to-cat2'].forEach(id=>$(id).href=Demo.link('catalogo.html'));
+      document.querySelectorAll('.wa').forEach(a=>{a.href=Demo.wa('Vi el ejemplo de catálogo con panel y quiero algo así para mi negocio.');a.target='_blank';a.rel='noopener noreferrer'});
+      let P=Demo.load();
+      const say=ok=>{$('saved').textContent=ok?'Guardado. Ya se ve en el catálogo.':'No se pudo guardar en este navegador.'};
+      const keep=()=>say(Demo.save(P));
+      // Uploaded photos are cropped square and shrunk in the browser; nothing is sent anywhere.
+      const shrink=file=>new Promise((res,rej)=>{
+        const img=new Image(),url=URL.createObjectURL(file);
+        img.onload=()=>{const m=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=400;
+          c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,400,400);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.8))};
+        img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url;
+      });
+      function draw(){
+        $('rows').innerHTML=P.map((p,k)=>{
+          const src=Demo.photo(p);
+          return `<div class="row" data-k="${k}">${src?`<img src="${esc(src)}" alt="" onerror="this.outerHTML='<span class=noimg></span>'">`:'<span class="noimg"></span>'}
+            <div class="f"><label class="sr" for="nm${k}">Nombre</label><input type="text" id="nm${k}" data-a="n" value="${esc(p.n)}" maxlength="50">
+            <label class="sr" for="pr${k}">Precio</label><input type="number" id="pr${k}" data-a="p" value="${p.p}" min="1" step="1" inputmode="numeric"></div>
+            <div class="acts"><label class="pick">Cambiar foto<input class="sr" type="file" accept="image/*" data-a="img"></label><label><input type="checkbox" data-a="off" ${p.off?'checked':''}>Agotado</label><button type="button" data-a="del">Eliminar</button></div></div>`}).join('');
+        const cats=[...new Set([...M.items.map(i=>i.c),...P.map(i=>i.c)])];
+        $('n-cat').innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');
+      }
+      $('rows').addEventListener('change',async e=>{
+        const row=e.target.closest('.row');if(!row)return;const p=P[+row.dataset.k],a=e.target.dataset.a;
+        if(a==='n'){const v=e.target.value.trim();if(v)p.n=v;else e.target.value=p.n}
+        if(a==='p'){const v=Math.round(+e.target.value);if(v>0)p.p=v;else e.target.value=p.p}
+        if(a==='off')p.off=e.target.checked;
+        if(a==='img'&&e.target.files[0]){try{p.img=await shrink(e.target.files[0])}catch(x){say(false);return}draw()}
+        keep();
+      });
+      $('rows').addEventListener('click',e=>{
+        if(e.target.dataset.a!=='del')return;
+        P.splice(+e.target.closest('.row').dataset.k,1);draw();keep();
+      });
+      $('new').addEventListener('submit',async e=>{
+        e.preventDefault();
+        const n=$('n-name').value.trim(),p=Math.round(+$('n-price').value),file=$('n-photo').files[0];
+        if(!n||!(p>0))return;
+        const item={id:Math.max(0,...P.map(i=>i.id))+1,c:$('n-cat').value,n,d:'',p};
+        if(file){try{item.img=await shrink(file)}catch(x){}}
+        P.push(item);e.target.reset();draw();keep();
+      });
+      $('reset').onclick=()=>{P=Demo.reset();draw();$('saved').textContent='Ejemplo restaurado.'};
+      draw();
+    })();
+  </script>
+</body>
+</html>
