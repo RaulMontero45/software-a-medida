@@ -44,6 +44,9 @@
 
     .dark {background:var(--ink);color:#fff}
     .who {padding-top:0}
+    .me {display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start}
+    .me img {display:block;width:150px;height:150px;object-fit:cover}
+    .me .btn {margin-top:10px}
     .try {display:grid;grid-template-columns:6fr 5fr;gap:48px;align-items:center}
     .try p {margin:-8px 0 24px;font-size:18px;line-height:1.45;max-width:26em}
     .try img {display:block;width:100%;max-width:360px;height:auto;justify-self:end}
@@ -69,6 +72,8 @@
       .services,.who {padding-top:0}
       h2 {font-size:22px;margin-bottom:16px}
       .svc {font-size:18px}
+      .me {grid-template-columns:96px 1fr;gap:16px}
+      .me img {width:96px;height:96px}
       .try {grid-template-columns:1fr;gap:34px}
       .try p {font-size:17px}
       .try img {justify-self:start;max-width:100%}
@@ -136,7 +141,14 @@
   <section class="band who" id="quien">
     <div class="wrap">
       <h2 data-i18n="w_title">Quién lo hace</h2>
-      <p class="svc"><b>Raúl Montero</b> <span data-i18n="w_text">Desarrollador de software en Costa Rica. Usted habla directamente con él por WhatsApp, desde la primera consulta hasta la entrega.</span></p>
+      <div class="me">
+        <img src="img/raul.jpg" width="320" height="320" alt="Raúl Montero">
+        <div>
+          <p class="svc"><b>Raúl Montero</b> <span data-i18n="w_text">Desarrollador de software en Costa Rica. Programa cada catálogo él mismo y responde personalmente por el resultado.</span></p>
+          <p class="svc" data-i18n="w_text2">Usted habla directamente con quien hace el trabajo, desde la primera consulta hasta la entrega.</p>
+          <a class="btn direct-wa" href="https://wa.me/50688728562" data-i18n="w_cta">Escríbale por WhatsApp</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -167,7 +179,7 @@
           g5:'Un panel para cambiarlo usted',g5d:'Precios, fotos y productos, cuando quiera y desde el celular.',g5_see:'Ver el panel',
           g6:'₡10.000, un solo pago',g6d:'Sin mensualidad. Pago por SINPE Móvil.',
           g_note:'Los cambios especiales y el dominio propio se cotizan aparte.',
-          w_title:'Quién lo hace',w_text:'Desarrollador de software en Costa Rica. Usted habla directamente con él por WhatsApp, desde la primera consulta hasta la entrega.',
+          w_title:'Quién lo hace',w_text:'Desarrollador de software en Costa Rica. Programa cada catálogo él mismo y responde personalmente por el resultado.',w_text2:'Usted habla directamente con quien hace el trabajo, desde la primera consulta hasta la entrega.',w_cta:'Escríbale por WhatsApp',
           t_title:'Pruébelo usted',t_text:'Este negocio es inventado, pero el catálogo funciona. Ábralo en el celular, haga un pedido de prueba y vea el mensaje que le llegaría.',t_cta:'Abrir el catálogo de ejemplo',
           o_title:'También hacemos',o_see:'Ver ejemplo',
           o1:'Reservas de citas',o1d:'Sus clientes eligen día y hora sin tener que escribirle.',
@@ -191,7 +203,7 @@
           g5:'A panel to change it yourself',g5d:'Prices, photos and products, whenever you like, from your phone.',g5_see:'See the panel',
           g6:'₡10,000, one payment',g6d:'No monthly fee. Payment by SINPE Móvil.',
           g_note:'Special changes and a custom domain are quoted separately.',
-          w_title:'Who makes it',w_text:'Software developer in Costa Rica. You talk to him directly on WhatsApp, from the first question to delivery.',
+          w_title:'Who makes it',w_text:'Software developer in Costa Rica. He builds every catalog himself and answers personally for the result.',w_text2:'You talk directly to the person doing the work, from the first question to delivery.',w_cta:'Message him on WhatsApp',
           t_title:'Try it yourself',t_text:'This business is made up, but the catalog works. Open it on your phone, place a test order and see the message you would receive. It is in Spanish.',t_cta:'Open the example catalog',
           o_title:'We also do',o_see:'See example',
           o1:'Appointment booking',o1d:'Your customers pick a day and time without having to message you.',
