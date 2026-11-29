@@ -38,12 +38,12 @@
   </style>
 </head>
 <body>
-  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo con pedidos</b><span>Así se vería su catálogo al abrir el enlace de su Instagram. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span></div></div>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo, hecho por Servicios Digitales</b><span>Así se vería el suyo, con sus propias fotos y precios en lugar de estos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span></div></div>
 
   <header class="shop"><div class="w">
     <h1 id="biz">Dulce Antojo</h1>
-    <p>Repostería casera por encargo</p>
-    <p class="info">Entregas en el centro. Lunes a sábado, de 8 a 6. Pago por SINPE Móvil.</p>
+    <p id="tag">Repostería casera por encargo</p>
+    <p class="info" id="info">Entregas en el centro. Lunes a sábado, de 8 a 6. Pago por SINPE Móvil.</p>
   </div></header>
 
   <main class="w">
@@ -90,7 +90,10 @@
       const $=id=>document.getElementById(id);
       if(NAME){
         $('biz').textContent=NAME;
-        $('demo-note').textContent='Ejemplo para '+NAME;
+        $('demo-note').textContent='Ejemplo para '+NAME+', hecho por Servicios Digitales';
+        // The bakery's tagline and hours would be wrong under someone else's name.
+        $('tag').textContent='Catálogo y pedidos por WhatsApp';
+        $('info').hidden=true;
         $('own-title').textContent='¿Le serviría a '+NAME+'?';
         document.title=NAME+' | Ejemplo';
       }

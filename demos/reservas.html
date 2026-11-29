@@ -28,7 +28,7 @@
   </style>
 </head>
 <body>
-  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de reservas en línea</b><span>Así reservarían sus clientes. Haga una reserva de prueba y vea cómo le llegaría a su WhatsApp.</span></div></div>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de reservas en línea, hecho por Servicios Digitales</b><span>Así reservarían sus clientes. Haga una reserva de prueba y vea cómo le llegaría a su WhatsApp.</span></div></div>
 
   <header class="shop"><div class="w">
     <h1 id="biz">Barbería Don Corte</h1>
@@ -71,7 +71,7 @@
       const $=id=>document.getElementById(id);
       if(NAME){
         $('biz').textContent=NAME;
-        $('demo-note').textContent='Ejemplo para '+NAME;
+        $('demo-note').textContent='Ejemplo para '+NAME+', hecho por Servicios Digitales';
         $('own-title').textContent='¿Le serviría a '+NAME+'?';
         document.title=NAME+' | Ejemplo';
       }

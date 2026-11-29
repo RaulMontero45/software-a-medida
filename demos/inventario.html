@@ -38,7 +38,7 @@
   </style>
 </head>
 <body>
-  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de inventario y ventas</b><span>Así llevaría su inventario desde el celular. Toque Vender y vea cómo descuenta y suma solo.</span></div></div>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de inventario y ventas, hecho por Servicios Digitales</b><span>Así llevaría su inventario desde el celular. Toque Vender y vea cómo descuenta y suma solo.</span></div></div>
 
   <header class="shop"><div class="w">
     <h1 id="biz">Pulpería La Esquina</h1>
@@ -87,7 +87,7 @@
       const $=id=>document.getElementById(id);
       if(NAME){
         $('biz').textContent=NAME;
-        $('demo-note').textContent='Ejemplo para '+NAME;
+        $('demo-note').textContent='Ejemplo para '+NAME+', hecho por Servicios Digitales';
         $('own-title').textContent='¿Le serviría a '+NAME+'?';
         document.title=NAME+' | Ejemplo';
       }
