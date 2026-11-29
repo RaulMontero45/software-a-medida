@@ -15,25 +15,22 @@ const Demo=(()=>{
     ropa:{label:'Ropa',name:'Lunita Boutique',tag:'Ropa y accesorios',info:'Envíos a todo el país. Pago por SINPE Móvil.',color:'5b3fa0',
       extra:{label:'Talla o detalle',ph:'Ej.: talla M',msg:'Talla o detalle'},ship:['Envío por Correos de Costa Rica','Entrega personal'],
       items:[
-        {id:1,f:'ropa-camiseta',c:'Ropa',n:'Camiseta básica',d:'Algodón. Tallas S a XL.',p:6500},
-        {id:2,f:'ropa-vestido',c:'Ropa',n:'Vestido de verano',d:'Tallas S, M y L.',p:14000},
-        {id:3,f:'ropa-jeans',c:'Ropa',n:'Jeans',d:'Corte recto. Tallas 28 a 36.',p:16500},
-        {id:4,f:'ropa-sueter',c:'Ropa',n:'Suéter tejido',d:'Talla única.',p:12000},
-        {id:5,f:'ropa-tenis',c:'Accesorios',n:'Tenis',d:'Tallas 36 a 42.',p:22000},
-        {id:6,f:'ropa-bolso',c:'Accesorios',n:'Bolso',d:'Con correa ajustable.',p:18000}]},
+        {id:1,f:'ropa-camisas',c:'Ropa',n:'Camisas',d:'Varios colores. Tallas S a XL.',p:9500},
+        {id:2,f:'ropa-vestido',c:'Ropa',n:'Vestido blanco',d:'Tallas S, M y L.',p:14000}]},
     joyeria:{label:'Joyería',name:'Aura Joyería',tag:'Joyería hecha a mano',info:'Envíos a todo el país. Pago por SINPE Móvil.',color:'0f5c5c',
       extra:null,ship:['Envío por Correos de Costa Rica','Entrega personal'],
       items:[
         {id:1,f:'joya-aretes',c:'Aretes y anillos',n:'Aretes de plata',d:'Par, con gancho.',p:6000},
         {id:2,f:'joya-anillo',c:'Aretes y anillos',n:'Anillo en espiral',d:'De plata. Ajustable.',p:7000},
-        {id:3,f:'joya-collar',c:'Collares',n:'Collar de jade',d:'Con dije en forma de gota.',p:9500}]}
+        {id:3,f:'joya-anillo2',c:'Aretes y anillos',n:'Anillo de plata y cobre',d:'Hecho a mano.',p:8500},
+        {id:4,f:'joya-collar',c:'Collares',n:'Collar de jade',d:'Con dije en forma de gota.',p:9500}]}
   };
   const mode=Object.prototype.hasOwnProperty.call(MODES,q.get('t'))?q.get('t'):'reposteria';
   const M=MODES[mode];
   // Link options: ?n=Business+Name, ?c=6 hex digits for the brand color, ?t=reposteria|ropa|joyeria
   const NAME=(q.get('n')||'').replace(/\s+/g,' ').trim().slice(0,40);
   const C=/^[0-9a-f]{6}$/.test((q.get('c')||'').toLowerCase())?q.get('c').toLowerCase():M.color;
-  const KEY='demo-catalogo-v2-'+mode;
+  const KEY='demo-catalogo-v3-'+mode;
   const fresh=()=>JSON.parse(JSON.stringify(M.items));
   const valid=a=>Array.isArray(a)&&a.every(i=>i&&typeof i.id==='number'&&typeof i.n==='string'&&typeof i.c==='string'&&typeof i.p==='number');
   return {
