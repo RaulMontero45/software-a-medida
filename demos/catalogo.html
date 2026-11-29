@@ -17,6 +17,13 @@
     .item {background:#f3f3f3;padding:16px 16px 14px;display:flex;flex-direction:column}
     .item h3 {margin:0 0 2px;font-size:19px;line-height:1.2;font-weight:700}
     .item p {margin:0;font-size:15px;flex:1}
+    .item img {display:block;width:calc(100% + 32px);margin:-16px -16px 14px;aspect-ratio:1;object-fit:cover}
+    .photos .grid {grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+    .photos .item h3 {font-size:17px}
+    .photos .item p {display:none}
+    .photos .line {flex-direction:column;align-items:stretch;gap:8px;margin-top:8px}
+    .photos .add {width:100%}
+    .photos .qty {justify-content:space-between}
     .line {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
     .price {font-size:21px;font-weight:800;letter-spacing:-.01em}
     .add {border:0;background:#d81b60;color:#fff;font-weight:700;padding:11px 18px}
@@ -32,7 +39,7 @@
   </style>
 </head>
 <body>
-  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo con pedidos</b><span>Así verían sus clientes el catálogo. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span></div></div>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo con pedidos</b><span>Así se vería su catálogo al abrir el enlace de su Instagram. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span></div></div>
 
   <header class="shop"><div class="w">
     <h1 id="biz">Dulce Antojo</h1>
@@ -48,12 +55,12 @@
 
   <section class="own"><div class="w">
     <h2 id="own-title">¿Le serviría en su negocio?</h2>
-    <p>Sus clientes ven todo con precio, sin preguntarle uno por uno.</p>
+    <p>Un enlace para su perfil de Instagram con todos sus productos y precios, para no contestar “¿precio?” uno por uno.</p>
     <p>El pedido le llega completo por WhatsApp: qué quieren, para cuándo y cómo lo retiran.</p>
-    <p>Nosotros lo dejamos listo con sus productos. Usted solo nos manda la lista y los precios.</p>
+    <p>Nosotros lo dejamos listo. Usted solo nos manda las fotos y los precios.</p>
     <p class="fine">Precio acordado antes de empezar. Pago por SINPE Móvil.</p>
     <a class="go wa" href="https://wa.me/50688728562">Escríbanos por WhatsApp al 8872-8562</a><br>
-    <a class="back" href="../#ejemplos">Ver los otros ejemplos</a>
+    <a class="back" href="../">Ir a la página principal</a>
   </div></section>
 
   <dialog id="dlg" aria-labelledby="dlg-title">
@@ -90,18 +97,22 @@
       const WA='https://wa.me/50688728562?text='+encodeURIComponent(NAME?'Hola, soy de '+NAME+'. Vi el ejemplo de catálogo con pedidos y quiero algo así para mi negocio.':'Hola, vi el ejemplo de catálogo con pedidos y quiero algo así para mi negocio.');
       document.querySelectorAll('.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener noreferrer'});
       const P=[
-        {id:1,c:'Queques',n:'Queque de zanahoria',d:'Con lustre de queso crema. 12 porciones.',p:12000},
-        {id:2,c:'Queques',n:'Queque de chocolate',d:'Relleno de dulce de leche. 12 porciones.',p:13500},
-        {id:3,c:'Queques',n:'Queque de limón',d:'Húmedo, con glaseado. 10 porciones.',p:9500},
-        {id:4,c:'Cupcakes',n:'Cupcakes de vainilla',d:'Caja de 6, decorados a su gusto.',p:6000},
-        {id:5,c:'Cupcakes',n:'Cupcakes de fresa',d:'Caja de 6, con fresa natural.',p:6500},
-        {id:6,c:'Galletas',n:'Galletas con chispas',d:'Bolsa de 12 galletas grandes.',p:3500},
-        {id:7,c:'Galletas',n:'Cocadas',d:'Bolsa de 10 unidades.',p:3000},
-        {id:8,c:'Postres',n:'Flan de coco',d:'Porción individual.',p:1800},
-        {id:9,c:'Postres',n:'Pie de limón',d:'Entero, 8 porciones.',p:8500},
-        {id:10,c:'Postres',n:'Tres leches',d:'Porción individual.',p:2000}
+        {id:1,f:'zanahoria',c:'Queques',n:'Queque de zanahoria',d:'Con lustre de queso crema. 12 porciones.',p:12000},
+        {id:2,f:'chocolate',c:'Queques',n:'Queque de chocolate',d:'Relleno de dulce de leche. 12 porciones.',p:13500},
+        {id:3,f:'limon',c:'Queques',n:'Queque de limón',d:'Húmedo, con glaseado. 10 porciones.',p:9500},
+        {id:4,f:'vainilla',c:'Cupcakes',n:'Cupcakes de vainilla',d:'Caja de 6, decorados a su gusto.',p:6000},
+        {id:5,f:'fresa',c:'Cupcakes',n:'Cupcakes de fresa',d:'Caja de 6, con fresa natural.',p:6500},
+        {id:6,f:'galletas',c:'Galletas',n:'Galletas con chispas',d:'Bolsa de 12 galletas grandes.',p:3500},
+        {id:7,f:'cocadas',c:'Galletas',n:'Cocadas',d:'Bolsa de 10 unidades.',p:3000},
+        {id:8,f:'flan',c:'Postres',n:'Flan de coco',d:'Porción individual.',p:1800},
+        {id:9,f:'pie',c:'Postres',n:'Pie de limón',d:'Entero, 8 porciones.',p:8500},
+        {id:10,f:'tresleches',c:'Postres',n:'Tres leches',d:'Porción individual.',p:2000}
       ];
       const money=n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+      // Product photos: put square JPGs in demos/img/productos/ named after each product's "f" value
+      // (zanahoria.jpg, chocolate.jpg, ...) and set PHOTOS to true. The layout switches to photo tiles.
+      const PHOTOS=false;
+      if(PHOTOS)document.body.classList.add('photos');
       const cart=new Map(); let cat='Todo';
       const chips=$('chips'),grid=$('grid'),dlg=$('dlg');
       ['Todo',...new Set(P.map(p=>p.c))].forEach(c=>{
@@ -114,7 +125,7 @@
                 :`<button type="button" class="add" data-id="${p.id}" data-d="1">Agregar</button>`;
       };
       function draw(){
-        grid.innerHTML=P.filter(p=>cat==='Todo'||p.c===cat).map(p=>`<article class="item"><h3>${p.n}</h3><p>${p.d}</p><div class="line"><span class="price">${money(p.p)}</span>${control(p)}</div></article>`).join('');
+        grid.innerHTML=P.filter(p=>cat==='Todo'||p.c===cat).map(p=>`<article class="item">${PHOTOS?`<img src="img/productos/${p.f}.jpg" alt="" loading="lazy">`:''}<h3>${p.n}</h3><p>${p.d}</p><div class="line"><span class="price">${money(p.p)}</span>${control(p)}</div></article>`).join('');
         const items=[...cart].map(([id,q])=>({...P.find(p=>p.id===id),q}));
         const n=items.reduce((a,i)=>a+i.q,0),sum=items.reduce((a,i)=>a+i.q*i.p,0);
         $('open').disabled=!n;$('count').textContent=n?`Ver pedido (${n})`:'Su pedido está vacío';$('sum').textContent=n?money(sum):'';

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Páginas web, catálogos con pedidos, reservas e inventario para negocios pequeños en Costa Rica. Precio acordado antes de empezar. Pago por SINPE Móvil.">
-  <title>Servicios Digitales | Páginas web y sistemas para negocios pequeños</title>
+  <meta name="description" content="Un catálogo en un enlace para su Instagram, con todos sus productos y precios. El pedido le llega listo por WhatsApp. Costa Rica.">
+  <title>Servicios Digitales | Catálogos con pedidos por WhatsApp</title>
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/archivo.css">
   <style>
@@ -27,6 +27,7 @@
     .hero {padding:56px 0 90px}
     h1 {margin:0;font-size:clamp(44px,8.6vw,118px);line-height:.94;letter-spacing:-.035em;font-weight:800;max-width:11.5em}
     .hero-low {display:grid;grid-template-columns:3fr 6fr 3fr;gap:32px;margin-top:56px;align-items:end}
+    .txt {font-weight:700}
     .place {font-size:14px;line-height:1.4}
     .lead {margin:0;font-size:21px;line-height:1.38}
     .btn {display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:16px 22px;font-size:17px}
@@ -42,13 +43,11 @@
     .small {margin:34px 0 0;max-width:34em}
 
     .dark {background:var(--ink);color:#fff}
-    .dark .intro {margin:-14px 0 36px;max-width:34em}
-    .shots {display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-    .shots a {text-decoration:none;display:block}
-    .shots img {display:block;width:100%;height:auto}
-    .shots b {display:block;margin:14px 0 2px;font-size:19px;font-weight:700}
-    .shots a:hover b {text-decoration:underline}
-    .shots span {font-size:15px}
+    .try {display:grid;grid-template-columns:6fr 5fr;gap:48px;align-items:center}
+    .try p {margin:-14px 0 26px;font-size:21px;line-height:1.38;max-width:24em}
+    .try img {display:block;width:100%;max-width:360px;height:auto;justify-self:end}
+    .dark .btn:hover {background:#fff;color:var(--ink)}
+    .svc a {font-size:17px;white-space:nowrap}
 
     .redb {background:var(--red);color:#fff;padding-bottom:0}
     .redb p {margin:-14px 0 20px;max-width:34em}
@@ -69,7 +68,9 @@
       .services {padding-top:0}
       h2 {font-size:28px;margin-bottom:22px}
       .svc {font-size:21px}
-      .shots {grid-template-columns:1fr;gap:30px}
+      .try {grid-template-columns:1fr;gap:34px}
+      .try p {font-size:19px}
+      .try img {justify-self:start;max-width:100%}
       .tel {font-size:36px}
       .redb {padding-bottom:0}
       footer {margin-top:64px}
@@ -81,51 +82,58 @@
     <header class="head">
       <a class="brand" href="#"><i></i><span>Servicios Digitales</span></a>
       <nav>
-        <a class="hide" href="#servicios" data-i18n="nav1">Servicios</a>
-        <a class="hide" href="#ejemplos" data-i18n="nav2">Ejemplos</a>
+        <a class="hide" href="#ejemplo" data-i18n="nav1">Ejemplo</a>
+        <a class="hide" href="#otros" data-i18n="nav2">Otros servicios</a>
         <a href="#contacto" data-i18n="nav3">Contacto</a>
         <button type="button" id="lang">EN</button>
       </nav>
     </header>
 
     <section class="hero">
-      <h1 data-i18n="h1">Páginas web y sistemas para negocios pequeños</h1>
+      <h1 data-i18n="h1">Un catálogo para vender por Instagram</h1>
       <div class="hero-low">
         <div class="place">Costa Rica<br>WhatsApp 8872-8562</div>
-        <p class="lead" data-i18n="lead">Si su negocio vende por WhatsApp, por Instagram o de boca en boca y quiere trabajar con más orden, nosotros lo construimos. Nos cuenta qué necesita y le damos el precio antes de empezar.</p>
-        <a class="btn direct-wa" href="https://wa.me/50688728562" data-i18n="cta">Escríbanos por WhatsApp</a>
+        <p class="lead" data-i18n="lead">Un enlace para su perfil con todos sus productos y precios. El cliente arma el pedido y a usted le llega listo por WhatsApp.</p>
+        <a class="btn" href="demos/catalogo.html" data-i18n="cta_demo">Ver el ejemplo</a>
       </div>
     </section>
   </div>
 
-  <section class="band services" id="servicios">
+  <section class="band services" id="recibe">
     <div class="wrap">
-      <h2 data-i18n="s_title">Servicios</h2>
-      <p class="svc"><b data-i18n="s1">Página para su negocio</b> <span data-i18n="s1d">Lo que vende, su horario y cómo llegar, en un solo enlace.</span></p>
-      <p class="svc"><b data-i18n="s2">Catálogo con pedidos</b> <span data-i18n="s2d">El cliente arma su pedido y a usted le llega escrito por WhatsApp.</span></p>
-      <p class="svc"><b data-i18n="s3">Reservas de citas</b> <span data-i18n="s3d">Sus clientes eligen día y hora sin tener que escribirle.</span></p>
-      <p class="svc"><b data-i18n="s4">Inventario y ventas</b> <span data-i18n="s4d">Para dejar el cuaderno o el Excel y saber qué se está acabando.</span></p>
-      <p class="svc"><b data-i18n="s5">Arreglos y mejoras</b> <span data-i18n="s5d">Páginas, programas u hojas de Excel que ya tiene y no funcionan bien.</span></p>
-      <p class="small"><span data-i18n="s_after">¿Necesita otra cosa? Pregúntenos.</span> <span data-i18n="s_note">Pago por SINPE Móvil. El precio se acuerda antes de empezar.</span></p>
+      <h2 data-i18n="g_title">Qué recibe</h2>
+      <p class="svc"><b data-i18n="g1">Un enlace para su perfil</b> <span data-i18n="g1d">Lo pone en Instagram, en su estado de WhatsApp o donde quiera.</span></p>
+      <p class="svc"><b data-i18n="g2">Todos sus productos con precio</b> <span data-i18n="g2d">Ya no tiene que contestar “¿precio?” uno por uno.</span></p>
+      <p class="svc"><b data-i18n="g3">Pedidos listos por WhatsApp</b> <span data-i18n="g3d">Le llega qué quieren, para cuándo y cómo lo retiran.</span></p>
+      <p class="svc"><b data-i18n="g4">Nosotros lo armamos</b> <span data-i18n="g4d">Usted solo nos manda las fotos y los precios.</span></p>
+      <p class="small" data-i18n="g_note">Precio acordado antes de empezar. Pago por SINPE Móvil.</p>
     </div>
   </section>
 
-  <section class="band dark" id="ejemplos">
-    <div class="wrap">
-      <h2 data-i18n="e_title">Ejemplos</h2>
-      <p class="intro" data-i18n="e_note">Tres negocios inventados con sistemas que sí funcionan. Ábralos desde el celular y pruébelos.</p>
-      <div class="shots">
-        <a href="demos/catalogo.html"><img src="demos/img/catalogo.jpg" width="900" height="560" alt=""><b data-i18n="e1">Catálogo con pedidos</b><span data-i18n="e1d">Una repostería que recibe los pedidos por WhatsApp.</span></a>
-        <a href="demos/reservas.html"><img src="demos/img/reservas.jpg" width="900" height="560" alt=""><b data-i18n="e2">Reservas de citas</b><span data-i18n="e2d">Una barbería donde el cliente elige día y hora.</span></a>
-        <a href="demos/inventario.html"><img src="demos/img/inventario.jpg" width="900" height="560" alt=""><b data-i18n="e3">Inventario y ventas</b><span data-i18n="e3d">Una pulpería que apunta cada venta con un toque.</span></a>
+  <section class="band dark" id="ejemplo">
+    <div class="wrap try">
+      <div>
+        <h2 data-i18n="t_title">Pruébelo usted</h2>
+        <p data-i18n="t_text">Este negocio es inventado, pero el catálogo funciona. Ábralo en el celular, haga un pedido de prueba y vea el mensaje que le llegaría.</p>
+        <a class="btn" href="demos/catalogo.html" data-i18n="t_cta">Abrir el catálogo de ejemplo</a>
       </div>
+      <a href="demos/catalogo.html"><img src="demos/img/catalogo-movil.jpg" width="780" height="1300" alt=""></a>
+    </div>
+  </section>
+
+  <section class="band" id="otros">
+    <div class="wrap">
+      <h2 data-i18n="o_title">También hacemos</h2>
+      <p class="svc"><b data-i18n="o1">Reservas de citas</b> <span data-i18n="o1d">Sus clientes eligen día y hora sin tener que escribirle.</span> <a href="demos/reservas.html" data-i18n="o_see">Ver ejemplo</a></p>
+      <p class="svc"><b data-i18n="o2">Inventario y ventas</b> <span data-i18n="o2d">Para dejar el cuaderno y saber qué se está acabando.</span> <a href="demos/inventario.html" data-i18n="o_see">Ver ejemplo</a></p>
+      <p class="svc"><b data-i18n="o3">Páginas y arreglos</b> <span data-i18n="o3d">Una página para su negocio, o arreglar la que ya tiene.</span></p>
     </div>
   </section>
 
   <section class="band redb" id="contacto">
     <div class="wrap">
       <h2 data-i18n="c_title">Contacto</h2>
-      <p data-i18n="c_text">Escríbanos por WhatsApp y cuéntenos de su negocio. Le respondemos con lo que se puede hacer y cuánto cuesta.</p>
+      <p data-i18n="c_text">Escríbanos por WhatsApp y cuéntenos qué vende. Le respondemos con lo que se puede hacer y cuánto cuesta.</p>
       <a class="tel direct-wa" href="https://wa.me/50688728562">8872-8562</a><br>
       <a class="btn direct-wa" href="https://wa.me/50688728562" data-i18n="cta">Escríbanos por WhatsApp</a>
       <footer><span>Servicios Digitales</span><span>Costa Rica</span></footer>
@@ -137,46 +145,46 @@
       var NUMBER='50688728562';
       var T={
         es:{
-          nav1:'Servicios',nav2:'Ejemplos',nav3:'Contacto',other:'EN',
-          h1:'Páginas web y sistemas para negocios pequeños',
-          lead:'Si su negocio vende por WhatsApp, por Instagram o de boca en boca y quiere trabajar con más orden, nosotros lo construimos. Nos cuenta qué necesita y le damos el precio antes de empezar.',
-          cta:'Escríbanos por WhatsApp',
-          s_title:'Servicios',s_note:'Pago por SINPE Móvil. El precio se acuerda antes de empezar.',
-          s1:'Página para su negocio',s1d:'Lo que vende, su horario y cómo llegar, en un solo enlace.',
-          s2:'Catálogo con pedidos',s2d:'El cliente arma su pedido y a usted le llega escrito por WhatsApp.',
-          s3:'Reservas de citas',s3d:'Sus clientes eligen día y hora sin tener que escribirle.',
-          s4:'Inventario y ventas',s4d:'Para dejar el cuaderno o el Excel y saber qué se está acabando.',
-          s5:'Arreglos y mejoras',s5d:'Páginas, programas u hojas de Excel que ya tiene y no funcionan bien.',
-          s_after:'¿Necesita otra cosa? Pregúntenos.',
-          e_title:'Ejemplos',e_note:'Tres negocios inventados con sistemas que sí funcionan. Ábralos desde el celular y pruébelos.',
-          e1:'Catálogo con pedidos',e1d:'Una repostería que recibe los pedidos por WhatsApp.',
-          e2:'Reservas de citas',e2d:'Una barbería donde el cliente elige día y hora.',
-          e3:'Inventario y ventas',e3d:'Una pulpería que apunta cada venta con un toque.',
-          c_title:'Contacto',c_text:'Escríbanos por WhatsApp y cuéntenos de su negocio. Le respondemos con lo que se puede hacer y cuánto cuesta.',
-          msg:'Hola, vi su página y quisiera consultar por algo para mi negocio.',
-          title:'Servicios Digitales | Páginas web y sistemas para negocios pequeños',
-          desc:'Páginas web, catálogos con pedidos, reservas e inventario para negocios pequeños en Costa Rica. Precio acordado antes de empezar. Pago por SINPE Móvil.'
+          nav1:'Ejemplo',nav2:'Otros servicios',nav3:'Contacto',other:'EN',
+          h1:'Un catálogo para vender por Instagram',
+          lead:'Un enlace para su perfil con todos sus productos y precios. El cliente arma el pedido y a usted le llega listo por WhatsApp.',
+          cta_demo:'Ver el ejemplo',cta:'Escríbanos por WhatsApp',
+          g_title:'Qué recibe',
+          g1:'Un enlace para su perfil',g1d:'Lo pone en Instagram, en su estado de WhatsApp o donde quiera.',
+          g2:'Todos sus productos con precio',g2d:'Ya no tiene que contestar “¿precio?” uno por uno.',
+          g3:'Pedidos listos por WhatsApp',g3d:'Le llega qué quieren, para cuándo y cómo lo retiran.',
+          g4:'Nosotros lo armamos',g4d:'Usted solo nos manda las fotos y los precios.',
+          g_note:'Precio acordado antes de empezar. Pago por SINPE Móvil.',
+          t_title:'Pruébelo usted',t_text:'Este negocio es inventado, pero el catálogo funciona. Ábralo en el celular, haga un pedido de prueba y vea el mensaje que le llegaría.',t_cta:'Abrir el catálogo de ejemplo',
+          o_title:'También hacemos',o_see:'Ver ejemplo',
+          o1:'Reservas de citas',o1d:'Sus clientes eligen día y hora sin tener que escribirle.',
+          o2:'Inventario y ventas',o2d:'Para dejar el cuaderno y saber qué se está acabando.',
+          o3:'Páginas y arreglos',o3d:'Una página para su negocio, o arreglar la que ya tiene.',
+          c_title:'Contacto',c_text:'Escríbanos por WhatsApp y cuéntenos qué vende. Le respondemos con lo que se puede hacer y cuánto cuesta.',
+          msg:'Hola, vi su página y quisiera un catálogo para mi negocio.',
+          title:'Servicios Digitales | Catálogos con pedidos por WhatsApp',
+          desc:'Un catálogo en un enlace para su Instagram, con todos sus productos y precios. El pedido le llega listo por WhatsApp. Costa Rica.'
         },
         en:{
-          nav1:'Services',nav2:'Examples',nav3:'Contact',other:'ES',
-          h1:'Websites and systems for small businesses',
-          lead:'If your business sells through WhatsApp, Instagram or word of mouth and you want to run it with more order, we build what you need. Tell us about it and we give you the price before we start.',
-          cta:'Message us on WhatsApp',
-          s_title:'Services',s_note:'Payment by SINPE Móvil. The price is agreed before we start.',
-          s1:'A page for your business',s1d:'What you sell, your hours and how to find you, in a single link.',
-          s2:'Catalog with orders',s2d:'The customer builds an order and it reaches you written out on WhatsApp.',
-          s3:'Appointment booking',s3d:'Your customers pick a day and time without having to message you.',
-          s4:'Inventory and sales',s4d:'To replace the notebook or the spreadsheet and know what is running out.',
-          s5:'Fixes and improvements',s5d:'Websites, programs or spreadsheets you already have that are not working well.',
-          s_after:'Need something else? Ask us.',
-          e_title:'Examples',e_note:'Three made-up businesses with systems that really work. Open them on your phone and try them. They are in Spanish.',
-          e1:'Catalog with orders',e1d:'A bakery that takes its orders through WhatsApp.',
-          e2:'Appointment booking',e2d:'A barbershop where the customer picks the day and time.',
-          e3:'Inventory and sales',e3d:'A corner shop that logs each sale with one tap.',
-          c_title:'Contact',c_text:'Message us on WhatsApp and tell us about your business. We reply with what can be done and what it costs.',
-          msg:'Hi, I saw your website and would like to ask about something for my business.',
-          title:'Servicios Digitales | Websites and systems for small businesses',
-          desc:'Websites, order catalogs, booking and inventory for small businesses in Costa Rica. Price agreed before we start. Payment by SINPE Móvil.'
+          nav1:'Example',nav2:'Other services',nav3:'Contact',other:'ES',
+          h1:'A catalog for selling on Instagram',
+          lead:'One link for your profile with all your products and prices. The customer builds an order and it reaches you ready on WhatsApp.',
+          cta_demo:'See the example',cta:'Message us on WhatsApp',
+          g_title:'What you get',
+          g1:'A link for your profile',g1d:'Put it on Instagram, in your WhatsApp status, or anywhere you like.',
+          g2:'All your products with prices',g2d:'No more answering “price?” one message at a time.',
+          g3:'Orders ready on WhatsApp',g3d:'You receive what they want, when they need it and how they will collect it.',
+          g4:'We build it',g4d:'You only send us the photos and the prices.',
+          g_note:'Price agreed before we start. Payment by SINPE Móvil.',
+          t_title:'Try it yourself',t_text:'This business is made up, but the catalog works. Open it on your phone, place a test order and see the message you would receive. It is in Spanish.',t_cta:'Open the example catalog',
+          o_title:'We also do',o_see:'See example',
+          o1:'Appointment booking',o1d:'Your customers pick a day and time without having to message you.',
+          o2:'Inventory and sales',o2d:'To replace the notebook and know what is running out.',
+          o3:'Websites and fixes',o3d:'A page for your business, or repairs to the one you already have.',
+          c_title:'Contact',c_text:'Message us on WhatsApp and tell us what you sell. We reply with what can be done and what it costs.',
+          msg:'Hi, I saw your website and would like a catalog for my business.',
+          title:'Servicios Digitales | Catalogs with WhatsApp orders',
+          desc:'A catalog in one link for your Instagram, with all your products and prices. Orders reach you ready on WhatsApp. Costa Rica.'
         }
       };
       var lang='es';
