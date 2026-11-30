@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Armar enlace para un negocio</title>
+  <link rel="stylesheet" href="fonts/archivo.css">
+  <link rel="stylesheet" href="demos/demo.css">
+  <style>
+    main {padding:28px 0 60px}
+    h1 {font-size:24px;line-height:1.15;margin:0 0 6px}
+    .sub {margin:0 0 24px}
+    .two {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .field input[type=color] {height:46px;padding:4px}
+    .field label.chk {display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px}
+    .field label.chk input {width:auto}
+    textarea {display:block;width:100%;border:0;background:#eee;padding:13px 12px;font:inherit;min-height:190px;resize:vertical}
+    .out {word-break:break-all;background:#eee;padding:13px 12px;margin:0 0 8px;font-size:15px}
+    .btns {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+    .btns button,.btns a {border:0;background:#0c0c0c;color:#fff;font-weight:700;padding:13px 18px;text-decoration:none;font-size:16px}
+    .btns .red {background:#e2231a}
+    .ok {font-size:14.5px;min-height:1.5em;margin:-16px 0 16px}
+  </style>
+</head>
+<body>
+  <main class="w">
+    <h1>Armar enlace para un negocio</h1>
+    <p class="sub">Página de trabajo. No aparece enlazada en el sitio.</p>
+
+    <div class="field"><label for="n">Nombre del negocio</label><input id="n" maxlength="40" placeholder="Ej.: Queques Doña Mari" autocomplete="off"></div>
+    <div class="two">
+      <div class="field"><label for="t">Tipo</label><select id="t"><option value="reposteria">Repostería</option><option value="ropa">Ropa</option><option value="joyeria">Joyería</option></select></div>
+      <div class="field"><label for="c">Color</label><input id="c" type="color" value="#d81b60"><label class="chk"><input id="usec" type="checkbox">Usar este color</label></div>
+    </div>
+
+    <h2>Enlace</h2>
+    <p class="out" id="link"></p>
+    <div class="btns"><button type="button" id="copy-link">Copiar enlace</button><a id="open" href="#" target="_blank" rel="noopener">Abrir</a></div>
+
+    <h2>Mensaje</h2>
+    <textarea id="msg" aria-label="Mensaje"></textarea>
+    <div class="btns" style="margin-top:8px"><button type="button" class="red" id="copy-msg">Copiar mensaje</button></div>
+    <p class="ok" id="ok" role="status"></p>
+  </main>
+  <script>
+    (function(){
+      var $=function(id){return document.getElementById(id)};
+      var DEF={reposteria:'#d81b60',ropa:'#5b3fa0',joyeria:'#0f5c5c'};
+      var edited=false;
+      function link(){
+        var p=new URLSearchParams(),t=$('t').value,n=$('n').value.replace(/\s+/g,' ').trim();
+        if(t!=='reposteria')p.set('t',t);
+        if(n)p.set('n',n);
+        if($('usec').checked)p.set('c',$('c').value.slice(1));
+        var base=location.protocol==='file:'?'https://software-a-medida-cr.vercel.app':location.origin;
+        var s=p.toString();
+        return base+'/demos/catalogo.html'+(s?'?'+s:'');
+      }
+      function draw(){
+        var u=link(),n=$('n').value.trim();
+        $('link').textContent=u;$('open').href=u;
+        if(!edited)$('msg').value='Hola, buenas. Soy Raúl Montero, desarrollador de software aquí en Costa Rica.\n\nLe armé un ejemplo de catálogo'+(n?' con el nombre de '+n:'')+' para que vea cómo se vería el suyo:\n'+u+'\n\nSus clientes ven los productos con precio y le mandan el pedido ya armado por WhatsApp. Los productos del ejemplo son de muestra.\n\nSi le interesa, cuesta desde ₡10.000. Si no, no hay problema, gracias por su tiempo.';
+      }
+      function copy(text,what){
+        var done=function(){$('ok').textContent=what+' copiado.'};
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){$('ok').textContent='No se pudo copiar. Selecciónelo a mano.'});
+        else{$('msg').select();$('ok').textContent='Selecciónelo y cópielo a mano.'}
+      }
+      ['n','t','c','usec'].forEach(function(id){$(id).addEventListener('input',draw)});
+      $('t').addEventListener('change',function(){if(!$('usec').checked)$('c').value=DEF[$('t').value];draw()});
+      $('c').addEventListener('input',function(){$('usec').checked=true;draw()});
+      $('msg').addEventListener('input',function(){edited=true});
+      $('n').addEventListener('input',function(){edited=false;draw()});
+      $('copy-link').addEventListener('click',function(){copy(link(),'Enlace')});
+      $('copy-msg').addEventListener('click',function(){copy($('msg').value,'Mensaje')});
+      draw();
+    })();
+  </script>
+</body>
+</html>
