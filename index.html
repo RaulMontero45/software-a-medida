@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Un catálogo en un enlace para su Instagram, con todos sus productos y precios. El pedido le llega listo por WhatsApp. Costa Rica.">
+  <meta name="description" content="Un catálogo en un enlace para su Instagram, con pedidos por WhatsApp. Desde ₡10.000. Costa Rica.">
   <title>Servicios Digitales | Catálogos con pedidos por WhatsApp</title>
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/archivo.css">
@@ -14,75 +14,68 @@
     html {scroll-behavior:smooth}
     body {margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45}
     a {color:inherit}
-    .wrap {max-width:1200px;margin:0 auto;padding:0 32px}
+    .wrap {max-width:1120px;margin:0 auto;padding:0 32px}
 
-    .head {display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:15px}
+    .head {display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;font-size:15px}
     .brand {display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
     .brand i {width:14px;height:14px;background:var(--red)}
-    .head nav {display:flex;gap:26px;align-items:center}
+    .head nav {display:flex;gap:24px;align-items:center}
     .head nav a {text-decoration:none}
     .head nav a:hover {text-decoration:underline}
     .head button {font:inherit;background:none;border:0;padding:0;cursor:pointer;color:inherit;font-weight:700}
 
-    .hero {padding:48px 0 72px}
-    h1 {margin:0;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:800;max-width:14em}
-    .hero-low {display:grid;grid-template-columns:3fr 6fr 3fr;gap:32px;margin-top:36px;align-items:end}
-    .txt {font-weight:700}
-    .place {font-size:14px;line-height:1.4}
-    .lead {margin:0;font-size:18px;line-height:1.45}
     .btn {display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:16px 22px;font-size:17px}
     .btn:hover {background:var(--ink)}
-    .hero-low .btn {justify-self:end}
+    .btn.alt {background:var(--ink)}
+    .btn.alt:hover {background:var(--red)}
 
-    h2 {margin:0 0 20px;font-size:24px;line-height:1.15;letter-spacing:-.015em;font-weight:800}
-    .band {padding:64px 0 70px}
-    .services {padding-top:0}
-    .svc {margin:0 0 10px;font-size:19px;line-height:1.4;max-width:36em}
-    .svc b {font-weight:700}
-    .svc b::after {content:"."}
-    .small {margin:24px 0 0;max-width:34em;font-size:15px}
+    .hero {display:grid;grid-template-columns:6fr 4fr;gap:56px;align-items:center;padding:36px 0 84px}
+    h1 {margin:0 0 16px;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.03em;font-weight:800}
+    .lead {margin:0 0 22px;font-size:20px;line-height:1.4;max-width:24em}
+    .from {margin:0 0 24px;font-size:30px;font-weight:800;letter-spacing:-.02em}
+    .from small {font-size:17px;font-weight:400;letter-spacing:0}
+    .acts {display:flex;flex-wrap:wrap;gap:8px}
+    .shot {display:block;justify-self:end;width:100%;max-width:330px;margin-right:16px}
+    .shot img {display:block;width:100%;height:auto;box-shadow:16px 16px 0 var(--red)}
 
-    .dark {background:var(--ink);color:#fff}
-    .who {padding-top:0}
-    .me {display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start}
-    .me img {display:block;width:150px;height:150px;object-fit:cover}
-    .me .btn {margin-top:10px}
-    .try {display:grid;grid-template-columns:6fr 5fr;gap:48px;align-items:center}
-    .try p {margin:-8px 0 24px;font-size:18px;line-height:1.45;max-width:26em}
-    .try img {display:block;width:100%;max-width:360px;height:auto;justify-self:end}
-    .dark .btn:hover {background:#fff;color:var(--ink)}
-    .btn.alt {background:#fff;color:var(--ink);margin:8px 0 0 6px}
-    .dark .btn.alt:hover {background:var(--red);color:#fff}
-    .svc a {font-size:16px;white-space:nowrap}
+    .points {display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding:0 0 84px}
+    .points p {margin:0;font-size:22px;line-height:1.22;font-weight:700;letter-spacing:-.01em}
 
-    .redb {background:var(--red);color:#fff;padding-bottom:0}
-    .redb p {margin:-8px 0 18px;max-width:34em}
-    .tel {display:inline-block;white-space:nowrap;font-size:28px;line-height:1.1;letter-spacing:-.01em;font-weight:800;text-decoration:none;margin:0 0 18px}
+    h2 {margin:0 0 22px;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
+    .dark {background:var(--ink);color:#fff;padding:64px 0 70px}
+    .cards {display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .cards a {display:block;text-decoration:none;background:#1f1f1f}
+    .cards img {display:block;width:100%;height:auto}
+    .cards b {display:block;padding:12px 14px 13px;font-size:17px}
+    .cards a:hover b {background:var(--red)}
+
+    .more {padding:56px 0 60px;font-size:19px}
+    .more p {margin:0;max-width:34em}
+
+    .redb {background:var(--red);color:#fff;padding:60px 0 0}
+    .contact {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:30px}
+    .tel {display:block;white-space:nowrap;font-size:40px;line-height:1.05;letter-spacing:-.02em;font-weight:800;text-decoration:none;margin:0 0 18px}
     .redb .btn {background:#fff;color:var(--ink)}
     .redb .btn:hover {background:var(--ink);color:#fff}
-    footer {margin-top:96px;padding:0 0 30px;font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .me {display:flex;align-items:center;gap:16px;line-height:1.3}
+    .me img {display:block;width:96px;height:96px;object-fit:cover}
+    .me b {font-size:19px}
+    footer {margin-top:64px;padding:0 0 28px;font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
     @media (max-width:820px) {
       .wrap {padding:0 20px}
       .head nav {gap:16px}
       .head nav .hide {display:none}
-      .hero {padding:28px 0 60px}
-      .hero-low {grid-template-columns:1fr;gap:22px;margin-top:32px}
-      .hero-low .btn {justify-self:start}
-      .lead {font-size:17px}
-      .band {padding:56px 0 62px}
-      .services,.who {padding-top:0}
-      h2 {font-size:22px;margin-bottom:16px}
-      .svc {font-size:18px}
-      .me {grid-template-columns:96px 1fr;gap:16px}
-      .me img {width:96px;height:96px}
-      .try {grid-template-columns:1fr;gap:34px}
-      .try p {font-size:17px}
-      .btn.alt {margin-left:0}
-      .try img {justify-self:start;max-width:100%}
-      .tel {font-size:26px}
-      .redb {padding-bottom:0}
-      footer {margin-top:64px}
+      .hero {grid-template-columns:1fr;gap:40px;padding:16px 0 64px}
+      .lead {font-size:18px}
+      .from {font-size:26px}
+      .shot {justify-self:start;max-width:300px}
+      .points {grid-template-columns:1fr;gap:14px;padding-bottom:60px}
+      .points p {font-size:20px}
+      .dark {padding:48px 0 52px}
+      .cards {grid-template-columns:1fr 1fr;gap:10px}
+      .more {padding:44px 0 48px;font-size:18px}
+      .tel {font-size:34px}
     }
   </style>
 </head>
@@ -91,77 +84,62 @@
     <header class="head">
       <a class="brand" href="#"><i></i><span>Servicios Digitales</span></a>
       <nav>
-        <a class="hide" href="#ejemplo" data-i18n="nav1">Ejemplo</a>
-        <a class="hide" href="#otros" data-i18n="nav2">Otros servicios</a>
+        <a class="hide" href="#ejemplos" data-i18n="nav1">Ejemplos</a>
         <a href="#contacto" data-i18n="nav3">Contacto</a>
         <button type="button" id="lang">EN</button>
       </nav>
     </header>
 
     <section class="hero">
-      <h1 data-i18n="h1">Un catálogo para vender por Instagram</h1>
-      <div class="hero-low">
-        <div class="place">Costa Rica<br>WhatsApp 8872-8562</div>
-        <p class="lead" data-i18n="lead">Un enlace para su perfil con todos sus productos y precios. El cliente arma el pedido y a usted le llega listo por WhatsApp.</p>
-        <a class="btn" href="demos/catalogo.html" data-i18n="cta_demo">Ver el ejemplo</a>
+      <div>
+        <h1 data-i18n="h1">Su catálogo en un enlace. Los pedidos, a su WhatsApp.</h1>
+        <p class="lead" data-i18n="lead">Para negocios que venden por Instagram.</p>
+        <p class="from" data-i18n="from">Desde ₡10.000</p>
+        <div class="acts">
+          <a class="btn" href="demos/catalogo.html" data-i18n="cta_demo">Ver el ejemplo</a>
+          <a class="btn alt direct-wa" href="https://wa.me/50688728562" data-i18n="cta">Escríbanos por WhatsApp</a>
+        </div>
       </div>
+      <a class="shot" href="demos/catalogo.html"><img src="demos/img/catalogo-movil.jpg" width="780" height="1300" alt=""></a>
+    </section>
+
+    <section class="points">
+      <p data-i18n="p1">Todos sus productos con precio, en un solo enlace.</p>
+      <p data-i18n="p2">El pedido le llega listo por WhatsApp.</p>
+      <p data-i18n="p3">Usted cambia precios y fotos desde el celular.</p>
     </section>
   </div>
 
-  <section class="band services" id="recibe">
+  <section class="dark" id="ejemplos">
     <div class="wrap">
-      <h2 data-i18n="g_title">Qué recibe</h2>
-      <p class="svc"><b data-i18n="g1">Un enlace para su perfil</b> <span data-i18n="g1d">Lo pone en Instagram, en su estado de WhatsApp o donde quiera.</span></p>
-      <p class="svc"><b data-i18n="g2">Todos sus productos con precio</b> <span data-i18n="g2d">Ya no tiene que contestar “¿precio?” uno por uno.</span></p>
-      <p class="svc"><b data-i18n="g3">Pedidos listos por WhatsApp</b> <span data-i18n="g3d">Le llega qué quieren, para cuándo y cómo lo retiran.</span></p>
-      <p class="svc"><b data-i18n="g4">Nosotros lo armamos</b> <span data-i18n="g4d">Usted solo nos manda las fotos y los precios.</span></p>
-      <p class="svc"><b data-i18n="g5">Un panel para cambiarlo usted</b> <span data-i18n="g5d">Precios, fotos y productos, cuando quiera y desde el celular.</span> <a href="demos/admin.html" data-i18n="g5_see">Ver el panel</a></p>
-      <p class="svc"><b data-i18n="g6">₡10.000, un solo pago</b> <span data-i18n="g6d">Sin mensualidad. Pago por SINPE Móvil.</span></p>
-      <p class="small" data-i18n="g_note">Los cambios especiales y el dominio propio se cotizan aparte.</p>
-    </div>
-  </section>
-
-  <section class="band dark" id="ejemplo">
-    <div class="wrap try">
-      <div>
-        <h2 data-i18n="t_title">Pruébelo usted</h2>
-        <p data-i18n="t_text">Este negocio es inventado, pero todo funciona. Haga un pedido de prueba en el catálogo y vea el mensaje que le llegaría. Luego abra el panel y cambie un precio o una foto.</p>
-        <a class="btn" href="demos/catalogo.html" data-i18n="t_cta">Abrir el catálogo de ejemplo</a>
-        <a class="btn alt" href="demos/admin.html" data-i18n="t_cta2">Abrir el panel del negocio</a>
+      <h2 data-i18n="e_title">Pruébelo</h2>
+      <div class="cards">
+        <a href="demos/catalogo.html"><img src="demos/img/t-reposteria.jpg" width="780" height="1000" alt="" loading="lazy"><b data-i18n="e1">Repostería</b></a>
+        <a href="demos/catalogo.html?t=ropa"><img src="demos/img/t-ropa.jpg" width="780" height="1000" alt="" loading="lazy"><b data-i18n="e2">Ropa</b></a>
+        <a href="demos/catalogo.html?t=joyeria"><img src="demos/img/t-joyeria.jpg" width="780" height="1000" alt="" loading="lazy"><b data-i18n="e3">Joyería</b></a>
+        <a href="demos/admin.html"><img src="demos/img/t-panel.jpg" width="780" height="1000" alt="" loading="lazy"><b data-i18n="e4">Su panel</b></a>
       </div>
-      <a href="demos/catalogo.html"><img src="demos/img/catalogo-movil.jpg" width="780" height="1300" alt=""></a>
     </div>
   </section>
 
-  <section class="band" id="otros">
+  <section class="more">
     <div class="wrap">
-      <h2 data-i18n="o_title">También hacemos</h2>
-      <p class="svc"><b data-i18n="o1">Reservas de citas</b> <span data-i18n="o1d">Sus clientes eligen día y hora sin tener que escribirle.</span> <a href="demos/reservas.html" data-i18n="o_see">Ver ejemplo</a></p>
-      <p class="svc"><b data-i18n="o2">Inventario y ventas</b> <span data-i18n="o2d">Para dejar el cuaderno y saber qué se está acabando.</span> <a href="demos/inventario.html" data-i18n="o_see">Ver ejemplo</a></p>
-      <p class="svc"><b data-i18n="o3">Páginas y arreglos</b> <span data-i18n="o3d">Una página para su negocio, o arreglar la que ya tiene.</span></p>
+      <p><span data-i18n="m1">También hacemos</span> <a href="demos/reservas.html" data-i18n="m2">reservas de citas</a>, <a href="demos/inventario.html" data-i18n="m3">inventario y ventas</a><span data-i18n="m4">, y páginas para negocios.</span></p>
     </div>
   </section>
 
-  <section class="band who" id="quien">
+  <section class="redb" id="contacto">
     <div class="wrap">
-      <h2 data-i18n="w_title">Quién lo hace</h2>
-      <div class="me">
-        <img src="img/raul.jpg" width="320" height="320" alt="Raúl Montero">
+      <div class="contact">
         <div>
-          <p class="svc"><b>Raúl Montero</b> <span data-i18n="w_text">Desarrollador de software en Costa Rica. Programa cada catálogo él mismo y responde personalmente por el resultado.</span></p>
-          <p class="svc" data-i18n="w_text2">Usted habla directamente con quien hace el trabajo, desde la primera consulta hasta la entrega.</p>
-          <a class="btn direct-wa" href="https://wa.me/50688728562" data-i18n="w_cta">Escríbale por WhatsApp</a>
+          <a class="tel direct-wa" href="https://wa.me/50688728562">8872-8562</a>
+          <a class="btn direct-wa" href="https://wa.me/50688728562" data-i18n="cta">Escríbanos por WhatsApp</a>
+        </div>
+        <div class="me">
+          <img src="img/raul.jpg" width="320" height="320" alt="">
+          <span><b>Raúl Montero</b><br><span data-i18n="role">Desarrollador de software, Costa Rica</span></span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="band redb" id="contacto">
-    <div class="wrap">
-      <h2 data-i18n="c_title">Contacto</h2>
-      <p data-i18n="c_text">Escríbanos por WhatsApp y cuéntenos qué vende. Le respondemos con lo que se puede hacer y cuánto cuesta.</p>
-      <a class="tel direct-wa" href="https://wa.me/50688728562">8872-8562</a><br>
-      <a class="btn direct-wa" href="https://wa.me/50688728562" data-i18n="cta">Escríbanos por WhatsApp</a>
       <footer><span>Servicios Digitales</span><span>Costa Rica</span></footer>
     </div>
   </section>
@@ -171,52 +149,30 @@
       var NUMBER='50688728562';
       var T={
         es:{
-          nav1:'Ejemplo',nav2:'Otros servicios',nav3:'Contacto',other:'EN',
-          h1:'Un catálogo para vender por Instagram',
-          lead:'Un enlace para su perfil con todos sus productos y precios. El cliente arma el pedido y a usted le llega listo por WhatsApp.',
+          nav1:'Ejemplos',nav3:'Contacto',other:'EN',
+          h1:'Su catálogo en un enlace. Los pedidos, a su WhatsApp.',
+          lead:'Para negocios que venden por Instagram.',from:'Desde ₡10.000',
           cta_demo:'Ver el ejemplo',cta:'Escríbanos por WhatsApp',
-          g_title:'Qué recibe',
-          g1:'Un enlace para su perfil',g1d:'Lo pone en Instagram, en su estado de WhatsApp o donde quiera.',
-          g2:'Todos sus productos con precio',g2d:'Ya no tiene que contestar “¿precio?” uno por uno.',
-          g3:'Pedidos listos por WhatsApp',g3d:'Le llega qué quieren, para cuándo y cómo lo retiran.',
-          g4:'Nosotros lo armamos',g4d:'Usted solo nos manda las fotos y los precios.',
-          g5:'Un panel para cambiarlo usted',g5d:'Precios, fotos y productos, cuando quiera y desde el celular.',g5_see:'Ver el panel',
-          g6:'₡10.000, un solo pago',g6d:'Sin mensualidad. Pago por SINPE Móvil.',
-          g_note:'Los cambios especiales y el dominio propio se cotizan aparte.',
-          w_title:'Quién lo hace',w_text:'Desarrollador de software en Costa Rica. Programa cada catálogo él mismo y responde personalmente por el resultado.',w_text2:'Usted habla directamente con quien hace el trabajo, desde la primera consulta hasta la entrega.',w_cta:'Escríbale por WhatsApp',
-          t_title:'Pruébelo usted',t_text:'Este negocio es inventado, pero todo funciona. Haga un pedido de prueba en el catálogo y vea el mensaje que le llegaría. Luego abra el panel y cambie un precio o una foto.',t_cta:'Abrir el catálogo de ejemplo',t_cta2:'Abrir el panel del negocio',
-          o_title:'También hacemos',o_see:'Ver ejemplo',
-          o1:'Reservas de citas',o1d:'Sus clientes eligen día y hora sin tener que escribirle.',
-          o2:'Inventario y ventas',o2d:'Para dejar el cuaderno y saber qué se está acabando.',
-          o3:'Páginas y arreglos',o3d:'Una página para su negocio, o arreglar la que ya tiene.',
-          c_title:'Contacto',c_text:'Escríbanos por WhatsApp y cuéntenos qué vende. Le respondemos con lo que se puede hacer y cuánto cuesta.',
+          p1:'Todos sus productos con precio, en un solo enlace.',p2:'El pedido le llega listo por WhatsApp.',p3:'Usted cambia precios y fotos desde el celular.',
+          e_title:'Pruébelo',e1:'Repostería',e2:'Ropa',e3:'Joyería',e4:'Su panel',
+          m1:'También hacemos',m2:'reservas de citas',m3:'inventario y ventas',m4:', y páginas para negocios.',
+          role:'Desarrollador de software, Costa Rica',
           msg:'Hola, vi su página y quisiera un catálogo para mi negocio.',
           title:'Servicios Digitales | Catálogos con pedidos por WhatsApp',
-          desc:'Un catálogo en un enlace para su Instagram, con todos sus productos y precios. El pedido le llega listo por WhatsApp. Costa Rica.'
+          desc:'Un catálogo en un enlace para su Instagram, con pedidos por WhatsApp. Desde ₡10.000. Costa Rica.'
         },
         en:{
-          nav1:'Example',nav2:'Other services',nav3:'Contact',other:'ES',
-          h1:'A catalog for selling on Instagram',
-          lead:'One link for your profile with all your products and prices. The customer builds an order and it reaches you ready on WhatsApp.',
+          nav1:'Examples',nav3:'Contact',other:'ES',
+          h1:'Your catalog in one link. Orders straight to your WhatsApp.',
+          lead:'For businesses that sell on Instagram.',from:'From ₡10,000',
           cta_demo:'See the example',cta:'Message us on WhatsApp',
-          g_title:'What you get',
-          g1:'A link for your profile',g1d:'Put it on Instagram, in your WhatsApp status, or anywhere you like.',
-          g2:'All your products with prices',g2d:'No more answering “price?” one message at a time.',
-          g3:'Orders ready on WhatsApp',g3d:'You receive what they want, when they need it and how they will collect it.',
-          g4:'We build it',g4d:'You only send us the photos and the prices.',
-          g5:'A panel to change it yourself',g5d:'Prices, photos and products, whenever you like, from your phone.',g5_see:'See the panel',
-          g6:'₡10,000, one payment',g6d:'No monthly fee. Payment by SINPE Móvil.',
-          g_note:'Special changes and a custom domain are quoted separately.',
-          w_title:'Who makes it',w_text:'Software developer in Costa Rica. He builds every catalog himself and answers personally for the result.',w_text2:'You talk directly to the person doing the work, from the first question to delivery.',w_cta:'Message him on WhatsApp',
-          t_title:'Try it yourself',t_text:'This business is made up, but everything works. Place a test order in the catalog and see the message you would receive. Then open the panel and change a price or a photo. Both are in Spanish.',t_cta:'Open the example catalog',t_cta2:'Open the business panel',
-          o_title:'We also do',o_see:'See example',
-          o1:'Appointment booking',o1d:'Your customers pick a day and time without having to message you.',
-          o2:'Inventory and sales',o2d:'To replace the notebook and know what is running out.',
-          o3:'Websites and fixes',o3d:'A page for your business, or repairs to the one you already have.',
-          c_title:'Contact',c_text:'Message us on WhatsApp and tell us what you sell. We reply with what can be done and what it costs.',
+          p1:'All your products with prices, in a single link.',p2:'Each order reaches you ready on WhatsApp.',p3:'You change prices and photos from your phone.',
+          e_title:'Try it',e1:'Bakery',e2:'Clothing',e3:'Jewelry',e4:'Your panel',
+          m1:'We also do',m2:'appointment booking',m3:'inventory and sales',m4:', and business websites.',
+          role:'Software developer, Costa Rica',
           msg:'Hi, I saw your website and would like a catalog for my business.',
           title:'Servicios Digitales | Catalogs with WhatsApp orders',
-          desc:'A catalog in one link for your Instagram, with all your products and prices. Orders reach you ready on WhatsApp. Costa Rica.'
+          desc:'A catalog in one link for your Instagram, with orders on WhatsApp. From ₡10,000. Costa Rica.'
         }
       };
       var lang='es';
