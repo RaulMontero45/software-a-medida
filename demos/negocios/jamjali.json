@@ -1,0 +1,21 @@
+{
+ "nombre": "Jamjali",
+ "muestra": "reposteria",
+ "lema": "Queques y postres",
+ "info": "Coronado.",
+ "color": "3f7fd1",
+ "estilo": {
+  "titulos": "script",
+  "forma": "redonda",
+  "encabezado": "claro",
+  "fondo": "f3f8ff",
+  "tarjetas": "marco"
+ },
+ "ids": [
+  2,
+  3,
+  1,
+  5,
+  4
+ ]
+}

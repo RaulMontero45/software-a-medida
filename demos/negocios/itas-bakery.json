@@ -1,0 +1,22 @@
+{
+ "nombre": "Ita’s Bakery",
+ "muestra": "reposteria",
+ "lema": "Pastelería artesanal, cupcakes y galletas",
+ "info": "Grecia.",
+ "color": "e0a100",
+ "estilo": {
+  "titulos": "sans",
+  "forma": "redonda",
+  "encabezado": "claro",
+  "fondo": "fffbea",
+  "alineado": "izquierda"
+ },
+ "ids": [
+  4,
+  5,
+  6,
+  7,
+  1,
+  2
+ ]
+}

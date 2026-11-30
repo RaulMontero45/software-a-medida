@@ -1,0 +1,21 @@
+{
+ "nombre": "Sweets Di Mel",
+ "muestra": "reposteria",
+ "lema": "Queques, alfajores y donas",
+ "info": "La Uruca, Tibás y Heredia.",
+ "color": "e85d75",
+ "estilo": {
+  "titulos": "script",
+  "forma": "redonda",
+  "encabezado": "color",
+  "fondo": "fff5f6"
+ },
+ "ids": [
+  1,
+  6,
+  7,
+  4,
+  5,
+  2
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "nombre": "Memina’s Bakery",
+ "muestra": "reposteria",
+ "lema": "Pan de masa madre, pastelería y repostería",
+ "info": "Heredia.",
+ "color": "5c6b3c",
+ "estilo": {
+  "titulos": "serif",
+  "forma": "recta",
+  "encabezado": "claro",
+  "fondo": "f7f3ea",
+  "alineado": "izquierda",
+  "tarjetas": "marco"
+ },
+ "ids": [
+  6,
+  7,
+  1,
+  2,
+  3
+ ]
+}

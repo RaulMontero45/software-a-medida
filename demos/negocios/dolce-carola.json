@@ -1,0 +1,19 @@
+{
+ "nombre": "Dolce Carola",
+ "muestra": "reposteria",
+ "lema": "Queques",
+ "info": "Santa Ana, Lindora.",
+ "color": "c9744a",
+ "estilo": {
+  "titulos": "serif",
+  "forma": "redonda",
+  "encabezado": "claro",
+  "fondo": "fdf6f0"
+ },
+ "ids": [
+  1,
+  2,
+  3,
+  4
+ ]
+}

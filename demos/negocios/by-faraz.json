@@ -1,0 +1,14 @@
+{
+ "nombre": "By Faraz Guápiles",
+ "muestra": "ropa",
+ "lema": "Ropa americana de segunda",
+ "info": "Guápiles.",
+ "color": "2f3e46",
+ "estilo": {
+  "titulos": "sans",
+  "forma": "recta",
+  "encabezado": "color",
+  "fondo": "f4f6f6",
+  "alineado": "izquierda"
+ }
+}

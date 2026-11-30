@@ -1,0 +1,22 @@
+{
+ "nombre": "Twins Cakes & More",
+ "muestra": "reposteria",
+ "lema": "Queques personalizados, galletas decoradas y postres",
+ "info": "San Francisco de Dos Ríos, San José.",
+ "color": "1f9e98",
+ "estilo": {
+  "titulos": "sans",
+  "forma": "redonda",
+  "encabezado": "color",
+  "fondo": "f2fbfa"
+ },
+ "ids": [
+  1,
+  6,
+  7,
+  3,
+  2,
+  4,
+  5
+ ]
+}

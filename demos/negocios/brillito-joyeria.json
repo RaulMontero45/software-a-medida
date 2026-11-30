@@ -1,0 +1,14 @@
+{
+ "nombre": "Brillito Joyería",
+ "muestra": "joyeria",
+ "lema": "Joyería y accesorios",
+ "info": "Cajón de Pérez Zeledón.",
+ "color": "a8842c",
+ "estilo": {
+  "titulos": "serif",
+  "forma": "recta",
+  "encabezado": "claro",
+  "fondo": "ffffff",
+  "tarjetas": "marco"
+ }
+}

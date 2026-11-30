@@ -1,0 +1,22 @@
+{
+ "nombre": "Chanelle Bakery",
+ "muestra": "reposteria",
+ "lema": "Pastelería y repostería artesanal",
+ "info": "Guápiles. Pedidos y encargos por WhatsApp.",
+ "color": "c2557d",
+ "estilo": {
+  "titulos": "script",
+  "forma": "redonda",
+  "encabezado": "claro",
+  "fondo": "fff4f7"
+ },
+ "ids": [
+  4,
+  5,
+  1,
+  2,
+  6,
+  7,
+  3
+ ]
+}

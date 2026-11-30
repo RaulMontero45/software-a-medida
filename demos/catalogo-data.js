@@ -40,21 +40,26 @@ const Demo=(()=>{
   const str=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
   const file=v=>/^[a-z0-9_-]{1,40}\.(jpg|jpeg|png|webp)$/i.test(v||'')?v:'';
   const ready=!slugB?Promise.resolve():fetch('negocios/'+slugB+'.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-    const base=MODES[Object.prototype.hasOwnProperty.call(MODES,d.tipo)?d.tipo:'ropa'];
-    const items=(Array.isArray(d.productos)?d.productos:[]).slice(0,40).map((p,i)=>({id:i+1,c:str(p.categoria,30)||'Productos',n:str(p.nombre,60),d:str(p.detalle,80),p:Math.max(0,Math.round(+p.precio)||0),off:p.agotado===true,u:file(p.foto)?'negocios/'+slugB+'/'+file(p.foto):''})).filter(p=>p.n);
+    const base=MODES[Object.prototype.hasOwnProperty.call(MODES,d.muestra)?d.muestra:Object.prototype.hasOwnProperty.call(MODES,d.tipo)?d.tipo:'ropa'];
+    // "muestra" uses one of the sample product sets under the business's own name and look.
+    const sample=Object.prototype.hasOwnProperty.call(MODES,d.muestra)?MODES[d.muestra]:null;
+    const pick=Array.isArray(d.ids)?d.ids.filter(n=>Number.isInteger(n)).slice(0,20):null;
+    const own=(Array.isArray(d.productos)?d.productos:[]).slice(0,40).map((p,i)=>({id:i+1,c:str(p.categoria,30)||'Productos',n:str(p.nombre,60),d:str(p.detalle,80),p:Math.max(0,Math.round(+p.precio)||0),off:p.agotado===true,u:file(p.foto)?'negocios/'+slugB+'/'+file(p.foto):''})).filter(p=>p.n);
+    const all=sample?JSON.parse(JSON.stringify(sample.items)):own;
+    const items=sample&&pick?pick.map(n=>all.find(p=>p.id===n)).filter(Boolean):all;
     if(!items.length)return;
     S.B=slugB;S.NAME=str(d.nombre,40)||slugB;S.C=hex(d.color)||base.color;S.KEY='demo-catalogo-v4-b-'+slugB;
     S.LOGO=file(d.logo)?'negocios/'+slugB+'/'+file(d.logo):'';
-    S.TALL=base===MODES.ropa;
+    S.SAMPLE=!!sample;S.TALL=base===MODES.ropa&&!sample;
     const e=d.estilo||{};
-    S.STYLE={font:['serif','script','sans'].includes(e.titulos)?e.titulos:'sans',round:e.forma==='redonda',light:e.encabezado==='claro',bg:hex(e.fondo)||'ffffff'};
+    S.STYLE={font:['serif','script','sans'].includes(e.titulos)?e.titulos:'sans',round:e.forma==='redonda',light:e.encabezado==='claro',left:e.alineado==='izquierda',frame:e.tarjetas==='marco',bg:hex(e.fondo)||'ffffff'};
     S.M={label:base.label,name:S.NAME,tag:str(d.lema,120),info:str(d.info,140),color:S.C,extra:base.extra,ship:base.ship,items};
   }).catch(()=>{});
   const fresh=()=>JSON.parse(JSON.stringify(S.M.items));
   const valid=a=>Array.isArray(a)&&a.every(i=>i&&typeof i.id==='number'&&typeof i.n==='string'&&typeof i.c==='string'&&typeof i.p==='number');
   return {
     MODES,ready,
-    get mode(){return S.mode},get M(){return S.M},get NAME(){return S.NAME},get B(){return S.B},get LOGO(){return S.LOGO},get TALL(){return !!S.TALL},get STYLE(){return S.STYLE||null},
+    get mode(){return S.mode},get M(){return S.M},get NAME(){return S.NAME},get B(){return S.B},get LOGO(){return S.LOGO},get TALL(){return !!S.TALL},get SAMPLE(){return !!S.SAMPLE},get STYLE(){return S.STYLE||null},
     load(){try{const a=JSON.parse(localStorage.getItem(S.KEY));if(valid(a))return a}catch(e){}return fresh()},
     save(items){try{localStorage.setItem(S.KEY,JSON.stringify(items));return true}catch(e){return false}},
     reset(){try{localStorage.removeItem(S.KEY)}catch(e){}return fresh()},

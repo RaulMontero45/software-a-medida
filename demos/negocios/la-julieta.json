@@ -1,0 +1,20 @@
+{
+ "nombre": "Queques y Postres La Julieta",
+ "muestra": "reposteria",
+ "lema": "Pastelería artística y mesas dulces",
+ "info": "San Isidro de El General.",
+ "color": "8a56d8",
+ "estilo": {
+  "titulos": "script",
+  "forma": "redonda",
+  "encabezado": "color",
+  "fondo": "f8f3ff"
+ },
+ "ids": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ]
+}

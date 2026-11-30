@@ -1,0 +1,19 @@
+{
+ "nombre": "Simple Cakes",
+ "muestra": "reposteria",
+ "lema": "Queques",
+ "info": "Escazú.",
+ "color": "111111",
+ "estilo": {
+  "titulos": "sans",
+  "forma": "recta",
+  "encabezado": "claro",
+  "fondo": "ffffff",
+  "alineado": "izquierda"
+ },
+ "ids": [
+  1,
+  2,
+  3
+ ]
+}

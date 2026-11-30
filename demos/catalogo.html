@@ -76,7 +76,35 @@
     .round .item {border-radius:16px;overflow:hidden}
     .round .add,.round .qty,.round .cart button {border-radius:99px}
     .round .cart {padding-bottom:10px}
+    .hleft .shop {text-align:left}
+    .hleft .shop p {margin-left:0}
+    .hleft .logo {margin-left:0}
+    .frame .item {background:none;border:1.5px solid var(--a)}
+    .biz .item {overflow:hidden}
     .made {display:none}
+
+    /* Motion: the header settles in, cards rise once on first load, and small feedback follows each tap. */
+    @keyframes rise {from {opacity:0;transform:translateY(14px)} to {opacity:1;transform:none}}
+    @keyframes up {from {transform:translateY(110%)} to {transform:none}}
+    @keyframes bump {40% {transform:scale(1.35)}}
+    @keyframes fade {from {opacity:0;transform:scale(.97)} to {opacity:1;transform:none}}
+    .shop .w > * {animation:rise .55s both}
+    .shop .w > :nth-child(2) {animation-delay:.08s}
+    .shop .w > :nth-child(3) {animation-delay:.16s}
+    .shop .w > :nth-child(4) {animation-delay:.24s}
+    .first .item {animation:rise .5s both;animation-delay:calc(.2s + var(--i,0) * .07s)}
+    .item img {transition:transform .5s}
+    .item:hover img {transform:scale(1.05)}
+    .add,.qty button {transition:transform .12s,filter .15s}
+    .add:hover {filter:brightness(1.12)}
+    .add:active,.qty button:active {transform:scale(.94)}
+    .bump .qty b {display:inline-block;animation:bump .28s}
+    .cart button {animation:up .32s cubic-bezier(.2,.8,.3,1)}
+    .pop {animation:rise .45s both}
+    dialog[open] {animation:fade .2s}
+    .jump a {transition:opacity .15s}
+    .jump a:hover {opacity:.6}
+    @media (prefers-reduced-motion:reduce) {*,*::before,*::after {animation:none!important;transition:none!important} html {scroll-behavior:auto}}
     .biz .made {display:block;text-align:center;font-size:14px;padding:44px 0 110px}
     .pop {position:fixed;left:12px;right:12px;bottom:12px;z-index:9;max-width:370px;margin-left:auto;display:flex;gap:12px;align-items:center;background:#fff;color:#0c0c0c;padding:12px 38px 12px 12px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.22);font-size:14.5px;line-height:1.35}
     .pop[hidden] {display:none}
@@ -116,7 +144,7 @@
   <aside class="pop" id="pop" hidden>
     <button class="x" id="pop-x" type="button" aria-label="Cerrar">×</button>
     <img src="../img/raul.jpg" alt="">
-    <span>Hola, soy Raúl. Hice este catálogo de ejemplo con sus productos. <a class="wa" href="https://wa.me/50688728562">Escríbame</a> si le gusta, o vea <a id="pop-panel" href="admin.html">el panel</a>.</span>
+    <span><span id="pop-text">Hola, soy Raúl. Hice este catálogo de ejemplo con sus productos. </span><a class="wa" href="https://wa.me/50688728562">Escríbame</a> si le gusta, o vea <a id="pop-panel" href="admin.html">el panel</a>.</span>
   </aside>
 
   <dialog id="dlg" aria-labelledby="dlg-title">
@@ -152,7 +180,8 @@
       document.title=(NAME||M.name)+' | Ejemplo de catálogo con pedidos por WhatsApp';
       if(Demo.B){
         const st=Demo.STYLE,b=document.body;
-        b.classList.add('biz','t-'+st.font);if(st.round)b.classList.add('round');if(st.light)b.classList.add('hlight');
+        b.classList.add('biz','t-'+st.font);if(st.round)b.classList.add('round');if(st.light)b.classList.add('hlight');if(st.left)b.classList.add('hleft');if(st.frame)b.classList.add('frame');
+        if(Demo.SAMPLE){$('pop-text').textContent='Hola, soy Raúl. Hice este ejemplo para '+NAME+' con productos de muestra. ';$('demo-hint').textContent='Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.'}
         b.style.setProperty('--bg','#'+st.bg);
         document.querySelector('meta[name="theme-color"]').content='#'+st.bg;
         document.title=NAME+' | Catálogo';
@@ -164,7 +193,7 @@
       }
       if(Demo.TALL)document.body.classList.add('tall');
       if(Demo.LOGO){const l=$('logo');l.src=Demo.LOGO;l.hidden=false}
-      if(Demo.B){$('demo-hint').textContent='Lo armamos con algunos de sus productos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.';$('credit').hidden=true}
+      if(Demo.B){$('demo-hint').textContent='Lo armamos con algunos de sus productos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.';$('credit').hidden=!Demo.SAMPLE}
       if(NAME){
         $('demo-note').textContent='Ejemplo para '+NAME+', por Servicios Digitales';
         $('modes').hidden=true; // a personalised link already chose the business type
@@ -190,12 +219,12 @@
         return q?`<div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Quitar uno de ${n}">−</button><b>${q}</b><button type="button" data-id="${p.id}" data-d="1" aria-label="Agregar otro de ${n}">+</button></div>`
                 :`<button type="button" class="add" data-id="${p.id}" data-d="1" aria-label="Agregar ${n}">Agregar</button>`;
       };
-      const card=p=>{
+      const card=(p,i)=>{
         const src=Demo.photo(p);
-        return `<article class="item${p.off?' off':''}">${src?`<img src="${esc(src)}" alt="" loading="lazy" width="500" height="500" onerror="this.remove()">`:''}<div class="tx"><h3>${esc(p.n)}</h3><p>${esc(p.d||'')}</p><span class="price${p.p?'':' ask'}">${Demo.price(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`;
+        return `<article class="item${p.off?' off':''}" data-item="${p.id}" style="--i:${Math.min(i,9)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" width="500" height="500" onerror="this.remove()">`:''}<div class="tx"><h3>${esc(p.n)}</h3><p>${esc(p.d||'')}</p><span class="price${p.p?'':' ask'}">${Demo.price(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`;
       };
       function draw(){
-        grid.innerHTML=cats.map(c=>`<section class="cat" id="c-${slug(c)}"><h2>${esc(c)}</h2><div class="items">${P.filter(p=>p.c===c).map(card).join('')}</div></section>`).join('');
+        let k=0;grid.innerHTML=cats.map(c=>`<section class="cat" id="c-${slug(c)}"><h2>${esc(c)}</h2><div class="items">${P.filter(p=>p.c===c).map(p=>card(p,k++)).join('')}</div></section>`).join('');
         const items=[...cart].map(([id,q])=>({...P.find(p=>p.id===id),q}));
         const n=items.reduce((a,i)=>a+i.q,0),sum=items.reduce((a,i)=>a+i.q*i.p,0);
         // Items without a listed price are quoted by the business, so the total says so.
@@ -209,7 +238,7 @@
         const b=e.target.closest('button[data-id]');if(!b)return;
         const id=+b.dataset.id,q=(cart.get(id)||0)+ +b.dataset.d;
         q>0?cart.set(id,q):cart.delete(id);draw();
-        const again=grid.querySelector(`button[data-id="${id}"][data-d="1"]`);if(again)again.focus({preventScroll:true});
+        const again=grid.querySelector(`button[data-id="${id}"][data-d="1"]`);if(again){again.focus({preventScroll:true});again.closest('.item').classList.add('bump')}
       });
       $('open').onclick=()=>{$('step1').hidden=false;$('step2').hidden=true;dlg.showModal()};
       dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
@@ -220,6 +249,8 @@
         $('bubble').textContent=`Hola, quiero hacer un pedido:\n\n${items.map(i=>`- ${i.q} x ${i.n}${i.p?': '+money(i.q*i.p):' (precio a consultar)'}`).join('\n')}\n\nTotal: ${total}\nNombre: ${name}${extra}\nEntrega: ${$('how').value}`;
         $('step1').hidden=true;$('step2').hidden=false;
       };
+      // Cards animate in only on the first render, not every time the order changes.
+      grid.classList.add('first');setTimeout(()=>grid.classList.remove('first'),1600);
       draw();
     });
   </script>
