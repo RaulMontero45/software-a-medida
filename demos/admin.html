@@ -73,7 +73,7 @@
 
   <script src="catalogo-data.js"></script>
   <script>
-    (()=>{
+    Demo.ready.then(()=>{
       const {M,NAME,esc}=Demo;
       const $=id=>document.getElementById(id);
       Demo.paint();
@@ -129,7 +129,7 @@
       });
       $('reset').onclick=()=>{P=Demo.reset();draw();$('saved').textContent='Ejemplo restaurado.'};
       draw();
-    })();
+    });
   </script>
 </body>
 </html>

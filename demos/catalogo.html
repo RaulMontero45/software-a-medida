@@ -22,6 +22,8 @@
     :root {--a:#d81b60;--on:#fff}
     html {scroll-behavior:smooth;scroll-padding-top:52px}
     .shop {background:var(--a);color:var(--on)}
+    .logo {display:block;width:72px;height:72px;object-fit:cover;border-radius:50%;margin-bottom:12px;background:#fff}
+    .logo[hidden] {display:none}
     .jump {position:sticky;top:0;z-index:4;background:#fff;display:flex;gap:20px;overflow:auto;padding:14px 0 12px;scrollbar-width:none;white-space:nowrap;font-size:15px}
     .jump a {font-weight:700;text-decoration:none;color:inherit}
     .jump a:hover {text-decoration:underline}
@@ -50,9 +52,10 @@
   </style>
 </head>
 <body>
-  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo, por Servicios Digitales</b><span>Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span><div class="modes" id="modes">Ver ejemplo de: </div><div class="views"><a id="v-cat" href="catalogo.html" aria-current="true"><b>Catálogo</b><small>lo que ve su cliente</small></a><a id="v-adm" href="admin.html"><b>Panel</b><small>lo que maneja usted</small></a></div></div></div>
+  <div class="pitch"><div class="w"><b id="demo-note">Ejemplo de catálogo, por Servicios Digitales</b><span id="demo-hint">Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.</span><div class="modes" id="modes">Ver ejemplo de: </div><div class="views"><a id="v-cat" href="catalogo.html" aria-current="true"><b>Catálogo</b><small>lo que ve su cliente</small></a><a id="v-adm" href="admin.html"><b>Panel</b><small>lo que maneja usted</small></a></div></div></div>
 
   <header class="shop"><div class="w">
+    <img id="logo" class="logo" alt="" hidden>
     <h1 id="biz"></h1>
     <p id="tag"></p>
     <p class="info" id="info"></p>
@@ -61,7 +64,7 @@
   <main class="w">
     <nav class="jump" id="jump" aria-label="Categorías"></nav>
     <div id="grid"></div>
-    <p class="credit">Fotos de ejemplo de Wikimedia Commons. <a href="creditos.html">Ver créditos</a></p>
+    <p class="credit" id="credit">Fotos de ejemplo de Wikimedia Commons. <a href="creditos.html">Ver créditos</a></p>
     <div class="cart" id="cart" hidden><button id="open" type="button"><span id="count"></span><span id="sum"></span></button></div>
   </main>
 
@@ -97,13 +100,15 @@
 
   <script src="catalogo-data.js"></script>
   <script>
-    (()=>{
+    Demo.ready.then(()=>{
       const {M,NAME,money,esc,slug}=Demo;
       const $=id=>document.getElementById(id);
       Demo.paint();
       $('biz').textContent=NAME||M.name;
-      $('tag').textContent=NAME?'Catálogo y pedidos por WhatsApp':M.tag;
-      $('info').textContent=M.info;$('info').hidden=!!NAME; // the example shop's hours would be wrong under another name
+      $('tag').textContent=Demo.B?M.tag:NAME?'Catálogo y pedidos por WhatsApp':M.tag;$('tag').hidden=!$('tag').textContent;
+      $('info').textContent=M.info;$('info').hidden=Demo.B?!M.info:!!NAME; // the example shop's hours would be wrong under another name
+      if(Demo.LOGO){const l=$('logo');l.src=Demo.LOGO;l.hidden=false}
+      if(Demo.B){$('demo-hint').textContent='Lo armamos con algunos de sus productos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.';$('credit').hidden=true}
       document.title=(NAME||M.name)+' | Ejemplo de catálogo con pedidos por WhatsApp';
       if(NAME){
         $('demo-note').textContent='Ejemplo para '+NAME+', por Servicios Digitales';
@@ -159,7 +164,7 @@
         $('step1').hidden=true;$('step2').hidden=false;
       };
       draw();
-    })();
+    });
   </script>
 </body>
 </html>
