@@ -3,7 +3,7 @@
  "tipo": "reposteria",
  "lema": "Diseños únicos para cada ocasión",
  "info": "Queques personalizados con figuras modeladas a mano. Se cotiza por WhatsApp al 6251-5484.",
- "color": "e58fa8",
+ "color": "d9708f",
  "productos": [
   {
    "nombre": "Queque personalizado de abejitas",
@@ -83,5 +83,11 @@
    "foto": "11.jpg"
   }
  ],
- "logo": "logo.jpg"
+ "logo": "logo.jpg",
+ "estilo": {
+  "titulos": "script",
+  "forma": "redonda",
+  "encabezado": "claro",
+  "fondo": "fff3f6"
+ }
 }

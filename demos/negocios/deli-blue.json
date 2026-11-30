@@ -55,5 +55,11 @@
    "foto": "7.jpg"
   }
  ],
- "logo": "logo.jpg"
+ "logo": "logo.jpg",
+ "estilo": {
+  "titulos": "script",
+  "forma": "redonda",
+  "encabezado": "color",
+  "fondo": "f3f5ff"
+ }
 }

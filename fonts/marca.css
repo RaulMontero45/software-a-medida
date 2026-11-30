@@ -1,0 +1,3 @@
+/* Heading typefaces for demos that follow a business's own look. Only downloaded when a page uses them. */
+@font-face {font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(cormorant-600.woff2) format("woff2")}
+@font-face {font-family:"Dancing Script";font-style:normal;font-weight:700;font-display:swap;src:url(dancing-700.woff2) format("woff2")}

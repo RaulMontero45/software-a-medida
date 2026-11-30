@@ -17,6 +17,7 @@
   <meta property="og:description" content="Ejemplo de catálogo con pedidos por WhatsApp. Pruébelo.">
   <title>Dulce Antojo | Ejemplo de catálogo con pedidos por WhatsApp</title>
   <link rel="stylesheet" href="../fonts/archivo.css">
+  <link rel="stylesheet" href="../fonts/marca.css">
   <link rel="stylesheet" href="demo.css">
   <style>
     :root {--a:#d81b60;--on:#fff;--tint:#f3f3f3}
@@ -52,6 +53,36 @@
     .lines li {display:flex;justify-content:space-between;gap:12px;padding:5px 0}
     .total {display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:6px 0 18px}
     .credit {margin:26px 0 0;font-size:13px}
+
+    /* Pages built for a real business follow its look and keep our own voice to a small pop-up. */
+    .biz {background:var(--bg,#fff)}
+    .biz .pitch,.biz .own {display:none}
+    .biz .shop {text-align:center;padding:36px 0 26px}
+    .biz .logo {width:108px;height:108px;margin:0 auto 14px}
+    .biz .shop h1 {font-size:clamp(30px,8vw,40px)}
+    .biz .shop p {max-width:30em;margin-left:auto;margin-right:auto}
+    .biz.hlight .shop {background:var(--bg,#fff);color:#0c0c0c}
+    .biz .jump {background:var(--bg,#fff)}
+    .biz .item {background:#fff}
+    .biz .add {background:var(--a);color:var(--on)}
+    .biz .add:disabled {background:#ddd;color:#777}
+    .biz .cart button {background:var(--a);color:var(--on)}
+    .t-serif .shop h1,.t-serif .cat h2 {font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:0}
+    .t-serif .shop h1 {font-size:clamp(38px,10vw,52px);line-height:1}
+    .t-serif .cat h2 {font-size:28px}
+    .t-script .shop h1,.t-script .cat h2 {font-family:"Dancing Script",cursive;font-weight:700;letter-spacing:0}
+    .t-script .shop h1 {font-size:clamp(42px,11.5vw,58px);line-height:1}
+    .t-script .cat h2 {font-size:31px}
+    .round .item {border-radius:16px;overflow:hidden}
+    .round .add,.round .qty,.round .cart button {border-radius:99px}
+    .round .cart {padding-bottom:10px}
+    .made {display:none}
+    .biz .made {display:block;text-align:center;font-size:14px;padding:44px 0 110px}
+    .pop {position:fixed;left:12px;right:12px;bottom:12px;z-index:9;max-width:370px;margin-left:auto;display:flex;gap:12px;align-items:center;background:#fff;color:#0c0c0c;padding:12px 38px 12px 12px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.22);font-size:14.5px;line-height:1.35}
+    .pop[hidden] {display:none}
+    .pop img {width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+    .pop a {font-weight:700}
+    .pop .x {position:absolute;top:4px;right:6px;border:0;background:none;font-size:22px;line-height:1;padding:6px;color:#555}
   </style>
 </head>
 <body>
@@ -79,6 +110,14 @@
     <p class="who"><img src="../img/raul.jpg" width="320" height="320" alt=""><span><b>Raúl Montero</b><br>Desarrollador de software, Costa Rica</span></p>
     <a class="back" href="../">Ir a la página principal</a>
   </div></section>
+
+  <p class="made w">Ejemplo hecho por Servicios Digitales. <a id="made-panel" href="admin.html">Ver el panel</a> · <a class="wa" href="https://wa.me/50688728562">Escribir por WhatsApp</a></p>
+
+  <aside class="pop" id="pop" hidden>
+    <button class="x" id="pop-x" type="button" aria-label="Cerrar">×</button>
+    <img src="../img/raul.jpg" alt="">
+    <span>Hola, soy Raúl. Hice este catálogo de ejemplo con sus productos. <a class="wa" href="https://wa.me/50688728562">Escríbame</a> si le gusta, o vea <a id="pop-panel" href="admin.html">el panel</a>.</span>
+  </aside>
 
   <dialog id="dlg" aria-labelledby="dlg-title">
     <div id="step1">
@@ -110,11 +149,22 @@
       $('biz').textContent=NAME||M.name;
       $('tag').textContent=Demo.B?M.tag:NAME?'Catálogo y pedidos por WhatsApp':M.tag;$('tag').hidden=!$('tag').textContent;
       $('info').textContent=M.info;$('info').hidden=Demo.B?!M.info:!!NAME; // the example shop's hours would be wrong under another name
-      if(Demo.B)document.body.classList.add('biz');
+      document.title=(NAME||M.name)+' | Ejemplo de catálogo con pedidos por WhatsApp';
+      if(Demo.B){
+        const st=Demo.STYLE,b=document.body;
+        b.classList.add('biz','t-'+st.font);if(st.round)b.classList.add('round');if(st.light)b.classList.add('hlight');
+        b.style.setProperty('--bg','#'+st.bg);
+        document.querySelector('meta[name="theme-color"]').content='#'+st.bg;
+        document.title=NAME+' | Catálogo';
+        $('pop-panel').href=$('made-panel').href=Demo.link('admin.html');
+        // The pop-up waits a moment so the shop is seen first, and stays closed once dismissed.
+        let closed=false;try{closed=sessionStorage.getItem('pop-'+Demo.B)==='1'}catch(e){}
+        if(!closed)setTimeout(()=>{$('pop').hidden=false},2500);
+        $('pop-x').onclick=()=>{$('pop').hidden=true;try{sessionStorage.setItem('pop-'+Demo.B,'1')}catch(e){}};
+      }
       if(Demo.TALL)document.body.classList.add('tall');
       if(Demo.LOGO){const l=$('logo');l.src=Demo.LOGO;l.hidden=false}
       if(Demo.B){$('demo-hint').textContent='Lo armamos con algunos de sus productos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.';$('credit').hidden=true}
-      document.title=(NAME||M.name)+' | Ejemplo de catálogo con pedidos por WhatsApp';
       if(NAME){
         $('demo-note').textContent='Ejemplo para '+NAME+', por Servicios Digitales';
         $('modes').hidden=true; // a personalised link already chose the business type

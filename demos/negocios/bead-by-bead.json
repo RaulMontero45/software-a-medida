@@ -3,7 +3,7 @@
  "tipo": "joyeria",
  "lema": "Bisutería hecha a mano, totalmente personalizada y única",
  "info": "Hecha con miyuki y materiales de alta calidad. Sarchí, Alajuela.",
- "color": "d6409f",
+ "color": "a83a9a",
  "productos": [
   {
    "nombre": "Phone strap de colores",
@@ -90,5 +90,11 @@
    "foto": "12.jpg"
   }
  ],
- "logo": "logo.jpg"
+ "logo": "logo.jpg",
+ "estilo": {
+  "titulos": "script",
+  "forma": "redonda",
+  "encabezado": "claro",
+  "fondo": "ffffff"
+ }
 }

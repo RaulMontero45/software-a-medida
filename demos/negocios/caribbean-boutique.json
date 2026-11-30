@@ -3,7 +3,7 @@
  "tipo": "ropa",
  "lema": "Moda hay mucha, estilo solo uno. ¡Sé tú misma!",
  "info": "Nuevo y original para ellas. Poás y todo Costa Rica. Entrega inmediata y envíos a todo el país.",
- "color": "b5533c",
+ "color": "a8503a",
  "productos": [
   {
    "nombre": "Traje de dama",
@@ -93,5 +93,11 @@
    "agotado": true
   }
  ],
- "logo": "logo.jpg"
+ "logo": "logo.jpg",
+ "estilo": {
+  "titulos": "serif",
+  "forma": "recta",
+  "encabezado": "claro",
+  "fondo": "fbf6f1"
+ }
 }

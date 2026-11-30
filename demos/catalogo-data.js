@@ -46,13 +46,15 @@ const Demo=(()=>{
     S.B=slugB;S.NAME=str(d.nombre,40)||slugB;S.C=hex(d.color)||base.color;S.KEY='demo-catalogo-v4-b-'+slugB;
     S.LOGO=file(d.logo)?'negocios/'+slugB+'/'+file(d.logo):'';
     S.TALL=base===MODES.ropa;
+    const e=d.estilo||{};
+    S.STYLE={font:['serif','script','sans'].includes(e.titulos)?e.titulos:'sans',round:e.forma==='redonda',light:e.encabezado==='claro',bg:hex(e.fondo)||'ffffff'};
     S.M={label:base.label,name:S.NAME,tag:str(d.lema,120),info:str(d.info,140),color:S.C,extra:base.extra,ship:base.ship,items};
   }).catch(()=>{});
   const fresh=()=>JSON.parse(JSON.stringify(S.M.items));
   const valid=a=>Array.isArray(a)&&a.every(i=>i&&typeof i.id==='number'&&typeof i.n==='string'&&typeof i.c==='string'&&typeof i.p==='number');
   return {
     MODES,ready,
-    get mode(){return S.mode},get M(){return S.M},get NAME(){return S.NAME},get B(){return S.B},get LOGO(){return S.LOGO},get TALL(){return !!S.TALL},
+    get mode(){return S.mode},get M(){return S.M},get NAME(){return S.NAME},get B(){return S.B},get LOGO(){return S.LOGO},get TALL(){return !!S.TALL},get STYLE(){return S.STYLE||null},
     load(){try{const a=JSON.parse(localStorage.getItem(S.KEY));if(valid(a))return a}catch(e){}return fresh()},
     save(items){try{localStorage.setItem(S.KEY,JSON.stringify(items));return true}catch(e){return false}},
     reset(){try{localStorage.removeItem(S.KEY)}catch(e){}return fresh()},

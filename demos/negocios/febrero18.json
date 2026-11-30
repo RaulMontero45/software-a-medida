@@ -106,5 +106,11 @@
    "agotado": true
   }
  ],
- "logo": "logo.jpg"
+ "logo": "logo.jpg",
+ "estilo": {
+  "titulos": "serif",
+  "forma": "recta",
+  "encabezado": "claro",
+  "fondo": "ffffff"
+ }
 }

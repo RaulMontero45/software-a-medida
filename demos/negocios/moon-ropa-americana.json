@@ -3,7 +3,7 @@
  "tipo": "ropa",
  "lema": "Moda bonita y prendas seleccionadas",
  "info": "Envíos a todo el país. Entregas en Palmares. Pedidos por DM o WhatsApp.",
- "color": "f08a8a",
+ "color": "e9777a",
  "productos": [
   {
    "nombre": "Enterizo",
@@ -90,5 +90,11 @@
    "foto": "12.jpg"
   }
  ],
- "logo": "logo.jpg"
+ "logo": "logo.jpg",
+ "estilo": {
+  "titulos": "sans",
+  "forma": "redonda",
+  "encabezado": "claro",
+  "fondo": "fff6f3"
+ }
 }
