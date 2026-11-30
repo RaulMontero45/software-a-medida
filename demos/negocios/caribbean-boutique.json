@@ -1,0 +1,97 @@
+{
+ "nombre": "Caribbean Boutique",
+ "tipo": "ropa",
+ "lema": "Moda hay mucha, estilo solo uno. ¡Sé tú misma!",
+ "info": "Nuevo y original para ellas. Poás y todo Costa Rica. Entrega inmediata y envíos a todo el país.",
+ "color": "b5533c",
+ "productos": [
+  {
+   "nombre": "Traje de dama",
+   "precio": 12000,
+   "detalle": "Talla M. Nuevo. Importado de Filipinas, elaborado por mujeres artesanas.",
+   "categoria": "Trajes",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Camisa polo Tommy Hilfiger de dama",
+   "precio": 29900,
+   "detalle": "Tallas M y L. Entrega inmediata.",
+   "categoria": "Blusas y camisas",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Short blanco Nike",
+   "precio": 15900,
+   "detalle": "Talla M. Foto ilustrativa.",
+   "categoria": "Deportivo",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Top blanco Nike",
+   "precio": 15900,
+   "detalle": "Tallas S y L. Foto ilustrativa.",
+   "categoria": "Deportivo",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Top negro Nike",
+   "precio": 15900,
+   "detalle": "Tallas S y M. Foto ilustrativa.",
+   "categoria": "Deportivo",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Gorra de dama Roxy",
+   "precio": 15900,
+   "detalle": "",
+   "categoria": "Accesorios",
+   "foto": "6.jpg",
+   "agotado": true
+  },
+  {
+   "nombre": "Blusa Tommy Hilfiger",
+   "precio": 18900,
+   "detalle": "Tallas M y L. La foto la muestra con un short que se vende aparte.",
+   "categoria": "Blusas y camisas",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Chaleco tejido Pink Rose",
+   "precio": 17900,
+   "detalle": "Talla M. La foto incluye otras prendas que se venden aparte.",
+   "categoria": "Blusas y camisas",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Traje de baño Tommy Hilfiger",
+   "precio": 21900,
+   "detalle": "Tallas M y L. La foto incluye otras prendas que se venden aparte.",
+   "categoria": "Playa",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Sandalias Roxy",
+   "precio": 14900,
+   "detalle": "Tallas 6 y 8. La foto incluye otras prendas que se venden aparte.",
+   "categoria": "Playa",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Bolso Tommy Hilfiger",
+   "precio": 37900,
+   "detalle": "Semi impermeable.",
+   "categoria": "Accesorios",
+   "foto": "11.jpg",
+   "agotado": true
+  },
+  {
+   "nombre": "Bolso Adidas rosado",
+   "precio": 16900,
+   "detalle": "",
+   "categoria": "Accesorios",
+   "foto": "12.jpg",
+   "agotado": true
+  }
+ ],
+ "logo": "logo.jpg"
+}

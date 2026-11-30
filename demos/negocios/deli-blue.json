@@ -1,0 +1,59 @@
+{
+ "nombre": "Deli Blue",
+ "tipo": "reposteria",
+ "lema": "Repostería casera por encargo. Especialidad en galletas y queques pequeños (tipo loaf).",
+ "info": "Todo por encargo. Estamos en Cartago y hacemos envíos a localidades cercanas.",
+ "color": "8c9fe0",
+ "productos": [
+  {
+   "nombre": "Tres leches con frutas",
+   "precio": 0,
+   "detalle": "De nuestros favoritos.",
+   "categoria": "Postres",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Tres leches individual",
+   "precio": 0,
+   "detalle": "Puede ser con o sin licor.",
+   "categoria": "Postres",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Queque de zanahoria grande",
+   "precio": 0,
+   "detalle": "Para 8-10 personas. Relleno de dulce de leche y lustre de queso crema. Se cotizan otros tamaños.",
+   "categoria": "Queques",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Galletas temáticas",
+   "precio": 0,
+   "detalle": "Caja de galletas decoradas (en la foto, San Valentín). Cualquier fecha y temática.",
+   "categoria": "Galletas",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Galletas navideñas",
+   "precio": 0,
+   "detalle": "Decoradas, por encargo.",
+   "categoria": "Galletas",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Postre con frutas (pedido especial)",
+   "precio": 0,
+   "detalle": "Bandeja grande por encargo.",
+   "categoria": "Postres",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Queque con frutas y crema",
+   "precio": 0,
+   "detalle": "Decorado con fresas, kiwi, uvas y melocotón.",
+   "categoria": "Queques",
+   "foto": "7.jpg"
+  }
+ ],
+ "logo": "logo.jpg"
+}

@@ -19,7 +19,8 @@
   <link rel="stylesheet" href="../fonts/archivo.css">
   <link rel="stylesheet" href="demo.css">
   <style>
-    :root {--a:#d81b60;--on:#fff}
+    :root {--a:#d81b60;--on:#fff;--tint:#f3f3f3}
+    @supports (background:color-mix(in srgb,red 10%,white)) {.biz {--tint:color-mix(in srgb,var(--a) 9%,#fff)}}
     html {scroll-behavior:smooth;scroll-padding-top:52px}
     .shop {background:var(--a);color:var(--on)}
     .logo {display:block;width:72px;height:72px;object-fit:cover;border-radius:50%;margin-bottom:12px;background:#fff}
@@ -29,7 +30,9 @@
     .jump a:hover {text-decoration:underline}
     .cat h2 {margin:22px 0 12px}
     .items {display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-    .item {background:#f3f3f3;display:flex;flex-direction:column}
+    .item {background:var(--tint);display:flex;flex-direction:column}
+    .tall .item img {aspect-ratio:4/5}
+    .price.ask {font-size:14.5px;font-weight:700}
     .item img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#ddd}
     .tx {padding:10px 12px 0;flex:1}
     .item h3 {margin:0;font-size:16px;line-height:1.25;font-weight:700}
@@ -107,6 +110,8 @@
       $('biz').textContent=NAME||M.name;
       $('tag').textContent=Demo.B?M.tag:NAME?'Catálogo y pedidos por WhatsApp':M.tag;$('tag').hidden=!$('tag').textContent;
       $('info').textContent=M.info;$('info').hidden=Demo.B?!M.info:!!NAME; // the example shop's hours would be wrong under another name
+      if(Demo.B)document.body.classList.add('biz');
+      if(Demo.TALL)document.body.classList.add('tall');
       if(Demo.LOGO){const l=$('logo');l.src=Demo.LOGO;l.hidden=false}
       if(Demo.B){$('demo-hint').textContent='Lo armamos con algunos de sus productos. Haga un pedido de prueba y vea cómo le llegaría a su WhatsApp.';$('credit').hidden=true}
       document.title=(NAME||M.name)+' | Ejemplo de catálogo con pedidos por WhatsApp';
@@ -137,16 +142,18 @@
       };
       const card=p=>{
         const src=Demo.photo(p);
-        return `<article class="item${p.off?' off':''}">${src?`<img src="${esc(src)}" alt="" loading="lazy" width="500" height="500" onerror="this.remove()">`:''}<div class="tx"><h3>${esc(p.n)}</h3><p>${esc(p.d||'')}</p><span class="price">${money(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`;
+        return `<article class="item${p.off?' off':''}">${src?`<img src="${esc(src)}" alt="" loading="lazy" width="500" height="500" onerror="this.remove()">`:''}<div class="tx"><h3>${esc(p.n)}</h3><p>${esc(p.d||'')}</p><span class="price${p.p?'':' ask'}">${Demo.price(p.p)}</span></div><div class="ctl">${control(p)}</div></article>`;
       };
       function draw(){
         grid.innerHTML=cats.map(c=>`<section class="cat" id="c-${slug(c)}"><h2>${esc(c)}</h2><div class="items">${P.filter(p=>p.c===c).map(card).join('')}</div></section>`).join('');
         const items=[...cart].map(([id,q])=>({...P.find(p=>p.id===id),q}));
         const n=items.reduce((a,i)=>a+i.q,0),sum=items.reduce((a,i)=>a+i.q*i.p,0);
-        $('cart').hidden=!n;$('count').textContent=`Ver pedido (${n})`;$('sum').textContent=money(sum);
-        $('lines').innerHTML=items.map(i=>`<li><span>${i.q} × ${esc(i.n)}</span><span>${money(i.q*i.p)}</span></li>`).join('');
-        $('total').textContent=money(sum);
-        return {items,sum};
+        // Items without a listed price are quoted by the business, so the total says so.
+        const open=items.some(i=>!i.p),total=open?(sum?money(sum)+' + por cotizar':'Por cotizar'):money(sum);
+        $('cart').hidden=!n;$('count').textContent=`Ver pedido (${n})`;$('sum').textContent=total;
+        $('lines').innerHTML=items.map(i=>`<li><span>${i.q} × ${esc(i.n)}</span><span>${i.p?money(i.q*i.p):'por cotizar'}</span></li>`).join('');
+        $('total').textContent=total;
+        return {items,sum,total};
       }
       grid.addEventListener('click',e=>{
         const b=e.target.closest('button[data-id]');if(!b)return;
@@ -157,10 +164,10 @@
       $('open').onclick=()=>{$('step1').hidden=false;$('step2').hidden=true;dlg.showModal()};
       dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
       $('send').onclick=()=>{
-        const {items,sum}=draw();
+        const {items,total}=draw();
         const name=$('name').value.trim()||'(sin nombre)';
         const extra=M.extra?`\n${M.extra.msg}: ${$('extra').value.trim()||'(sin indicar)'}`:'';
-        $('bubble').textContent=`Hola, quiero hacer un pedido:\n\n${items.map(i=>`- ${i.q} x ${i.n}: ${money(i.q*i.p)}`).join('\n')}\n\nTotal: ${money(sum)}\nNombre: ${name}${extra}\nEntrega: ${$('how').value}`;
+        $('bubble').textContent=`Hola, quiero hacer un pedido:\n\n${items.map(i=>`- ${i.q} x ${i.n}${i.p?': '+money(i.q*i.p):' (precio a consultar)'}`).join('\n')}\n\nTotal: ${total}\nNombre: ${name}${extra}\nEntrega: ${$('how').value}`;
         $('step1').hidden=true;$('step2').hidden=false;
       };
       draw();

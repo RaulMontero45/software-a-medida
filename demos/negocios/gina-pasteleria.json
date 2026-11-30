@@ -1,0 +1,87 @@
+{
+ "nombre": "Gina Pastelería",
+ "tipo": "reposteria",
+ "lema": "Diseños únicos para cada ocasión",
+ "info": "Queques personalizados con figuras modeladas a mano. Se cotiza por WhatsApp al 6251-5484.",
+ "color": "e58fa8",
+ "productos": [
+  {
+   "nombre": "Queque personalizado de abejitas",
+   "precio": 0,
+   "detalle": "Dos pisos, decoración artesanal.",
+   "categoria": "Queques personalizados",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Torta fría de melocotón",
+   "precio": 0,
+   "detalle": "Suave, fresca y con sabor a melocotón.",
+   "categoria": "Tortas frías",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Queque temático Star Wars",
+   "precio": 0,
+   "detalle": "Figuras y detalles hechos a mano.",
+   "categoria": "Queques personalizados",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Queque de cumpleaños de boxeo",
+   "precio": 0,
+   "detalle": "Diseño personalizado para el cumpleañero.",
+   "categoria": "Queques personalizados",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Mini cake y cupcakes Hello Kitty",
+   "precio": 0,
+   "detalle": "Pastelitos pequeños para detalles.",
+   "categoria": "Cupcakes y mini cakes",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Pastel Winnie Pooh",
+   "precio": 0,
+   "detalle": "Para 50 personas. Aplicaciones impresas y figuras en fondant.",
+   "categoria": "Queques personalizados",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Pastel de Lili Monster",
+   "precio": 0,
+   "detalle": "Totalmente modelado a mano en fondant.",
+   "categoria": "Queques personalizados",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Pastel de carro de carreras",
+   "precio": 0,
+   "detalle": "Decoración hecha en fondant.",
+   "categoria": "Queques personalizados",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Pastel de maquillaje",
+   "precio": 0,
+   "detalle": "Para 10 personas.",
+   "categoria": "Queques personalizados",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Pastel de baby shower con cunita",
+   "precio": 0,
+   "detalle": "Para 50 personas. Cunita en fondant hecha a mano.",
+   "categoria": "Queques personalizados",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Mini queque personalizado",
+   "precio": 0,
+   "detalle": "Para dedicar a una persona especial.",
+   "categoria": "Cupcakes y mini cakes",
+   "foto": "11.jpg"
+  }
+ ],
+ "logo": "logo.jpg"
+}

@@ -1,0 +1,94 @@
+{
+ "nombre": "Bead by Bead",
+ "tipo": "joyeria",
+ "lema": "Bisutería hecha a mano, totalmente personalizada y única",
+ "info": "Hecha con miyuki y materiales de alta calidad. Sarchí, Alajuela.",
+ "color": "d6409f",
+ "productos": [
+  {
+   "nombre": "Phone strap de colores",
+   "precio": 0,
+   "detalle": "Colgante para celular con dije de corazón.",
+   "categoria": "Accesorios",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Pulsera roja de nudos",
+   "precio": 0,
+   "detalle": "Hilo rojo, ajustable.",
+   "categoria": "Pulseras",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Pulsera personalizada con nombre",
+   "precio": 0,
+   "detalle": "Tejida en telar con miyuki. Diseño a pedido.",
+   "categoria": "Pulseras",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Pulsera con nombre y corazón",
+   "precio": 0,
+   "detalle": "Tejida con miyuki, personalizada.",
+   "categoria": "Pulseras",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Aretes turquesa y dorado",
+   "precio": 0,
+   "detalle": "Tejidos con miyuki, con lazo dorado.",
+   "categoria": "Aretes",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Set de pulseras #1 Mom",
+   "precio": 0,
+   "detalle": "Especial Día de la Madre.",
+   "categoria": "Pulseras",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Pulseras I love Mom",
+   "precio": 0,
+   "detalle": "Especial Día de la Madre.",
+   "categoria": "Pulseras",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Pulsera doble de piedras naturales",
+   "precio": 0,
+   "detalle": "Piedras naturales con dije dorado, ajustable.",
+   "categoria": "Pulseras",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Collar de piedras naturales",
+   "precio": 0,
+   "detalle": "Piedras verdes con detalles dorados.",
+   "categoria": "Collares",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Pulsera blanco y negro",
+   "precio": 0,
+   "detalle": "Tejida con miyuki, con dije dorado, ajustable.",
+   "categoria": "Pulseras",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Pulsera floral",
+   "precio": 0,
+   "detalle": "Tejida con miyuki, ancha.",
+   "categoria": "Pulseras",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Pulsera crema y dorado",
+   "precio": 0,
+   "detalle": "Tejida con miyuki, ancha.",
+   "categoria": "Pulseras",
+   "foto": "12.jpg"
+  }
+ ],
+ "logo": "logo.jpg"
+}

@@ -101,7 +101,7 @@
           return `<div class="row" data-k="${k}">${src?`<img src="${esc(src)}" alt="" onerror="this.outerHTML='<span class=noimg></span>'">`:'<span class="noimg"></span>'}
             <div class="f"><label class="sr" for="nm${k}">Nombre</label><input type="text" id="nm${k}" data-a="n" value="${esc(p.n)}" maxlength="50">
             <label class="sr" for="ds${k}">Descripción</label><input type="text" id="ds${k}" data-a="d" value="${esc(p.d||'')}" maxlength="70" placeholder="Descripción corta">
-            <span class="pr"><label for="pr${k}" aria-label="Precio en colones">₡</label><input type="number" id="pr${k}" data-a="p" value="${p.p}" min="1" step="1" inputmode="numeric"></span></div>
+            <span class="pr"><label for="pr${k}" aria-label="Precio en colones">₡</label><input type="number" id="pr${k}" data-a="p" value="${p.p}" min="0" step="1" inputmode="numeric"></span></div>
             <div class="acts"><label class="pick">Cambiar foto<input class="sr" type="file" accept="image/*" data-a="img"></label><label><input type="checkbox" data-a="off" ${p.off?'checked':''}>Agotado</label><button type="button" data-a="del">Eliminar</button></div></div>`}).join('');
         const cats=[...new Set([...M.items.map(i=>i.c),...P.map(i=>i.c)])];
         $('n-cat').innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');
@@ -110,7 +110,7 @@
         const row=e.target.closest('.row');if(!row)return;const p=P[+row.dataset.k],a=e.target.dataset.a;
         if(a==='n'){const v=e.target.value.trim();if(v)p.n=v;else e.target.value=p.n}
         if(a==='d')p.d=e.target.value.trim();
-        if(a==='p'){const v=Math.round(+e.target.value);if(v>0)p.p=v;else e.target.value=p.p}
+        if(a==='p'){const v=Math.round(+e.target.value);if(v>=0&&e.target.value!=='')p.p=v;else e.target.value=p.p}
         if(a==='off')p.off=e.target.checked;
         if(a==='img'&&e.target.files[0]){try{p.img=await shrink(e.target.files[0])}catch(x){say(false);return}draw()}
         keep();

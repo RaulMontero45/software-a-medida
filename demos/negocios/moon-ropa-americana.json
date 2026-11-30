@@ -1,0 +1,94 @@
+{
+ "nombre": "Moon Ropa Americana",
+ "tipo": "ropa",
+ "lema": "Moda bonita y prendas seleccionadas",
+ "info": "Envíos a todo el país. Entregas en Palmares. Pedidos por DM o WhatsApp.",
+ "color": "f08a8a",
+ "productos": [
+  {
+   "nombre": "Enterizo",
+   "precio": 2900,
+   "detalle": "Talla S. Con detalle mínimo.",
+   "categoria": "Enterizos",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Vestido mostaza con botones",
+   "precio": 3900,
+   "detalle": "Talla M. Súper fresquito.",
+   "categoria": "Vestidos",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Vestido azul Abercrombie",
+   "precio": 3900,
+   "detalle": "Talla M. Marca Abercrombie.",
+   "categoria": "Vestidos",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Blusa negra",
+   "precio": 2900,
+   "detalle": "Talla L (le queda a una M).",
+   "categoria": "Blusas",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Vestido floreado",
+   "precio": 3900,
+   "detalle": "Talla L. Ideal para baby shower o cumpleaños.",
+   "categoria": "Vestidos",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Licra de cuerina",
+   "precio": 2900,
+   "detalle": "Talla M. Con detalle mínimo.",
+   "categoria": "Pantalones",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Vestido animal print cebra",
+   "precio": 3900,
+   "detalle": "Talla L/XL. Súper fresquito.",
+   "categoria": "Vestidos",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Blusa negra con chaleco tejido",
+   "precio": 2900,
+   "detalle": "Blusa talla M/L y chaleco talla S/M. ₡2900 cada pieza.",
+   "categoria": "Blusas",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Vestido zigzag coral y negro",
+   "precio": 3900,
+   "detalle": "Talla L. Súper fresquito.",
+   "categoria": "Vestidos",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Vestido mostaza estampado",
+   "precio": 3900,
+   "detalle": "Talla L/XL.",
+   "categoria": "Vestidos",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Pantalón de mezclilla",
+   "precio": 3900,
+   "detalle": "Talla XS. Stretch. Marca Shein.",
+   "categoria": "Pantalones",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Vestido cruzado estampado",
+   "precio": 2900,
+   "detalle": "Talla S. Súper fresquito.",
+   "categoria": "Vestidos",
+   "foto": "12.jpg"
+  }
+ ],
+ "logo": "logo.jpg"
+}

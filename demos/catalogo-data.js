@@ -41,17 +41,18 @@ const Demo=(()=>{
   const file=v=>/^[a-z0-9_-]{1,40}\.(jpg|jpeg|png|webp)$/i.test(v||'')?v:'';
   const ready=!slugB?Promise.resolve():fetch('negocios/'+slugB+'.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
     const base=MODES[Object.prototype.hasOwnProperty.call(MODES,d.tipo)?d.tipo:'ropa'];
-    const items=(Array.isArray(d.productos)?d.productos:[]).slice(0,40).map((p,i)=>({id:i+1,c:str(p.categoria,30)||'Productos',n:str(p.nombre,60),d:str(p.detalle,80),p:Math.round(+p.precio)||0,u:file(p.foto)?'negocios/'+slugB+'/'+file(p.foto):''})).filter(p=>p.n&&p.p>0);
+    const items=(Array.isArray(d.productos)?d.productos:[]).slice(0,40).map((p,i)=>({id:i+1,c:str(p.categoria,30)||'Productos',n:str(p.nombre,60),d:str(p.detalle,80),p:Math.max(0,Math.round(+p.precio)||0),off:p.agotado===true,u:file(p.foto)?'negocios/'+slugB+'/'+file(p.foto):''})).filter(p=>p.n);
     if(!items.length)return;
     S.B=slugB;S.NAME=str(d.nombre,40)||slugB;S.C=hex(d.color)||base.color;S.KEY='demo-catalogo-v4-b-'+slugB;
     S.LOGO=file(d.logo)?'negocios/'+slugB+'/'+file(d.logo):'';
-    S.M={label:base.label,name:S.NAME,tag:str(d.lema,80),info:str(d.info,140),color:S.C,extra:base.extra,ship:base.ship,items};
+    S.TALL=base===MODES.ropa;
+    S.M={label:base.label,name:S.NAME,tag:str(d.lema,120),info:str(d.info,140),color:S.C,extra:base.extra,ship:base.ship,items};
   }).catch(()=>{});
   const fresh=()=>JSON.parse(JSON.stringify(S.M.items));
   const valid=a=>Array.isArray(a)&&a.every(i=>i&&typeof i.id==='number'&&typeof i.n==='string'&&typeof i.c==='string'&&typeof i.p==='number');
   return {
     MODES,ready,
-    get mode(){return S.mode},get M(){return S.M},get NAME(){return S.NAME},get B(){return S.B},get LOGO(){return S.LOGO},
+    get mode(){return S.mode},get M(){return S.M},get NAME(){return S.NAME},get B(){return S.B},get LOGO(){return S.LOGO},get TALL(){return !!S.TALL},
     load(){try{const a=JSON.parse(localStorage.getItem(S.KEY));if(valid(a))return a}catch(e){}return fresh()},
     save(items){try{localStorage.setItem(S.KEY,JSON.stringify(items));return true}catch(e){return false}},
     reset(){try{localStorage.removeItem(S.KEY)}catch(e){}return fresh()},
@@ -59,6 +60,8 @@ const Demo=(()=>{
     link(page,t){const p=new URLSearchParams();if(S.B){p.set('b',S.B);return page+'?'+p}const tt=t||S.mode;if(tt!=='reposteria')p.set('t',tt);if(S.NAME)p.set('n',S.NAME);if(hex(q.get('c'))&&S.C!==MODES[S.mode].color)p.set('c',S.C);const s=p.toString();return page+(s?'?'+s:'')},
     paint(){const [r,g,b]=[0,2,4].map(i=>parseInt(S.C.slice(i,i+2),16));const st=document.documentElement.style;st.setProperty('--a','#'+S.C);st.setProperty('--on',(r*299+g*587+b*114)/1000>150?'#0c0c0c':'#fff')},
     photo(i){return i.img||i.u||(i.f?'img/productos/'+i.f+'.jpg':'')},
+    // A price of 0 means the business quotes it case by case.
+    price:n=>n>0?'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'):'Precio a consultar',
     money:n=>'₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),
     esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
     slug:c=>c.toLowerCase().normalize('NFD').replace(/[^a-z]+/g,'-'),

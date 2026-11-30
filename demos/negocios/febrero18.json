@@ -1,0 +1,110 @@
+{
+ "nombre": "Febrero18",
+ "tipo": "ropa",
+ "lema": "Tienda de ropa virtual",
+ "info": "Entrega inmediata. Envío a todo Costa Rica. Sistema de apartado.",
+ "color": "1a1a1a",
+ "productos": [
+  {
+   "nombre": "Vestido largo azul petróleo",
+   "precio": 7500,
+   "detalle": "Talla M. Nuevo. Estira, no es transparente.",
+   "categoria": "Vestidos",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Conjunto beige",
+   "precio": 11500,
+   "detalle": "Talla M. Nuevo.",
+   "categoria": "Conjuntos",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Vestido a rayas",
+   "precio": 5000,
+   "detalle": "Tallas M y L. Nuevo. 2 disponibles.",
+   "categoria": "Vestidos",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Vestido color burgundy",
+   "precio": 30000,
+   "detalle": "Talla M. Nuevo.",
+   "categoria": "Vestidos de gala",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Vestido de novia",
+   "precio": 30000,
+   "detalle": "Talla M/36. Nuevo. Mangas removibles.",
+   "categoria": "Vestidos de gala",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Vestido champán",
+   "precio": 30000,
+   "detalle": "Talla M. Nuevo.",
+   "categoria": "Vestidos de gala",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Zapatos Michael Kors",
+   "precio": 6500,
+   "detalle": "Talla 38. Nuevos, con un pequeño raspón.",
+   "categoria": "Zapatos",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Vestido de gala mauve",
+   "precio": 30000,
+   "detalle": "Talla M. Nuevo.",
+   "categoria": "Vestidos de gala",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Vestido de gala rojo",
+   "precio": 15000,
+   "detalle": "Talla S.",
+   "categoria": "Vestidos de gala",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Vestido tipo coctel azul",
+   "precio": 12000,
+   "detalle": "Talla S. Como nuevo.",
+   "categoria": "Vestidos de gala",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Blusa estampada Shein",
+   "precio": 5500,
+   "detalle": "Talla L/XL. Nueva.",
+   "categoria": "Blusas",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Blusa blanca",
+   "precio": 3000,
+   "detalle": "Talla M.",
+   "categoria": "Blusas",
+   "foto": "12.jpg"
+  },
+  {
+   "nombre": "Blusa con corazones",
+   "precio": 5500,
+   "detalle": "Talla L. Marca Shein.",
+   "categoria": "Blusas",
+   "foto": "13.jpg",
+   "agotado": true
+  },
+  {
+   "nombre": "Blusa blanco y negro",
+   "precio": 6500,
+   "detalle": "Talla XL. Nueva.",
+   "categoria": "Blusas",
+   "foto": "14.jpg",
+   "agotado": true
+  }
+ ],
+ "logo": "logo.jpg"
+}
