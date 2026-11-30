@@ -30,7 +30,7 @@
     .btn.alt:hover {background:var(--red)}
 
     .hero {display:grid;grid-template-columns:6fr 4fr;gap:56px;align-items:center;padding:36px 0 84px}
-    h1 {margin:0 0 16px;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.03em;font-weight:800}
+    h1 {margin:0 0 16px;font-size:clamp(32px,4.4vw,48px);line-height:1.04;letter-spacing:-.03em;font-weight:800}
     .lead {margin:0 0 22px;font-size:20px;line-height:1.4;max-width:24em}
     .from {margin:0 0 24px;font-size:30px;font-weight:800;letter-spacing:-.02em}
     .from small {font-size:17px;font-weight:400;letter-spacing:0}
@@ -38,8 +38,8 @@
     .shot {display:block;justify-self:end;width:100%;max-width:330px;margin-right:16px}
     .shot img {display:block;width:100%;height:auto;box-shadow:16px 16px 0 var(--red)}
 
-    .points {display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding:0 0 84px}
-    .points p {margin:0;font-size:22px;line-height:1.22;font-weight:700;letter-spacing:-.01em}
+    .points {padding:0 0 84px}
+    .points p {margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.01em;max-width:26em}
 
     h2 {margin:0 0 22px;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
     .dark {background:var(--ink);color:#fff;padding:64px 0 70px}
@@ -70,7 +70,7 @@
       .lead {font-size:18px}
       .from {font-size:26px}
       .shot {justify-self:start;max-width:300px}
-      .points {grid-template-columns:1fr;gap:14px;padding-bottom:60px}
+      .points {padding-bottom:60px}
       .points p {font-size:20px}
       .dark {padding:48px 0 52px}
       .cards {grid-template-columns:1fr 1fr;gap:10px}
@@ -92,8 +92,8 @@
 
     <section class="hero">
       <div>
-        <h1 data-i18n="h1">Su catálogo en un enlace. Los pedidos, a su WhatsApp.</h1>
-        <p class="lead" data-i18n="lead">Para negocios que venden por Instagram.</p>
+        <h1 data-i18n="h1">Un catálogo para vender por Instagram y recibir los pedidos por WhatsApp</h1>
+        <p class="lead" data-i18n="lead">Sus clientes ven los productos con precio y le mandan el pedido ya armado.</p>
         <p class="from" data-i18n="from">Desde ₡10.000</p>
         <div class="acts">
           <a class="btn" href="demos/catalogo.html" data-i18n="cta_demo">Ver el ejemplo</a>
@@ -104,9 +104,7 @@
     </section>
 
     <section class="points">
-      <p data-i18n="p1">Todos sus productos con precio, en un solo enlace.</p>
-      <p data-i18n="p2">El pedido le llega listo por WhatsApp.</p>
-      <p data-i18n="p3">Usted cambia precios y fotos desde el celular.</p>
+      <p data-i18n="p1">Los precios y las fotos los cambia usted desde el celular, cuando quiera.</p>
     </section>
   </div>
 
@@ -150,10 +148,10 @@
       var T={
         es:{
           nav1:'Ejemplos',nav3:'Contacto',other:'EN',
-          h1:'Su catálogo en un enlace. Los pedidos, a su WhatsApp.',
-          lead:'Para negocios que venden por Instagram.',from:'Desde ₡10.000',
+          h1:'Un catálogo para vender por Instagram y recibir los pedidos por WhatsApp',
+          lead:'Sus clientes ven los productos con precio y le mandan el pedido ya armado.',from:'Desde ₡10.000',
           cta_demo:'Ver el ejemplo',cta:'Escríbanos por WhatsApp',
-          p1:'Todos sus productos con precio, en un solo enlace.',p2:'El pedido le llega listo por WhatsApp.',p3:'Usted cambia precios y fotos desde el celular.',
+          p1:'Los precios y las fotos los cambia usted desde el celular, cuando quiera.',
           e_title:'Pruébelo',e1:'Repostería',e2:'Ropa',e3:'Joyería',e4:'Su panel',
           m1:'También hacemos',m2:'reservas de citas',m3:'inventario y ventas',m4:', y páginas para negocios.',
           role:'Desarrollador de software, Costa Rica',
@@ -163,10 +161,10 @@
         },
         en:{
           nav1:'Examples',nav3:'Contact',other:'ES',
-          h1:'Your catalog in one link. Orders straight to your WhatsApp.',
-          lead:'For businesses that sell on Instagram.',from:'From ₡10,000',
+          h1:'A catalog for selling on Instagram and taking orders on WhatsApp',
+          lead:'Your customers see the products with prices and send you the order already put together.',from:'From ₡10,000',
           cta_demo:'See the example',cta:'Message us on WhatsApp',
-          p1:'All your products with prices, in a single link.',p2:'Each order reaches you ready on WhatsApp.',p3:'You change prices and photos from your phone.',
+          p1:'You change the prices and photos yourself from your phone, whenever you like.',
           e_title:'Try it',e1:'Bakery',e2:'Clothing',e3:'Jewelry',e4:'Your panel',
           m1:'We also do',m2:'appointment booking',m3:'inventory and sales',m4:', and business websites.',
           role:'Software developer, Costa Rica',
