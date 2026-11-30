@@ -15,8 +15,11 @@ const Demo=(()=>{
     ropa:{label:'Ropa',name:'Lunita Boutique',tag:'Ropa y accesorios',info:'Envíos a todo el país. Pago por SINPE Móvil.',color:'5b3fa0',
       extra:{label:'Talla o detalle',ph:'Ej.: talla M',msg:'Talla o detalle'},ship:['Envío por Correos de Costa Rica','Entrega personal'],
       items:[
-        {id:1,f:'ropa-camisas',c:'Ropa',n:'Camisas',d:'Varios colores. Tallas S a XL.',p:9500},
-        {id:2,f:'ropa-vestido',c:'Ropa',n:'Vestido blanco',d:'Tallas S, M y L.',p:14000}]},
+        {id:1,f:'ropa-camiseta',c:'Ropa',n:'Camiseta blanca',d:'Algodón. Tallas S a XL.',p:6500},
+        {id:2,f:'ropa-camisas',c:'Ropa',n:'Camisas',d:'Varios colores. Tallas S a XL.',p:9500},
+        {id:3,f:'ropa-vestido',c:'Ropa',n:'Vestido blanco',d:'Tallas S, M y L.',p:14000},
+        {id:4,f:'ropa-bolso',c:'Accesorios',n:'Bolso de cuero',d:'Hecho a mano, con correa.',p:28000},
+        {id:5,f:'ropa-tenis',c:'Accesorios',n:'Tenis blancos',d:'Tallas 36 a 42.',p:22000}]},
     joyeria:{label:'Joyería',name:'Aura Joyería',tag:'Joyería hecha a mano',info:'Envíos a todo el país. Pago por SINPE Móvil.',color:'0f5c5c',
       extra:null,ship:['Envío por Correos de Costa Rica','Entrega personal'],
       items:[
@@ -30,7 +33,7 @@ const Demo=(()=>{
   // Link options: ?n=Business+Name, ?c=6 hex digits for the brand color, ?t=reposteria|ropa|joyeria
   const NAME=(q.get('n')||'').replace(/\s+/g,' ').trim().slice(0,40);
   const C=/^[0-9a-f]{6}$/.test((q.get('c')||'').toLowerCase())?q.get('c').toLowerCase():M.color;
-  const KEY='demo-catalogo-v3-'+mode;
+  const KEY='demo-catalogo-v4-'+mode;
   const fresh=()=>JSON.parse(JSON.stringify(M.items));
   const valid=a=>Array.isArray(a)&&a.every(i=>i&&typeof i.id==='number'&&typeof i.n==='string'&&typeof i.c==='string'&&typeof i.p==='number');
   return {
