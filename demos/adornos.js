@@ -1,5 +1,5 @@
-// Line drawings that dress up a business page's header: a scroll in each top corner and an even, mirrored grid of
-// drawings around the logo and the text. A business picks a set with "estilo.adornos" and the line color with
+// Line drawings that dress up a business page's header: a scroll in each top corner and a frame of rings and a
+// crown of drawings around the logo. A business picks a set with "estilo.adornos" and the line color with
 // "estilo.trazo" (see negocios/LEEME.md).
 const Adornos=(()=>{
   // Each drawing fits a 48x48 box and is only strokes, so one color draws it.
@@ -66,6 +66,8 @@ const Adornos=(()=>{
   const lum=h=>{const [r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*r+.7152*g+.0722*b};
   // The stroke is set per drawing so lines keep about the same thickness at every size.
   const draw=(n,x,y,s,a,w)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)} ${(s/2).toFixed(1)} ${(s/2).toFixed(1)}) scale(${(s/48).toFixed(3)})" stroke-width="${(w*48/s).toFixed(2)}">${I[n]}</g>`;
+  // Wraps a drawing so it floats on its own; the movement is the page's "fl" class, started a little later each time.
+  const float=(g,i)=>`<g class="fl" style="animation-delay:${(-i*0.9).toFixed(1)}s">${g}</g>`;
   // The same drawing turned to face the other way, for the left half of a mirrored layout.
   const flipped=(n,x,y,s,w)=>`<g transform="translate(${(x+s).toFixed(1)} ${y.toFixed(1)}) scale(${(-s/48).toFixed(3)} ${(s/48).toFixed(3)})" stroke-width="${(w*48/s).toFixed(2)}">${I[n]}</g>`;
   const svg=(w,h,color,alpha,body,cls)=>`<svg${cls?` class="${cls}"`:''} xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke="#${color}" stroke-opacity="${alpha}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -74,35 +76,37 @@ const Adornos=(()=>{
   const CORNER='<path d="M4 98C4 52 18 18 50 8c16-5 32-4 46-4"/><path d="M50 8c-10 8-14 22-4 26 8 3 12-6 6-10-4-3-8 1-5 4"/><path d="M8 50c10-6 20-2 18 8-1 7-10 6-9 0 1-4 5-3 5 0"/><path d="M70 4c4-6 12-6 14-2-4 4-10 5-14 2zM4 70c-6 4-6 12-2 14 4-4 5-10 2-14z"/><circle cx="90" cy="12" r="1.6"/><circle cx="12" cy="90" r="1.6"/><circle cx="31" cy="24" r="1.3"/><path d="M24 40c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/>';
   const corner=(x,s,flip,w)=>`<g transform="translate(${x.toFixed(1)} 0) scale(${flip?-s/100:s/100} ${s/100})" stroke-width="${(w*100/s).toFixed(2)}">${CORNER}</g>`;
 
-  // Lays drawings on an even grid that is mirrored around the middle of the header, with a scroll in each top
-  // corner. Cells that touch the logo or a line of text stay empty. Neighbouring cells never share a drawing.
+  // Frames the logo with two rings and a crown of a few drawings set evenly around it, mirrored left to right, and
+  // draws a scroll in each top corner. Drawings that would touch the text or leave the header are left out, and
+  // the two corners only appear when both fit. Drawings next to each other on the crown are never the same.
   function header(o){
     const H=o.el;H.querySelectorAll('.orn').forEach(n=>n.remove());
-    const names=SETS[o.set];if(!names)return;
+    const names=SETS[o.set];if(!names||!o.logo||o.logo.hidden)return;
     const box=H.getBoundingClientRect(),W=Math.round(box.width),Ht=Math.round(box.height);
     const pad=10,block=[];
+    // The header slides in when the page opens, so each box is moved back by the slide still left to go.
     const shift=el=>{const m=getComputedStyle(el).transform;if(!m||m==='none')return 0;const v=m.match(/-?[\d.]+/g).map(Number);return v.length===6?v[5]:v[13]||0};
-    const add=(r,dy)=>{if(r.width&&r.height)block.push({x:r.left-box.left-pad,y:r.top-dy-box.top-pad,w:r.width+2*pad,h:r.height+2*pad})};
-    if(o.logo&&!o.logo.hidden)add(o.logo.getBoundingClientRect(),shift(o.logo));
-    (o.texts||[]).forEach(el=>{if(!el||el.hidden||!el.textContent.trim())return;const dy=shift(el),rg=document.createRange();rg.selectNodeContents(el);[...rg.getClientRects()].forEach(r=>add(r,dy))});
+    (o.texts||[]).forEach(el=>{if(!el||el.hidden||!el.textContent.trim())return;const dy=shift(el),rg=document.createRange();rg.selectNodeContents(el);
+      [...rg.getClientRects()].forEach(r=>{if(r.width&&r.height)block.push({x:r.left-box.left-pad,y:r.top-dy-box.top-pad,w:r.width+2*pad,h:r.height+2*pad})})});
     (o.keepClear||[]).forEach(r=>block.push(r));
-    const wide=W>=900,cs=wide?150:80;
-    block.push({x:0,y:0,w:cs,h:cs},{x:W-cs,y:0,w:cs,h:cs});
-    // An odd number of columns keeps one column on the center line, so the two halves mirror each other exactly.
-    let cols=Math.round(W/(wide?96:56));if(cols%2===0)cols--;
-    const cell=W/cols,s=Math.round(cell*(wide?.44:.52)),half=(cols-1)/2;
-    const rows=Math.max(1,Math.floor((Ht-8)/cell)),top=(Ht-rows*cell)/2;
-    const list=shuffle(names.filter((n,i)=>names.indexOf(n)===i),rng(hash(o.seed))),n=list.length;
-    const free=(x,y)=>!block.some(r=>x<r.x+r.w&&x+s>r.x&&y<r.y+r.h&&y+s>r.y);
-    let body=corner(0,cs,false,1.4)+corner(W,cs,true,1.4);
-    for(let r=0;r<rows;r++)for(let c=0;c<=half;c++){
-      const y=top+r*cell+(cell-s)/2,xr=W/2+c*cell-s/2,xl=W/2-c*cell-s/2;
-      // Side by side the index steps by 1 and row to row by 2, so no two touching cells match.
-      const name=list[(r*2+c)%n];
-      const okR=free(xr,y),okL=c===0?okR:free(xl,y);
-      if(o.mirror?okR&&okL:okR)body+=draw(name,xr,y,s,0,1.5);
-      if(c>0&&(o.mirror?okR&&okL:okL))body+=flipped(name,xl,y,s,1.5);
+    const L=o.logo.getBoundingClientRect(),R=L.width/2,cx=L.left-box.left+R,cy=L.top-shift(o.logo)-box.top+R;
+    const wide=W>=900,s=wide?40:30,orbit=R+(wide?52:40),cs=wide?150:56;
+    const list=shuffle(names.filter((n,i)=>names.indexOf(n)===i&&n!=='puntos'),rng(hash(o.seed))),n=list.length;
+    const hits=(x,y,w,h)=>block.some(r=>x<r.x+r.w&&x+w>r.x&&y<r.y+r.h&&y+h>r.y);
+    const fits=(x,y)=>x>=4&&y>=4&&x+s<=W-4&&y+s<=Ht-4&&!hits(x,y,s,s);
+    let body=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(R+8).toFixed(1)}" stroke-width="1.6"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(R+17).toFixed(1)}" stroke-width="2.6" stroke-dasharray="0 8"/>`;
+    // Seven places on the upper part of a circle: one on top and three pairs, every 38 degrees.
+    for(let k=0;k<4;k++){
+      const a=(-90+k*38)*Math.PI/180,dx=Math.cos(a)*orbit,dy=Math.sin(a)*orbit;
+      const xr=cx+dx-s/2,xl=cx-dx-s/2,y=cy+dy-s/2,name=list[k%n];
+      const okR=fits(xr,y),okL=fits(xl,y);
+      if(k===0){if(okR)body+=float(draw(name,xr,y,s,0,1.6),0);continue}
+      if(o.mirror?okR&&okL:okR)body+=float(draw(name,xr,y,s,0,1.6),k);
+      if(o.mirror?okR&&okL:okL)body+=float(flipped(name,xl,y,s,1.6),k+4);
     }
+    // The corners stay out when the logo's frame would reach them, as with a logo aligned to the left on a phone.
+    const reach=orbit+s/2+6;
+    if(cx-reach>cs&&cx+reach<W-cs||cy-reach>cs)body+=corner(0,cs,false,1.4)+corner(W,cs,true,1.4);
     H.insertAdjacentHTML('afterbegin',svg(W,Ht,o.color,o.alpha,body,'orn'));
   }
 
