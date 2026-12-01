@@ -55,6 +55,9 @@ const Demo=(()=>{
     S.STYLE={font:['serif','script','sans'].includes(e.titulos)?e.titulos:'sans',round:e.forma==='redonda',light:e.encabezado==='claro',left:e.alineado==='izquierda',frame:e.tarjetas==='marco',bg:hex(e.fondo)||'ffffff'};
     S.M={label:base.label,name:S.NAME,tag:str(d.lema,120),info:str(d.info,140),color:S.C,extra:base.extra,ship:base.ship,items};
   }).catch(()=>{});
+  // The page hides itself while a business loads (see the "wait" script in its head). This runs before the page's own
+  // setup in the same tick, so the first thing painted is already the business; a bad slug falls back to the example.
+  ready.then(()=>document.documentElement.classList.remove('wait'));
   const fresh=()=>JSON.parse(JSON.stringify(S.M.items));
   const valid=a=>Array.isArray(a)&&a.every(i=>i&&typeof i.id==='number'&&typeof i.n==='string'&&typeof i.c==='string'&&typeof i.p==='number');
   return {

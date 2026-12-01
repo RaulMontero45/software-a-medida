@@ -9,6 +9,9 @@
   <link rel="alternate icon" href="../icon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="../icon-180.png">
   <title>Panel del negocio | Ejemplo</title>
+  <!-- A business link (?b=slug) stays blank until its own data is in, so the example shop never flashes first. catalogo-data.js lifts it. -->
+  <script>if(/[?&]b=[a-z0-9-]{1,40}(&|$)/.test(location.search)){document.documentElement.classList.add('wait');document.title='Panel'}</script>
+  <style>.wait body {display:none}</style>
   <link rel="stylesheet" href="../fonts/archivo.css">
   <link rel="stylesheet" href="demo.css">
   <style>

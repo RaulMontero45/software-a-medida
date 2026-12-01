@@ -16,6 +16,9 @@
   <meta property="og:title" content="Un catálogo así para su negocio">
   <meta property="og:description" content="Ejemplo de catálogo con pedidos por WhatsApp. Pruébelo.">
   <title>Dulce Antojo | Ejemplo de catálogo con pedidos por WhatsApp</title>
+  <!-- A business link (?b=slug) stays blank until its own data is in, so the example shop never flashes first. catalogo-data.js lifts it. -->
+  <script>if(/[?&]b=[a-z0-9-]{1,40}(&|$)/.test(location.search)){document.documentElement.classList.add('wait');document.title='Catálogo'}</script>
+  <style>.wait body {display:none}</style>
   <link rel="stylesheet" href="../fonts/archivo.css">
   <link rel="stylesheet" href="../fonts/marca.css">
   <link rel="stylesheet" href="demo.css">
