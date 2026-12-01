@@ -120,17 +120,19 @@
     .shop .w {position:relative;z-index:1}
     .orn {position:absolute;left:0;top:0;z-index:0;pointer-events:none;animation:orn 1.1s .3s both}
     @keyframes orn {from {opacity:0}}
-    /* On wide screens the header runs edge to edge, the sides carry a faint pattern of the same drawings,
+    /* On wide screens the header runs edge to edge, the sides show a wall of the business's own photos, softened,
        and the products sit on a wider panel with four columns. */
+    .wall {display:none}
     @media (min-width:1000px) {
       .biz .shop {padding:64px 0 92px}
-      .biz.patt {background-color:var(--side,var(--bg));background-image:var(--pat);background-size:300px 300px;background-attachment:fixed}
-      @supports (background:color-mix(in srgb,red 10%,white)) {.biz.patt {--side:color-mix(in srgb,var(--bg) 90%,var(--a))}}
+      .wall {display:grid;position:fixed;inset:0;z-index:-1;gap:0;overflow:hidden;background:var(--bg)}
+      .wall img {display:block;width:100%;height:100%;object-fit:cover}
+      .wall::after {content:"";position:absolute;inset:0;background:var(--bg);opacity:.42}
+      .biz.walled {background:transparent}
       .biz main.w {max-width:1060px;margin-top:-44px;padding:6px 44px 34px;background:var(--bg);position:relative;z-index:2;box-shadow:0 14px 44px rgba(0,0,0,.1)}
       .biz .items {grid-template-columns:repeat(4,1fr);gap:18px}
       .biz .made {max-width:1060px;margin:18px auto 0;padding:22px 44px;background:var(--bg);box-shadow:0 14px 44px rgba(0,0,0,.08)}
-      .biz .made + * {margin-top:0}
-      .biz.patt {padding-bottom:60px}
+      .biz.walled {padding-bottom:60px}
       .round main.w,.round .made {border-radius:22px}
     }
   </style>
@@ -273,20 +275,29 @@
         $('bubble').textContent=`Hola, quiero hacer un pedido:\n\n${items.map(i=>`- ${i.q} x ${i.n}${i.p?': '+money(i.q*i.p):' (precio a consultar)'}`).join('\n')}\n\nTotal: ${total}\nNombre: ${name}${extra}\nEntrega: ${$('how').value}`;
         $('step1').hidden=true;$('step2').hidden=false;
       };
-      // Drawings in the header and, on wide screens, the side pattern. The header line color defaults to white on a
-      // colored header and to the brand color on a light one; the pattern needs a color that shows on the light page.
+      // Drawings in the header and, on wide screens, a wall of the business's own photos beside the panel. The line
+      // color defaults to white on a colored header and to the brand color on a light one.
       function decorate(st){
-        const H=document.querySelector('.shop'),A=Adornos;
+        const H=document.querySelector('.shop');
         const line=st.line||(st.light?Demo.C:'ffffff');
-        const patColor=A.lum(line)<.75?line:Demo.C;
-        document.body.style.setProperty('--pat',A.tile({set:st.orn,color:patColor,alpha:.2,seed:Demo.B}));
-        document.body.classList.add('patt');
         let lastW=0,timer=0;
         const lay=()=>{
           lastW=innerWidth;
           const wide=innerWidth>=1000,W=H.clientWidth;
-          A.header({el:H,set:st.orn,color:line,alpha:st.light?.6:.75,seed:Demo.B,logo:$('logo'),texts:[$('biz'),$('tag'),$('info')],
+          Adornos.header({el:H,set:st.orn,color:line,alpha:st.light?.6:.75,seed:Demo.B,mirror:!st.left,logo:$('logo'),texts:[$('biz'),$('tag'),$('info')],
             keepClear:wide?[{x:(W-1060)/2,y:H.clientHeight-60,w:1060,h:60}]:[]});
+          wall();
+        };
+        // The photos repeat in an order where the same one never touches itself, across or down.
+        const wall=()=>{
+          document.querySelectorAll('.wall').forEach(n=>n.remove());document.body.classList.remove('walled');
+          const ph=[...new Set(Demo.load().map(p=>Demo.photo(p)).filter(Boolean))];
+          if(innerWidth<1000||ph.length<4)return;
+          const size=240,cols=Math.ceil(innerWidth/size),rows=Math.ceil(innerHeight/size),n=ph.length;
+          const step=n>4?3:2,cells=[];
+          for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push(`<img src="${esc(ph[(r*step+c)%n])}" alt="" decoding="async">`);
+          document.body.insertAdjacentHTML('afterbegin',`<div class="wall" aria-hidden="true" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${cells.join('')}</div>`);
+          document.body.classList.add('walled');
         };
         lay();
         if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);

@@ -95,8 +95,6 @@
   "titulos": "sans",
   "forma": "redonda",
   "encabezado": "claro",
-  "fondo": "fff6f3",
-  "adornos": "ropa",
-  "trazo": "e9777a"
+  "fondo": "fff6f3"
  }
 }

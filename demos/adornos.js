@@ -1,6 +1,6 @@
-// Line drawings that dress up a business page: scattered around the header (avoiding the logo and the text)
-// and, on wide screens, repeated as a faint pattern beside the content. A business picks a set with
-// "estilo.adornos" and the line color with "estilo.trazo" (see negocios/LEEME.md).
+// Line drawings that dress up a business page's header: a scroll in each top corner and an even, mirrored grid of
+// drawings around the logo and the text. A business picks a set with "estilo.adornos" and the line color with
+// "estilo.trazo" (see negocios/LEEME.md).
 const Adornos=(()=>{
   // Each drawing fits a 48x48 box and is only strokes, so one color draws it.
   const I={
@@ -66,48 +66,47 @@ const Adornos=(()=>{
   const lum=h=>{const [r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*r+.7152*g+.0722*b};
   // The stroke is set per drawing so lines keep about the same thickness at every size.
   const draw=(n,x,y,s,a,w)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)} ${(s/2).toFixed(1)} ${(s/2).toFixed(1)}) scale(${(s/48).toFixed(3)})" stroke-width="${(w*48/s).toFixed(2)}">${I[n]}</g>`;
+  // The same drawing turned to face the other way, for the left half of a mirrored layout.
+  const flipped=(n,x,y,s,w)=>`<g transform="translate(${(x+s).toFixed(1)} ${y.toFixed(1)}) scale(${(-s/48).toFixed(3)} ${(s/48).toFixed(3)})" stroke-width="${(w*48/s).toFixed(2)}">${I[n]}</g>`;
   const svg=(w,h,color,alpha,body,cls)=>`<svg${cls?` class="${cls}"`:''} xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke="#${color}" stroke-opacity="${alpha}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
-  // Scatters drawings over the header wherever they do not touch the logo or a line of text.
+  // A scroll for the top-left corner, drawn in a 100x100 box; the top-right corner is the same one mirrored.
+  const CORNER='<path d="M4 98C4 52 18 18 50 8c16-5 32-4 46-4"/><path d="M50 8c-10 8-14 22-4 26 8 3 12-6 6-10-4-3-8 1-5 4"/><path d="M8 50c10-6 20-2 18 8-1 7-10 6-9 0 1-4 5-3 5 0"/><path d="M70 4c4-6 12-6 14-2-4 4-10 5-14 2zM4 70c-6 4-6 12-2 14 4-4 5-10 2-14z"/><circle cx="90" cy="12" r="1.6"/><circle cx="12" cy="90" r="1.6"/><circle cx="31" cy="24" r="1.3"/><path d="M24 40c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/>';
+  const corner=(x,s,flip,w)=>`<g transform="translate(${x.toFixed(1)} 0) scale(${flip?-s/100:s/100} ${s/100})" stroke-width="${(w*100/s).toFixed(2)}">${CORNER}</g>`;
+
+  // Lays drawings on an even grid that is mirrored around the middle of the header, with a scroll in each top
+  // corner. Cells that touch the logo or a line of text stay empty. Neighbouring cells never share a drawing.
   function header(o){
     const H=o.el;H.querySelectorAll('.orn').forEach(n=>n.remove());
     const names=SETS[o.set];if(!names)return;
     const box=H.getBoundingClientRect(),W=Math.round(box.width),Ht=Math.round(box.height);
-    const pad=12,block=[];
-    // The header text slides in when the page opens, so each box is moved back by the slide still left to go.
+    const pad=10,block=[];
     const shift=el=>{const m=getComputedStyle(el).transform;if(!m||m==='none')return 0;const v=m.match(/-?[\d.]+/g).map(Number);return v.length===6?v[5]:v[13]||0};
     const add=(r,dy)=>{if(r.width&&r.height)block.push({x:r.left-box.left-pad,y:r.top-dy-box.top-pad,w:r.width+2*pad,h:r.height+2*pad})};
     if(o.logo&&!o.logo.hidden)add(o.logo.getBoundingClientRect(),shift(o.logo));
-    // Text is measured line by line, so a short centered title still leaves its sides free.
     (o.texts||[]).forEach(el=>{if(!el||el.hidden||!el.textContent.trim())return;const dy=shift(el),rg=document.createRange();rg.selectNodeContents(el);[...rg.getClientRects()].forEach(r=>add(r,dy))});
     (o.keepClear||[]).forEach(r=>block.push(r));
-    const R=rng(hash(o.seed+':'+Math.round(W/40)));
-    const wide=W>=900,smin=wide?34:26,smax=wide?60:40,gap=wide?18:10;
-    const want=Math.min(wide?30:10,Math.round(W*Ht/(wide?22000:10500)));
-    const list=shuffle(names,R),placed=[];
-    for(let t=0;t<900&&placed.length<want;t++){
-      const s=smin+R()*(smax-smin),x=6+R()*(W-s-12),y=6+R()*(Ht-s-12);
-      if(block.some(r=>x<r.x+r.w&&x+s>r.x&&y<r.y+r.h&&y+s>r.y))continue;
-      if(placed.some(p=>x<p.x+p.s+gap&&x+s+gap>p.x&&y<p.y+p.s+gap&&y+s+gap>p.y))continue;
-      placed.push({x,y,s,a:(R()-.5)*44});
+    const wide=W>=900,cs=wide?150:80;
+    block.push({x:0,y:0,w:cs,h:cs},{x:W-cs,y:0,w:cs,h:cs});
+    // An odd number of columns keeps one column on the center line, so the two halves mirror each other exactly.
+    let cols=Math.round(W/(wide?96:56));if(cols%2===0)cols--;
+    const cell=W/cols,s=Math.round(cell*(wide?.44:.52)),half=(cols-1)/2;
+    const rows=Math.max(1,Math.floor((Ht-8)/cell)),top=(Ht-rows*cell)/2;
+    const list=shuffle(names.filter((n,i)=>names.indexOf(n)===i),rng(hash(o.seed))),n=list.length;
+    const free=(x,y)=>!block.some(r=>x<r.x+r.w&&x+s>r.x&&y<r.y+r.h&&y+s>r.y);
+    let body=corner(0,cs,false,1.4)+corner(W,cs,true,1.4);
+    for(let r=0;r<rows;r++)for(let c=0;c<=half;c++){
+      const y=top+r*cell+(cell-s)/2,xr=W/2+c*cell-s/2,xl=W/2-c*cell-s/2;
+      // Side by side the index steps by 1 and row to row by 2, so no two touching cells match.
+      const name=list[(r*2+c)%n];
+      const okR=free(xr,y),okL=c===0?okR:free(xl,y);
+      if(o.mirror?okR&&okL:okR)body+=draw(name,xr,y,s,0,1.5);
+      if(c>0&&(o.mirror?okR&&okL:okL))body+=flipped(name,xl,y,s,1.5);
     }
-    const body=placed.map((p,i)=>draw(list[i%list.length],p.x,p.y,p.s,p.a,1.5)).join('');
     H.insertAdjacentHTML('afterbegin',svg(W,Ht,o.color,o.alpha,body,'orn'));
   }
 
-  // A tile of the same drawings, used as the page background beside the content on wide screens.
-  function tile(o){
-    const names=SETS[o.set];if(!names)return '';
-    const T=300,n=3,c=T/n,R=rng(hash(o.seed+':tile')),list=shuffle(names,R);
-    let body='',k=0;
-    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
-      const s=34+R()*18,x=i*c+(c-s)/2+(R()-.5)*(c-s-8)*.8,y=j*c+(c-s)/2+(R()-.5)*(c-s-8)*.8;
-      body+=draw(list[k++%list.length],x,y,s,(R()-.5)*50,1.4);
-    }
-    return 'url("data:image/svg+xml,'+encodeURIComponent(svg(T,T,o.color,o.alpha,body))+'")';
-  }
-
-  return {SETS,header,tile,lum,
+  return {SETS,header,lum,
     // Shows every drawing of a set, for checking how they look.
     sheet(set,color){const names=set?SETS[set]:Object.keys(I);return names.map(n=>`<figure>${svg(72,72,color||'333333',1,draw(n,6,6,60,0,1.6))}<figcaption>${n}</figcaption></figure>`).join('')}};
 })();

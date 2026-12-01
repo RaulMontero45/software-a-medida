@@ -111,8 +111,6 @@
   "titulos": "serif",
   "forma": "recta",
   "encabezado": "claro",
-  "fondo": "ffffff",
-  "adornos": "ropa",
-  "trazo": "1a1a1a"
+  "fondo": "ffffff"
  }
 }
