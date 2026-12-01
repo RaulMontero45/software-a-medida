@@ -1,22 +1,116 @@
 {
  "nombre": "Chanelle Bakery",
- "muestra": "reposteria",
- "lema": "Pastelería y repostería artesanal",
- "info": "Guápiles. Pedidos y encargos por WhatsApp.",
- "color": "c2557d",
+ "tipo": "reposteria",
+ "lema": "Repostería artesanal hecha con amor. Dulces momentos, sabores especiales.",
+ "info": "Guápiles. Pedidos y encargos al 6021-0876.",
+ "color": "c4747c",
+ "logo": "logo.jpg",
  "estilo": {
   "titulos": "script",
   "forma": "redonda",
   "encabezado": "claro",
-  "fondo": "fff4f7"
+  "fondo": "fbeeed",
+  "alineado": "centro",
+  "tarjetas": "solida"
  },
- "ids": [
-  4,
-  5,
-  1,
-  2,
-  6,
-  7,
-  3
+ "productos": [
+  {
+   "nombre": "Pastel de dos pisos personalizado",
+   "precio": 0,
+   "detalle": "Uno de los pasteles más grandes que han hecho. Diseño lila con estrellas.",
+   "categoria": "Pasteles",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Trenzas saladas",
+   "precio": 0,
+   "detalle": "Trenza de pizza, pollo, pesto, mantequilla.",
+   "categoria": "Panadería",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Pancito casero",
+   "precio": 0,
+   "detalle": "Pan casero artesanal.",
+   "categoria": "Panadería",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Pan artesanal relleno",
+   "precio": 0,
+   "detalle": "Panadería totalmente artesanal.",
+   "categoria": "Panadería",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Volteado de piña",
+   "precio": 0,
+   "detalle": "Se cotiza en distintas presentaciones. Info 6021 0876.",
+   "categoria": "Postres",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Pastel negro y dorado",
+   "precio": 0,
+   "detalle": "Pastel de cumpleaños personalizado.",
+   "categoria": "Pasteles",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Torta chilena",
+   "precio": 0,
+   "detalle": "Un clásico.",
+   "categoria": "Postres",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Donas y alfajores",
+   "precio": 0,
+   "detalle": "Donas con chocolate y maní, alfajores.",
+   "categoria": "Repostería",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Pastel personalizado",
+   "precio": 0,
+   "detalle": "Con imagen impresa del tema que pida el cliente.",
+   "categoria": "Pasteles",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Pastel tradicional",
+   "precio": 0,
+   "detalle": "Relleno de leche condensada cocinada y lustre de merengue. Diseño personalizado.",
+   "categoria": "Pasteles",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Pastel de chocolate húmedo",
+   "precio": 0,
+   "detalle": "Relleno chocolatoso y cobertura de chantilly.",
+   "categoria": "Pasteles",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Chocoflan",
+   "precio": 0,
+   "detalle": "Pastel imposible: bizcocho de chocolate y flan cremoso bañados en caramelo.",
+   "categoria": "Postres",
+   "foto": "12.jpg"
+  },
+  {
+   "nombre": "Galletas estilo NY",
+   "precio": 0,
+   "detalle": "Con maní salado y chispas de chocolate.",
+   "categoria": "Galletas",
+   "foto": "13.jpg"
+  },
+  {
+   "nombre": "Flancito de queso crema",
+   "precio": 0,
+   "detalle": "",
+   "categoria": "Postres",
+   "foto": "14.jpg"
+  }
  ]
 }

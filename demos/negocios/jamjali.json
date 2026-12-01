@@ -1,21 +1,116 @@
 {
- "nombre": "Jamjali",
- "muestra": "reposteria",
- "lema": "Queques y postres",
- "info": "Coronado.",
- "color": "3f7fd1",
+ "nombre": "Jamjali Bakery",
+ "tipo": "reposteria",
+ "lema": "Queques y postres personalizados",
+ "info": "Coronado, San José. Pedidos con 8 días de anticipación y 50% por adelantado.",
+ "color": "b0447f",
+ "logo": "logo.jpg",
  "estilo": {
-  "titulos": "script",
+  "titulos": "serif",
   "forma": "redonda",
   "encabezado": "claro",
-  "fondo": "f3f8ff",
+  "fondo": "f4ece7",
+  "alineado": "izquierda",
   "tarjetas": "marco"
  },
- "ids": [
-  2,
-  3,
-  1,
-  5,
-  4
+ "productos": [
+  {
+   "nombre": "Queque de Coraje, el perro cobarde",
+   "precio": 0,
+   "detalle": "Queque personalizado.",
+   "categoria": "Queques",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Queque de League of Legends",
+   "precio": 0,
+   "detalle": "Con un Poro. Queque personalizado.",
+   "categoria": "Queques",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Queque vino y crema",
+   "precio": 0,
+   "detalle": "Lazos y corazones, para unos 20 años.",
+   "categoria": "Queques",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Queque de conejita",
+   "precio": 0,
+   "detalle": "Quequito en tonos rosados.",
+   "categoria": "Queques",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Queque, cupcakes y galletas de catrinas",
+   "precio": 0,
+   "detalle": "Queque acompañado de cupcakes y galletitas personalizadas.",
+   "categoria": "Queques",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Queque de Libra",
+   "precio": 0,
+   "detalle": "Lila, morado y acentos dorados.",
+   "categoria": "Queques",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Torta chilena",
+   "precio": 0,
+   "detalle": "Con decoración de Halloween.",
+   "categoria": "Postres",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Halloween: queques, galletas y brownies",
+   "precio": 0,
+   "detalle": "Queques, galletas, brownies y tortas chilenas de temporada.",
+   "categoria": "Temporada",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Galletas de lazo rosa",
+   "precio": 0,
+   "detalle": "Galletas decoradas.",
+   "categoria": "Galletas",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Galletas personalizadas de flores",
+   "precio": 0,
+   "detalle": "Flores, abejas y dulzura. Se personalizan según la ocasión.",
+   "categoria": "Galletas",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Queque de flores amarillas",
+   "precio": 0,
+   "detalle": "Decorado con girasoles.",
+   "categoria": "Queques",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Cupcakes personalizados",
+   "precio": 0,
+   "detalle": "Según profesión, frase o fecha especial.",
+   "categoria": "Cupcakes",
+   "foto": "12.jpg"
+  },
+  {
+   "nombre": "Crocante Alemán",
+   "precio": 0,
+   "detalle": "Chocolate, almendras y su característico relleno.",
+   "categoria": "Postres",
+   "foto": "13.jpg"
+  },
+  {
+   "nombre": "Queque de boda de tres pisos",
+   "precio": 0,
+   "detalle": "Tonos verdes y flores blancas.",
+   "categoria": "Queques",
+   "foto": "14.jpg"
+  }
  ]
 }

@@ -1,19 +1,95 @@
 {
  "nombre": "Dolce Carola",
- "muestra": "reposteria",
- "lema": "Queques",
- "info": "Santa Ana, Lindora.",
- "color": "c9744a",
+ "tipo": "reposteria",
+ "lema": "Ayudo a futuros cumpleañeros con su queque ideal",
+ "info": "Santa Ana, Lindora. Queques personalizados, tortas frías y postres.",
+ "color": "d9628a",
+ "logo": "logo.jpg",
  "estilo": {
-  "titulos": "serif",
+  "titulos": "script",
   "forma": "redonda",
   "encabezado": "claro",
-  "fondo": "fdf6f0"
+  "fondo": "fff1f5",
+  "alineado": "izquierda",
+  "tarjetas": "solida"
  },
- "ids": [
-  1,
-  2,
-  3,
-  4
+ "productos": [
+  {
+   "nombre": "Queque de mariposas y flores",
+   "precio": 0,
+   "detalle": "Queque de cumpleaños personalizado con nombre.",
+   "categoria": "Queques",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Queque de Winnie Pooh",
+   "precio": 0,
+   "detalle": "Queque temático personalizado.",
+   "categoria": "Queques",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Queque de flores lilas",
+   "precio": 0,
+   "detalle": "Queque de cumpleaños.",
+   "categoria": "Queques",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Queque con lazos",
+   "precio": 0,
+   "detalle": "Queque de cumpleaños con mensaje.",
+   "categoria": "Queques",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Queque de mariposas doradas",
+   "precio": 0,
+   "detalle": "Queque de cumpleaños con esferas y mariposas.",
+   "categoria": "Queques",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Queque de ciclismo",
+   "precio": 0,
+   "detalle": "Queque temático personalizado.",
+   "categoria": "Queques",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Queque de plantas",
+   "precio": 0,
+   "detalle": "Queque temático personalizado.",
+   "categoria": "Queques",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Queque de quince años",
+   "precio": 0,
+   "detalle": "Diseño delicado en tonos rosa, con flores, perlas y detalles. Tres pisos.",
+   "categoria": "Queques",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Cupcakes rosados",
+   "precio": 0,
+   "detalle": "",
+   "categoria": "Cupcakes",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Cupcake en cajita",
+   "precio": 0,
+   "detalle": "Cupcake individual en caja dorada para regalar.",
+   "categoria": "Cupcakes",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Mini cake",
+   "precio": 0,
+   "detalle": "6 porciones, con mensaje personalizado.",
+   "categoria": "Mini cakes",
+   "foto": "11.jpg"
+  }
  ]
 }

@@ -1,14 +1,116 @@
 {
- "nombre": "Brillito Joyería",
- "muestra": "joyeria",
- "lema": "Joyería y accesorios",
- "info": "Cajón de Pérez Zeledón.",
- "color": "a8842c",
+ "nombre": "BRILLITO JOYERÍA",
+ "tipo": "joyeria",
+ "lema": "Aquí se trabaja para resaltar TÚ BELLEZA",
+ "info": "El Carmen de Cajón, Pérez Zeledón. Lunes a sábado, 8 am a 6 pm. Envíos a todo el país.",
+ "color": "2f4b3a",
+ "logo": "logo.jpg",
  "estilo": {
   "titulos": "serif",
   "forma": "recta",
   "encabezado": "claro",
-  "fondo": "ffffff",
-  "tarjetas": "marco"
- }
+  "fondo": "f7f2ea",
+  "alineado": "centro",
+  "tarjetas": "solida"
+ },
+ "productos": [
+  {
+   "nombre": "Collar tulipán",
+   "precio": 0,
+   "detalle": "Un detalle delicado. También hay collar mariposa.",
+   "categoria": "Collares",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Mini argollitas",
+   "precio": 0,
+   "detalle": "Pequeñas y delicadas, para usar todos los días.",
+   "categoria": "Aretes",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Anillo dorado de corazones",
+   "precio": 0,
+   "detalle": "Corazones en acabado nacarado. Acero inoxidable.",
+   "categoria": "Anillos",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Cadena de eslabones",
+   "precio": 0,
+   "detalle": "Collar de acero dorado.",
+   "categoria": "Collares",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Collar con cierre de barra",
+   "precio": 0,
+   "detalle": "Cadena de eslabones con cierre al frente.",
+   "categoria": "Collares",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Collar doble con perla",
+   "precio": 0,
+   "detalle": "Dos cadenas con cierre de barra y perla.",
+   "categoria": "Collares",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Aretes de flores con perla",
+   "precio": 0,
+   "detalle": "Dorados, largos.",
+   "categoria": "Aretes",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Collar de corazón plateado",
+   "precio": 0,
+   "detalle": "",
+   "categoria": "Collares",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Pulseras de tréboles rojos",
+   "precio": 0,
+   "detalle": "Plateadas con tréboles rojos.",
+   "categoria": "Pulseras",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Set de corazones",
+   "precio": 0,
+   "detalle": "Collar, pulsera y aretes de corazón nacarado.",
+   "categoria": "Sets",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Pulsera de mariposas",
+   "precio": 0,
+   "detalle": "Dorada con mariposas nacaradas.",
+   "categoria": "Pulseras",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Collares de hoja y flor",
+   "precio": 0,
+   "detalle": "Inspirados en la naturaleza, tonos nacarados y acabado dorado.",
+   "categoria": "Collares",
+   "foto": "12.jpg"
+  },
+  {
+   "nombre": "Collares verdes",
+   "precio": 0,
+   "detalle": "Trébol y corazones verdes con dorado.",
+   "categoria": "Collares",
+   "foto": "13.jpg"
+  },
+  {
+   "nombre": "Collares rosados",
+   "precio": 0,
+   "detalle": "Trébol y corazón en tonos rosados.",
+   "categoria": "Collares",
+   "foto": "14.jpg"
+  }
+ ]
 }

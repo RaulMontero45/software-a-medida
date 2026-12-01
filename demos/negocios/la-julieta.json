@@ -1,20 +1,102 @@
 {
- "nombre": "Queques y Postres La Julieta",
- "muestra": "reposteria",
- "lema": "Pastelería artística y mesas dulces",
- "info": "San Isidro de El General.",
- "color": "8a56d8",
+ "nombre": "Queques y postres La Julieta",
+ "tipo": "reposteria",
+ "lema": "Pastelería artística, mesas dulces, pasteles de cumpleaños y más",
+ "info": "San Isidro de El General, Pérez Zeledón. Entregas a domicilio y envíos a todo el país.",
+ "color": "d6457a",
+ "logo": "logo.jpg",
  "estilo": {
   "titulos": "script",
   "forma": "redonda",
   "encabezado": "color",
-  "fondo": "f8f3ff"
+  "fondo": "fff0f4",
+  "alineado": "centro",
+  "tarjetas": "marco"
  },
- "ids": [
-  1,
-  2,
-  3,
-  4,
-  5
+ "productos": [
+  {
+   "nombre": "Combo pastel 25 porciones más 12 cupcakes",
+   "precio": 30000,
+   "detalle": "Pastel doble capa (alto). Sabores y rellenos a elegir del menú. Se elige diseño y color (aplican restricciones en decoración con fondant).",
+   "categoria": "Combos",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Paquete especial de 35 minishots",
+   "precio": 15000,
+   "detalle": "Minishots surtidos para actividades.",
+   "categoria": "Combos",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Pastel de Minnie",
+   "precio": 0,
+   "detalle": "Pastel temático de cumpleaños.",
+   "categoria": "Pasteles temáticos",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Gallinita vaquera",
+   "precio": 0,
+   "detalle": "El pastel más viral. Escultura en 3D totalmente comestible.",
+   "categoria": "Pasteles temáticos",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Bolsitas individuales de galletas para decorar",
+   "precio": 550,
+   "detalle": "Opción 1 ₡550, opción 2 ₡750, opción 3 ₡1.200, opción 4 ₡1.500. En cajita para familias o bolsita kraft para escuelas, iglesias o empresas.",
+   "categoria": "Galletas",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Pastel de cumpleaños con confeti",
+   "precio": 0,
+   "detalle": "Diseño con dibujo y mensaje personalizado.",
+   "categoria": "Pasteles",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Pastel de Hello Kitty",
+   "precio": 0,
+   "detalle": "Chocolate húmedo con mucho relleno de dulce de leche.",
+   "categoria": "Pasteles temáticos",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Pastel de catrina",
+   "precio": 0,
+   "detalle": "Todo a tu gusto: sabores, rellenos, colores, temáticas.",
+   "categoria": "Pasteles temáticos",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Pastel de póker",
+   "precio": 0,
+   "detalle": "Tu temática favorita o tu hobbie.",
+   "categoria": "Pasteles temáticos",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Pastel de hadita",
+   "precio": 0,
+   "detalle": "Se cotiza por WhatsApp.",
+   "categoria": "Pasteles temáticos",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Pastel vintage verde",
+   "precio": 0,
+   "detalle": "Se personaliza desde el sabor del bizcocho hasta el relleno.",
+   "categoria": "Pasteles",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Pastel de moto",
+   "precio": 0,
+   "detalle": "Chocolate húmedo en tres leches relleno de dulce de leche.",
+   "categoria": "Pasteles temáticos",
+   "foto": "12.jpg"
+  }
  ]
 }

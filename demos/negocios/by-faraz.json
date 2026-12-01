@@ -1,14 +1,116 @@
 {
- "nombre": "By Faraz Guápiles",
- "muestra": "ropa",
- "lema": "Ropa americana de segunda",
- "info": "Guápiles.",
- "color": "2f3e46",
+ "nombre": "Boutique By Faraz Guápiles",
+ "tipo": "ropa",
+ "lema": "Second time around: ropa de calidad",
+ "info": "Plaza Azulejos, Guápiles. Ropa americana de marca. Envíos a todo el país.",
+ "color": "111111",
+ "logo": "logo.jpg",
  "estilo": {
-  "titulos": "sans",
+  "titulos": "serif",
   "forma": "recta",
   "encabezado": "color",
-  "fondo": "f4f6f6",
-  "alineado": "izquierda"
- }
+  "fondo": "faf6ef",
+  "alineado": "izquierda",
+  "tarjetas": "marco"
+ },
+ "productos": [
+  {
+   "nombre": "Vestido negro Shein",
+   "precio": 3950,
+   "detalle": "Talla M.",
+   "categoria": "Vestidos",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Jeans Old Navy",
+   "precio": 4050,
+   "detalle": "Talla 12.",
+   "categoria": "Pantalones",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Body negro",
+   "precio": 3350,
+   "detalle": "Talla única.",
+   "categoria": "Blusas",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Bolso beige",
+   "precio": 3800,
+   "detalle": "",
+   "categoria": "Accesorios",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Falda larga negra",
+   "precio": 3350,
+   "detalle": "Talla XS. La foto muestra el conjunto con blusa; la etiqueta no aclara a cuál prenda corresponde el precio.",
+   "categoria": "Faldas",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Palazo estampado Eva Méndez",
+   "precio": 5900,
+   "detalle": "Talla M.",
+   "categoria": "Pantalones",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Vestido floreado Forever 21",
+   "precio": 8300,
+   "detalle": "Talla M.",
+   "categoria": "Vestidos",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Vestido negro Jump",
+   "precio": 8300,
+   "detalle": "Talla S.",
+   "categoria": "Vestidos",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Vestido floreado Kissablebella",
+   "precio": 9400,
+   "detalle": "Talla M.",
+   "categoria": "Vestidos",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Enterizos y vestidos",
+   "precio": 3950,
+   "detalle": "Cuatro prendas en la foto: talla L ₡3.950, talla M ₡8.300, talla M ₡9.400 y talla 8 ₡14.900.",
+   "categoria": "Enterizos",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Shorts",
+   "precio": 3350,
+   "detalle": "Cuatro shorts en la foto (A New Day talla S, Ardene talla S, Express talla 0, American Eagle talla 6), ₡3.350 cada uno.",
+   "categoria": "Shorts",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Jeans azul oscuro",
+   "precio": 4050,
+   "detalle": "Talla 4.",
+   "categoria": "Pantalones",
+   "foto": "12.jpg"
+  },
+  {
+   "nombre": "Pantalón cargo naranja",
+   "precio": 6900,
+   "detalle": "Talla M.",
+   "categoria": "Pantalones",
+   "foto": "13.jpg"
+  },
+  {
+   "nombre": "Blusa fucsia",
+   "precio": 0,
+   "detalle": "Talla S. El precio sale cortado en la imagen (empieza en 32).",
+   "categoria": "Blusas",
+   "foto": "14.jpg"
+  }
+ ]
 }

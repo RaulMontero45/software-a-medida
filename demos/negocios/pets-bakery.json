@@ -1,0 +1,116 @@
+{
+ "nombre": "Pet's Bakery San Carlos",
+ "tipo": "reposteria",
+ "lema": "Repostería artesanal saludable, natural y sin preservantes para mascotas",
+ "info": "San Carlos. Entregas los fines de semana. Efectivo, SINPE Móvil o transferencia.",
+ "color": "e05a47",
+ "logo": "logo.jpg",
+ "estilo": {
+  "titulos": "sans",
+  "forma": "redonda",
+  "encabezado": "color",
+  "fondo": "fff3df",
+  "alineado": "izquierda",
+  "tarjetas": "solida"
+ },
+ "productos": [
+  {
+   "nombre": "Pastel mediano de pollo",
+   "precio": 0,
+   "detalle": "Mediano. Otros pasteles medianos los publican a 10 mil colones.",
+   "categoria": "Pasteles",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Galletas de hígado de pollo",
+   "precio": 4500,
+   "detalle": "Una docena. También de pollo y harina de arroz.",
+   "categoria": "Galletas",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Pastel personal de hígado de res",
+   "precio": 6000,
+   "detalle": "Tamaño personal.",
+   "categoria": "Pasteles",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Pastel de manzana, avena y zanahoria",
+   "precio": 10000,
+   "detalle": "Mediano.",
+   "categoria": "Pasteles",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Pastel personal de hígado",
+   "precio": 6000,
+   "detalle": "Tamaño personal, con topper personalizado.",
+   "categoria": "Pasteles",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Pastel personal de pollo",
+   "precio": 6000,
+   "detalle": "Tamaño personal, con topper personalizado.",
+   "categoria": "Pasteles",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Pastel personal lila",
+   "precio": 0,
+   "detalle": "Tamaño personal.",
+   "categoria": "Pasteles",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Pastel personal con huellitas",
+   "precio": 6000,
+   "detalle": "Tamaño personal.",
+   "categoria": "Pasteles",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Pastel personal de colores",
+   "precio": 6000,
+   "detalle": "Tamaño personal.",
+   "categoria": "Pasteles",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Pastel personal de pollo con arte en relieve",
+   "precio": 7000,
+   "detalle": "Arte con relieve tipo 3D por un costo adicional.",
+   "categoria": "Pasteles",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Pastel personal de pollo rosado",
+   "precio": 6000,
+   "detalle": "Tamaño personal.",
+   "categoria": "Pasteles",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Pastel personal de pollo con topper",
+   "precio": 6000,
+   "detalle": "Tamaño personal, topper con el nombre de la mascota.",
+   "categoria": "Pasteles",
+   "foto": "12.jpg"
+  },
+  {
+   "nombre": "Pastel personal de hígado de res morado",
+   "precio": 6000,
+   "detalle": "Tamaño personal.",
+   "categoria": "Pasteles",
+   "foto": "13.jpg"
+  },
+  {
+   "nombre": "Pastel de hígado de res mediano",
+   "precio": 10000,
+   "detalle": "Mediano, con topper personalizado.",
+   "categoria": "Pasteles",
+   "foto": "14.jpg"
+  }
+ ]
+}

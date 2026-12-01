@@ -1,19 +1,109 @@
 {
  "nombre": "Simple Cakes",
- "muestra": "reposteria",
- "lema": "Queques",
- "info": "Escazú.",
- "color": "111111",
+ "tipo": "reposteria",
+ "lema": "Queques de cumpleaños en buttercream, ganache de chocolate o fondant en Escazú",
+ "info": "Escazú. Pedidos por WhatsApp.",
+ "color": "222222",
+ "logo": "logo.jpg",
  "estilo": {
-  "titulos": "sans",
+  "titulos": "script",
   "forma": "recta",
   "encabezado": "claro",
   "fondo": "ffffff",
-  "alineado": "izquierda"
+  "alineado": "centro",
+  "tarjetas": "marco"
  },
- "ids": [
-  1,
-  2,
-  3
+ "productos": [
+  {
+   "nombre": "Queque blanco Happy Birthday",
+   "precio": 0,
+   "detalle": "Buttercream con topper dorado.",
+   "categoria": "Queques",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Queque de flores rojas",
+   "precio": 0,
+   "detalle": "Flores en relieve sobre buttercream blanco.",
+   "categoria": "Queques",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Queque de chocolate de dos pisos",
+   "precio": 0,
+   "detalle": "Con drip y chocolates.",
+   "categoria": "Queques",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Queque de primera comunión",
+   "precio": 0,
+   "detalle": "Con cruz dorada y flores.",
+   "categoria": "Queques",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Queque de Moana",
+   "precio": 0,
+   "detalle": "Queque temático.",
+   "categoria": "Queques temáticos",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Queque con flores naturales",
+   "precio": 0,
+   "detalle": "",
+   "categoria": "Queques",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Queque de Buzz Lightyear",
+   "precio": 0,
+   "detalle": "Dos pisos, en fondant.",
+   "categoria": "Queques temáticos",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Queque de león pintado a mano",
+   "precio": 0,
+   "detalle": "Hand painted lion cake.",
+   "categoria": "Queques temáticos",
+   "foto": "8.jpg"
+  },
+  {
+   "nombre": "Queque acuarela",
+   "precio": 0,
+   "detalle": "Buttercream en tonos rosa y naranja.",
+   "categoria": "Queques",
+   "foto": "9.jpg"
+  },
+  {
+   "nombre": "Queque de Toy Story",
+   "precio": 0,
+   "detalle": "Dos pisos, en fondant.",
+   "categoria": "Queques temáticos",
+   "foto": "10.jpg"
+  },
+  {
+   "nombre": "Queque rosado de personajes",
+   "precio": 0,
+   "detalle": "Queque temático con toppers.",
+   "categoria": "Queques temáticos",
+   "foto": "11.jpg"
+  },
+  {
+   "nombre": "Queque turquesa con flores",
+   "precio": 0,
+   "detalle": "Con mensaje escrito y flores rojas.",
+   "categoria": "Queques",
+   "foto": "12.jpg"
+  },
+  {
+   "nombre": "Queque vintage con flores",
+   "precio": 0,
+   "detalle": "Buttercream crema con flores y lazo.",
+   "categoria": "Queques",
+   "foto": "13.jpg"
+  }
  ]
 }

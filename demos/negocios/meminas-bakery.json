@@ -1,22 +1,74 @@
 {
- "nombre": "Memina’s Bakery",
- "muestra": "reposteria",
- "lema": "Pan de masa madre, pastelería y repostería",
- "info": "Heredia.",
- "color": "5c6b3c",
+ "nombre": "Memina's Bakery",
+ "tipo": "reposteria",
+ "lema": "Amor y calidad en cada producto",
+ "info": "Heredia. Pan de masa madre, pastelería y repostería. Pedidos navideños hasta el 20 de diciembre.",
+ "color": "b5672f",
+ "logo": "logo.jpg",
  "estilo": {
-  "titulos": "serif",
-  "forma": "recta",
+  "titulos": "sans",
+  "forma": "redonda",
   "encabezado": "claro",
-  "fondo": "f7f3ea",
-  "alineado": "izquierda",
+  "fondo": "fbf3e6",
+  "alineado": "centro",
   "tarjetas": "marco"
  },
- "ids": [
-  6,
-  7,
-  1,
-  2,
-  3
+ "productos": [
+  {
+   "nombre": "Galletas para decorar (kit navideño)",
+   "precio": 5500,
+   "detalle": "Kit de 6 galletas ₡5.500; kit de 12 galletas ₡10.000. Incluye 3 glaseados de colores y 1 bolsita de sprinkles.",
+   "categoria": "Navidad",
+   "foto": "1.jpg"
+  },
+  {
+   "nombre": "Crocante alemán",
+   "precio": 12000,
+   "detalle": "Edición navideña, presentación familiar. Chocolate, almendras, leche condensada y costrita crocante.",
+   "categoria": "Navidad",
+   "foto": "2.jpg"
+  },
+  {
+   "nombre": "Tres leches con rompope",
+   "precio": 12000,
+   "detalle": "Rinde de 10 a 12 porciones. Hecho desde cero, sin premezclas y con rompope de verdad.",
+   "categoria": "Navidad",
+   "foto": "3.jpg"
+  },
+  {
+   "nombre": "Queque navideño",
+   "precio": 3500,
+   "detalle": "Con semillas, frutas confitadas, pasas y arándanos macerados en ron. 250 g ₡3.500; 500 g ₡6.500; 800 g ₡11.000.",
+   "categoria": "Navidad",
+   "foto": "4.jpg"
+  },
+  {
+   "nombre": "Queque vintage",
+   "precio": 14500,
+   "detalle": "Vainilla relleno de Nutella. Precio desde: pastel de 13 cm (4 a 6 porciones) desde ₡14.500; 15 cm (8 a 10 porciones) desde ₡17.500; 17 cm (15 a 18 porciones) desde ₡25.000.",
+   "categoria": "Pasteles",
+   "foto": "5.jpg"
+  },
+  {
+   "nombre": "Queque de cumpleaños años 90",
+   "precio": 14500,
+   "detalle": "Pastel personalizado. Precio desde, según tamaño (13 cm desde ₡14.500).",
+   "categoria": "Pasteles",
+   "foto": "6.jpg"
+  },
+  {
+   "nombre": "Queque temático con cupcakes",
+   "precio": 14500,
+   "detalle": "Pastel personalizado con cupcakes a juego. Precio desde, según tamaño (13 cm desde ₡14.500); los cupcakes se cotizan aparte.",
+   "categoria": "Pasteles",
+   "foto": "7.jpg"
+  },
+  {
+   "nombre": "Pan de masa madre",
+   "precio": 0,
+   "detalle": "Pan artesanal de masa madre.",
+   "categoria": "Panadería",
+   "foto": "8.jpg"
+  }
  ]
 }
