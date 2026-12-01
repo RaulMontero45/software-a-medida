@@ -95,6 +95,8 @@
   "titulos": "script",
   "forma": "redonda",
   "encabezado": "claro",
-  "fondo": "ffffff"
+  "fondo": "ffffff",
+  "adornos": "joyeria",
+  "trazo": "a83a9a"
  }
 }

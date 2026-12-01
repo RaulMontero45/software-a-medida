@@ -11,7 +11,9 @@
   "encabezado": "claro",
   "fondo": "fbeeed",
   "alineado": "centro",
-  "tarjetas": "solida"
+  "tarjetas": "solida",
+  "adornos": "reposteria",
+  "trazo": "c98a90"
  },
  "productos": [
   {

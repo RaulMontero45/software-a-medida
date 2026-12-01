@@ -11,7 +11,9 @@
   "encabezado": "claro",
   "fondo": "f9f4f9",
   "alineado": "izquierda",
-  "tarjetas": "marco"
+  "tarjetas": "marco",
+  "adornos": "reposteria",
+  "trazo": "9b3f8f"
  },
  "productos": [
   {

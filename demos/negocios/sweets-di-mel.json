@@ -11,7 +11,9 @@
   "encabezado": "color",
   "fondo": "fdf1e4",
   "alineado": "centro",
-  "tarjetas": "solida"
+  "tarjetas": "solida",
+  "adornos": "donas",
+  "trazo": "ffffff"
  },
  "productos": [
   {

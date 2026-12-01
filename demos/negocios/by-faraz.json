@@ -11,7 +11,9 @@
   "encabezado": "color",
   "fondo": "faf6ef",
   "alineado": "izquierda",
-  "tarjetas": "marco"
+  "tarjetas": "marco",
+  "adornos": "ropa",
+  "trazo": "d8a868"
  },
  "productos": [
   {

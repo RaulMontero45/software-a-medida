@@ -44,6 +44,8 @@ Hay dos clases de página:
 | `estilo.fondo` | Color de fondo de la página, hexadecimal sin `#`. Claro, casi blanco. |
 | `estilo.alineado` | `centro` o `izquierda`. |
 | `estilo.tarjetas` | `solida` (tarjeta blanca) o `marco` (borde del color de la marca). |
+| `estilo.adornos` | Dibujos de línea alrededor del logo y, en pantallas anchas, como patrón suave a los lados: `cafe`, `reposteria`, `fiesta`, `flores`, `fresas`, `pan`, `donas`, `mascotas`, `ropa`, `joyeria` o `fino`. Elegir el que más se parezca a lo que vende. Sin este campo no hay adornos. |
+| `estilo.trazo` | Color de los dibujos, hexadecimal sin `#`. Usar un acento del logo (por ejemplo, dorado sobre un encabezado azul). Si falta, se usa blanco con encabezado `color` y el color de la marca con encabezado `claro`. |
 | `precio` | Número en colones. `0` se muestra como "Precio a consultar". Nunca inventar precios. |
 | `agotado` | `true` muestra el producto como "Agotado". Usarlo para lo que el negocio marca como vendido. |
 | `logo`, `foto` | Nombre de archivo dentro de la carpeta del negocio. Solo `.jpg`, `.png` o `.webp`, en minúsculas, sin espacios. |
@@ -58,7 +60,7 @@ La recopilación entrega, por negocio, una carpeta con `logo.jpg`, fotos `1.jpg`
    - `"vendido": true` pasa a `"agotado": true`.
    - `whatsapp`, `ambiente`, `ultima_publicacion` y `notas.txt` no van en la página; sirven para decidir el estilo y para escribirle al negocio.
    - No subir `datos.json`, `notas.txt` ni `precios-N.jpg` al repositorio.
-3. Elegir `encabezado`, `alineado` y `tarjetas` según el campo `ambiente` y el logo, y variar entre negocios para que no se vean iguales.
+3. Elegir `encabezado`, `alineado` y `tarjetas` según el campo `ambiente` y el logo, y variar entre negocios para que no se vean iguales. Elegir también `adornos` según lo que vende y `trazo` con un color de acento del logo.
 4. Si el negocio ya tenía una página de muestra, este archivo la reemplaza (se quitan `muestra` e `ids`).
 5. Probar con un servidor local, porque la página carga el `.json` con `fetch` y no funciona abriendo el archivo directamente:
    `python -m http.server 8765` en la raíz del repositorio y abrir `http://localhost:8765/demos/catalogo.html?b=<slug>` en tamaño de celular. Revisar que no haya fotos rotas, hacer un pedido de prueba y abrir el panel.

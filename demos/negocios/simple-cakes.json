@@ -11,7 +11,9 @@
   "encabezado": "claro",
   "fondo": "ffffff",
   "alineado": "centro",
-  "tarjetas": "marco"
+  "tarjetas": "marco",
+  "adornos": "fino",
+  "trazo": "3a3a3a"
  },
  "productos": [
   {

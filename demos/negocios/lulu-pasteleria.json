@@ -11,7 +11,9 @@
   "encabezado": "color",
   "fondo": "f6f0e4",
   "alineado": "centro",
-  "tarjetas": "marco"
+  "tarjetas": "marco",
+  "adornos": "cafe",
+  "trazo": "c9a45c"
  },
  "productos": [
   {

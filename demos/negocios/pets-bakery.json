@@ -11,7 +11,9 @@
   "encabezado": "color",
   "fondo": "fff3df",
   "alineado": "izquierda",
-  "tarjetas": "solida"
+  "tarjetas": "solida",
+  "adornos": "mascotas",
+  "trazo": "fbc45a"
  },
  "productos": [
   {

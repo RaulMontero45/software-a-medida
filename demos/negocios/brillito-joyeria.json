@@ -11,7 +11,9 @@
   "encabezado": "claro",
   "fondo": "f7f2ea",
   "alineado": "centro",
-  "tarjetas": "solida"
+  "tarjetas": "solida",
+  "adornos": "joyeria",
+  "trazo": "b8955f"
  },
  "productos": [
   {

@@ -11,7 +11,9 @@
   "encabezado": "color",
   "fondo": "fdf1ee",
   "alineado": "izquierda",
-  "tarjetas": "solida"
+  "tarjetas": "solida",
+  "adornos": "reposteria",
+  "trazo": "ffffff"
  },
  "productos": [
   {

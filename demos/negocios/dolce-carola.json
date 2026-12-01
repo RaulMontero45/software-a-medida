@@ -11,7 +11,9 @@
   "encabezado": "claro",
   "fondo": "fff1f5",
   "alineado": "izquierda",
-  "tarjetas": "solida"
+  "tarjetas": "solida",
+  "adornos": "flores",
+  "trazo": "e08aa8"
  },
  "productos": [
   {

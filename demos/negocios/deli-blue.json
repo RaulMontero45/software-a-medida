@@ -60,6 +60,8 @@
   "titulos": "script",
   "forma": "redonda",
   "encabezado": "color",
-  "fondo": "f3f5ff"
+  "fondo": "f3f5ff",
+  "adornos": "reposteria",
+  "trazo": "ffffff"
  }
 }
