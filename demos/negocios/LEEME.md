@@ -45,6 +45,7 @@ Hay dos clases de página:
 | `estilo.alineado` | `centro` o `izquierda`. |
 | `estilo.tarjetas` | `solida` (tarjeta blanca) o `marco` (borde del color de la marca). |
 | `estilo.adornos` | Dibujos de línea alrededor del logo y, en pantallas anchas, como patrón suave a los lados: `cafe`, `reposteria`, `fiesta`, `flores`, `fresas`, `pan`, `donas`, `mascotas`, `ropa`, `joyeria` o `fino`. Elegir el que más se parezca a lo que vende. Sin este campo no hay adornos. |
+| `estilo.esquinas` | Adorno de las dos esquinas de arriba del encabezado: `filigrana` (clásica, elegante), `hojas` (laurel), `bayas`, `rulos`, `flores`, `huellas` (para mascotas), `deco` (líneas rectas con abanico, art déco) o `punteado` (mínimo). Variarlo entre negocios. Si falta, se usa `filigrana`. |
 | `estilo.trazo` | Color de los dibujos, hexadecimal sin `#`. Usar un acento del logo (por ejemplo, dorado sobre un encabezado azul). Si falta, se usa blanco con encabezado `color` y el color de la marca con encabezado `claro`. |
 | `precio` | Número en colones. `0` se muestra como "Precio a consultar". Nunca inventar precios. |
 | `agotado` | `true` muestra el producto como "Agotado". Usarlo para lo que el negocio marca como vendido. |

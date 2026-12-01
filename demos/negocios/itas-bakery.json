@@ -13,7 +13,8 @@
   "alineado": "izquierda",
   "tarjetas": "solida",
   "adornos": "reposteria",
-  "trazo": "ffffff"
+  "trazo": "ffffff",
+  "esquinas": "hojas"
  },
  "productos": [
   {

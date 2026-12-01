@@ -52,7 +52,7 @@ const Demo=(()=>{
     S.LOGO=file(d.logo)?'negocios/'+slugB+'/'+file(d.logo):'';
     S.SAMPLE=!!sample;S.TALL=base===MODES.ropa&&!sample;
     const e=d.estilo||{};
-    S.STYLE={font:['serif','script','sans'].includes(e.titulos)?e.titulos:'sans',round:e.forma==='redonda',light:e.encabezado==='claro',left:e.alineado==='izquierda',frame:e.tarjetas==='marco',bg:hex(e.fondo)||'ffffff',orn:/^[a-z]{2,15}$/.test(e.adornos||'')?e.adornos:'',line:hex(e.trazo)};
+    S.STYLE={font:['serif','script','sans'].includes(e.titulos)?e.titulos:'sans',round:e.forma==='redonda',light:e.encabezado==='claro',left:e.alineado==='izquierda',frame:e.tarjetas==='marco',bg:hex(e.fondo)||'ffffff',orn:/^[a-z]{2,15}$/.test(e.adornos||'')?e.adornos:'',corner:/^[a-z]{2,15}$/.test(e.esquinas||'')?e.esquinas:'',line:hex(e.trazo)};
     S.M={label:base.label,name:S.NAME,tag:str(d.lema,120),info:str(d.info,140),color:S.C,extra:base.extra,ship:base.ship,items};
   }).catch(()=>{});
   // The page hides itself while a business loads (see the "wait" script in its head). This runs before the page's own

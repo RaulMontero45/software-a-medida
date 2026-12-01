@@ -78,6 +78,64 @@ const Adornos=(()=>{
   const CB=1698;
   const corner=(x,y,s,flip)=>`<g transform="translate(${(flip?x+s:x).toFixed(1)} ${y.toFixed(1)}) scale(${((flip?-1:1)*s/CB).toFixed(4)} ${(s/CB).toFixed(4)})">${CORNER}</g>`;
 
+  // Hand-drawn corners, in a 100x100 box for the top-left corner (the top-right one is the same, mirrored). Most
+  // follow a stem that runs up the left edge, rounds the corner and runs along the top, with small things set along
+  // it; the stem is symmetric across the diagonal, so whatever is placed at a point is also placed at its mirror.
+  const STEM=(()=>{
+    const p=[];
+    for(let y=96;y>28;y--)p.push([8,y]);
+    for(let i=0;i<=20;i++){const t=i/20,u=1-t;p.push([u*u*8+2*u*t*8+t*t*28,u*u*28+2*u*t*8+t*t*8])}
+    for(let x=29;x<=96;x++)p.push([x,8]);
+    const len=[0];for(let i=1;i<p.length;i++)len.push(len[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
+    return {p,len,total:len[len.length-1]};
+  })();
+  // The point at a fraction of the stem, with the direction toward the nearer tip and the side facing into the page.
+  const along=f=>{
+    const want=f*STEM.total;let i=STEM.len.findIndex(l=>l>=want);if(i<1)i=1;
+    const [x0,y0]=STEM.p[i-1],[x1,y1]=STEM.p[i],a=Math.atan2(y1-y0,x1-x0)*180/Math.PI;
+    return {x:x1,y:y1,tip:f<.5?a+180:a,inward:a+90};
+  };
+  const put=(x,y,a,g)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})">${g}</g>`;
+  const both=(f,make)=>make(along(f))+make(along(1-f));
+  const STEM_PATH='<path d="M8 96V28Q8 8 28 8H96"/>';
+  const EL={
+    leaf:L=>`<path d="M0 0Q${L/2} ${-L*.38} ${L} 0Q${L/2} ${L*.38} 0 0Z"/><path d="M1 0H${(L*.72).toFixed(1)}"/>`,
+    berries:()=>'<path d="M0 0H4M4 0l3.5-3M4 0l3.5 3"/><circle cx="9" cy="-3.6" r="2"/><circle cx="9" cy="3.6" r="2"/><circle cx="11.6" cy="0" r="2"/>',
+    curl:k=>`<path d="M0 0c${3*k} 0 ${6*k} ${-2*k} ${6*k} ${-5*k}s${-3*k} ${-4.5*k} ${-5.5*k} ${-1.5*k}c${-1*k} ${2*k} ${1*k} ${3.2*k} ${2.4*k} ${1.6*k}"/>`,
+    flower:r=>[0,72,144,216,288].map(d=>`<circle cx="${(Math.cos(d*Math.PI/180)*r*1.25).toFixed(2)}" cy="${(Math.sin(d*Math.PI/180)*r*1.25).toFixed(2)}" r="${(r*.72).toFixed(2)}"/>`).join('')+`<circle r="${(r*.42).toFixed(2)}"/>`,
+    dot:r=>`<circle r="${r}"/>`,
+    diamond:r=>`<path d="M0 ${-r}L${r*.62} 0L0 ${r}L${-r*.62} 0Z"/>`,
+    icon:(n,s,sw)=>`<g transform="translate(${-s/2} ${-s/2}) scale(${(s/48).toFixed(3)})" stroke-width="${(sw*48/s).toFixed(2)}">${I[n]}</g>`
+  };
+  const DOODLE={
+    filigrana:null,
+    // A laurel: pairs of leaves leaning toward the tips, a little flower in the bend.
+    hojas:sw=>STEM_PATH+[.07,.15,.23,.31,.39].map((f,i)=>both(f,q=>{const L=7+i*1.3;return put(q.x,q.y,q.tip+38,EL.leaf(L))+put(q.x,q.y,q.tip-38,EL.leaf(L))})).join('')
+      +put(19,19,45,EL.flower(2.6))+both(0,q=>put(q.x,q.y,q.tip,EL.leaf(8))),
+    // A sprig: single leaves and berry clusters taking turns, berries in the bend.
+    bayas:sw=>STEM_PATH+[.1,.2,.3,.4].map((f,i)=>both(f,q=>i%2?put(q.x,q.y,q.inward-30,EL.berries()):put(q.x,q.y,q.tip+(i%4?-45:45),EL.leaf(10)))).join('')
+      +put(16,16,45,EL.berries())+put(16,16,-10,EL.leaf(9))+put(16,16,100,EL.leaf(9))+both(0,q=>put(q.x,q.y,0,EL.dot(1.6))),
+    // Curls on alternating sides with dots between, and a double scroll in the bend.
+    rulos:sw=>STEM_PATH+[.12,.28,.42].map((f,i)=>both(f,q=>put(q.x,q.y,q.tip+(i%2?-80:80),EL.curl(i===2?1.5:1.2)))).join('')
+      +[.2,.35].map(f=>both(f,q=>put(q.x,q.y,0,EL.dot(1.3)))).join('')
+      +put(20,20,-45,EL.curl(2.2))+put(20,20,135,EL.curl(2.2))+both(0,q=>put(q.x,q.y,q.tip,EL.curl(1.1))),
+    // Small flowers with leaves between them, a larger flower in the bend.
+    flores:sw=>STEM_PATH+[.12,.34].map(f=>both(f,q=>put(q.x,q.y,0,EL.flower(2.3)))).join('')
+      +[.23,.43].map((f,i)=>both(f,q=>put(q.x,q.y,q.tip+(i?-40:40),EL.leaf(9)))).join('')
+      +put(19,19,0,EL.flower(3.6))+both(0,q=>put(q.x,q.y,q.tip,EL.leaf(8))),
+    // A dotted trail of paw prints, a heart in the bend.
+    huellas:sw=>'<path d="M8 96V28Q8 8 28 8H96" stroke-dasharray="0 5"/>'+[.1,.23,.36].map(f=>both(f,q=>{const r=q.inward*Math.PI/180;return put(q.x+Math.cos(r)*8,q.y+Math.sin(r)*8,q.tip+90,EL.icon('huella',11,sw))})).join('')
+      +put(20,20,0,EL.icon('corazon',14,sw)),
+    // Art deco: two straight rules meeting square, a fan in the corner, diamonds and dots near the ends.
+    deco:sw=>'<path d="M6 96V6H96M13 96V13H96"/>'+[0,15,30,45,60,75,90].map(d=>{const a=d*Math.PI/180;return `<path d="M13 13L${(13+Math.cos(a)*20).toFixed(1)} ${(13+Math.sin(a)*20).toFixed(1)}"/>`}).join('')
+      +'<path d="M35 13A22 22 0 0 1 13 35"/>'+put(6,62,0,EL.diamond(3.2))+put(62,6,0,EL.diamond(3.2))+put(13,80,0,EL.dot(1.4))+put(80,13,0,EL.dot(1.4)),
+    // Fine dots with small diamonds, a sparkle in the bend.
+    punteado:sw=>'<path d="M8 96V28Q8 8 28 8H96" stroke-dasharray="0 4.5"/>'+[.18,.34].map(f=>both(f,q=>put(q.x,q.y,0,EL.diamond(2.6)))).join('')
+      +put(19,19,0,EL.icon('brillo',15,sw))+both(0,q=>put(q.x,q.y,0,EL.dot(1.8)))
+  };
+  // Draws a corner at (x,y) of size s; the right corner is the left one mirrored.
+  const doodle=(style,x,y,s,flip)=>{const sw=1.5*100/s;return `<g transform="translate(${(flip?x+s:x).toFixed(1)} ${y.toFixed(1)}) scale(${((flip?-1:1)*s/100).toFixed(4)} ${(s/100).toFixed(4)})" stroke-width="${sw.toFixed(2)}">${DOODLE[style](sw)}</g>`};
+
   // Frames the logo with two rings and a crown of a few drawings set evenly around it, mirrored left to right, and
   // sets the filigree in both top corners. Drawings that would touch the text or leave the header are left out,
   // and the corners only appear when neither touches the logo's crown. On wide screens the sides of the header
@@ -115,7 +173,11 @@ const Adornos=(()=>{
     const near=r=>crown.concat(text).some(c=>r.x<c.x+c.w+8&&r.x+r.w+8>c.x&&r.y<c.y+c.h+8&&r.y+r.h+8>c.y);
     const cl={x:inset,y:inset,w:cs,h:cs},cr={x:W-inset-cs,y:inset,w:cs,h:cs},corners=!near(cl)&&!near(cr);
     let fill='';
-    if(corners)fill=corner(cr.x,inset,cs,false)+corner(cl.x,inset,cs,true);
+    if(corners){
+      const style=DOODLE[o.corner]?o.corner:'filigrana';
+      if(style==='filigrana')fill=corner(cr.x,inset,cs,false)+corner(cl.x,inset,cs,true);
+      else body+=doodle(style,cl.x,inset,cs,false)+doodle(style,cr.x,inset,cs,true);
+    }
     let drift='';
     if(wide){
       // The sides are what is left beside the widest of the text, the logo and its crown, the same on both sides.
@@ -161,7 +223,9 @@ const Adornos=(()=>{
     return defs+`<g stroke-opacity=".55">${one}</g><g stroke-opacity=".55" transform="translate(${W} 0) scale(-1 1)">${one}</g>`;
   }
 
-  return {SETS,header,lum,
+  return {SETS,header,lum,CORNERS:Object.keys(DOODLE),
+    // Shows every corner style, for checking how they look.
+    corners(color){return Object.keys(DOODLE).map(k=>`<figure>${svg(160,160,color||'333333',1,k==='filigrana'?`<g fill="#${color||'333333'}" stroke="none">${corner(8,8,144,true)}</g>`:doodle(k,8,8,144,false))}<figcaption>${k}</figcaption></figure>`).join('')},
     // Shows every drawing of a set, for checking how they look.
     sheet(set,color){const names=set?SETS[set]:Object.keys(I);return names.map(n=>`<figure>${svg(72,72,color||'333333',1,draw(n,6,6,60,0,1.6))}<figcaption>${n}</figcaption></figure>`).join('')}};
 })();

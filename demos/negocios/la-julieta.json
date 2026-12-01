@@ -13,7 +13,8 @@
   "alineado": "centro",
   "tarjetas": "marco",
   "adornos": "fiesta",
-  "trazo": "ffffff"
+  "trazo": "ffffff",
+  "esquinas": "rulos"
  },
  "productos": [
   {

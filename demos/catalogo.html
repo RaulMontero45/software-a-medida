@@ -297,7 +297,7 @@
         const lay=()=>{
           lastW=innerWidth;
           const wide=innerWidth>=1000,W=H.clientWidth;
-          Adornos.header({el:H,set:st.orn,color:line,alpha:st.light?.75:.85,seed:Demo.B,mirror:!st.left,logo:$('logo'),texts:[$('biz'),$('tag'),$('info')],
+          Adornos.header({el:H,set:st.orn,color:line,alpha:st.light?.75:.85,seed:Demo.B,mirror:!st.left,corner:st.corner,logo:$('logo'),texts:[$('biz'),$('tag'),$('info')],
             keepClear:wide?[{x:(W-1060)/2,y:H.clientHeight-60,w:1060,h:60}]:[]});
           wall();
         };

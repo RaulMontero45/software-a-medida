@@ -13,7 +13,8 @@
   "alineado": "izquierda",
   "tarjetas": "marco",
   "adornos": "ropa",
-  "trazo": "d8a868"
+  "trazo": "d8a868",
+  "esquinas": "deco"
  },
  "productos": [
   {

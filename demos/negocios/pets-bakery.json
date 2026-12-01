@@ -13,7 +13,8 @@
   "alineado": "izquierda",
   "tarjetas": "solida",
   "adornos": "mascotas",
-  "trazo": "fbc45a"
+  "trazo": "fbc45a",
+  "esquinas": "huellas"
  },
  "productos": [
   {
